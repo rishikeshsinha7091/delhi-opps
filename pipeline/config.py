@@ -29,11 +29,13 @@ HTTP_MIN_INTERVAL_S = 3.0  # per host
 HTTP_MAX_PAGES_PER_SOURCE = 6
 
 # ---------- Tavily ----------
-TAVILY_QUERIES_PER_RUN = int(os.environ.get("DELHIOPPS_TAVILY_QUERIES", "6"))
+# Hard cap on Tavily searches per run. 8 x 120 runs/month = 960 < 1000 free credits.
+TAVILY_BUDGET_PER_RUN = int(os.environ.get("DELHIOPPS_TAVILY_BUDGET", "8"))
+TAVILY_MAX_PLATFORM_FALLBACKS = 2  # site-restricted searches when a platform can't be fetched
 TAVILY_CAREER_COMPANIES_PER_RUN = 2
 TAVILY_MAX_RESULTS = 10
 
-# Rotated through: each run takes the next TAVILY_QUERIES_PER_RUN entries.
+# Rotated through: each run takes the next few entries (whatever budget is left).
 # Ordered so VLSI dominates every rotation window.
 SEARCH_QUERIES = [
     "VLSI internship 2027 India students apply",
