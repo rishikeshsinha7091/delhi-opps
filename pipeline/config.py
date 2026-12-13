@@ -18,6 +18,9 @@ USER_AGENT = f"DelhiOppsBot/0.1 (+{REPO_URL}; student project, low volume)"
 # ---------- LLM ----------
 # Default backend: GitHub Models (free, uses the workflow's GITHUB_TOKEN).
 GITHUB_MODELS_URL = "https://models.github.ai/inference/chat/completions"
+# GitHub's examples show different X-GitHub-Api-Version values; the first that returns JSON is kept.
+# "" means "send no version header".
+GITHUB_MODELS_API_VERSIONS = ["2026-03-10", "2022-11-28", ""]
 GITHUB_MODEL = os.environ.get("DELHIOPPS_GITHUB_MODEL", "openai/gpt-4.1-mini")
 GITHUB_MODELS_MIN_INTERVAL_S = 5.0  # stay well under the free tier's per-minute limit
 # Optional upgrade: Claude Haiku 5.5, used instead when ANTHROPIC_API_KEY is set.

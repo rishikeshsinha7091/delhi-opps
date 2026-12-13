@@ -232,6 +232,27 @@ class GitHubModelsExtractor:
         self.client = client or httpx.Client(timeout=90)
         self.min_interval = config.GITHUB_MODELS_MIN_INTERVAL_S if min_interval is None else min_interval
         self._sleep = sleep
+        self.api_version: str | None = None  # settled by the first request that gets a JSON reply
+
+    def _headers(self, version: str) -> dict:
+        h = {"Authorization": f"Bearer {self.token}", "Accept": "application/vnd.github+json"}
+        if version:
+            h["X-GitHub-Api-Version"] = version
+        return h
+
+    def _post(self, body: dict):
+        """POST once; on the first call, try each configured API version until one gives JSON."""
+        versions = [self.api_version] if self.api_version is not None else config.GITHUB_MODELS_API_VERSIONS
+        resp = None
+        for i, version in enumerate(versions):
+            if i:
+                self._sleep(self.min_interval)
+            resp = self.client.post(config.GITHUB_MODELS_URL, headers=self._headers(version), json=body)
+            if resp.status_code in (401, 403, 429) or _is_json(resp):
+                if self.api_version is None and _is_json(resp) and resp.status_code < 400:
+                    self.api_version = version
+                return resp
+        return resp
 
     def extract(self, cands: list[RawCandidate], today: date) -> ExtractResult:
         out = ExtractResult(usage=Usage(provider="github-models", model=self.model))
@@ -240,11 +261,7 @@ class GitHubModelsExtractor:
             if n:
                 self._sleep(self.min_interval)
             try:
-                resp = self.client.post(
-                    config.GITHUB_MODELS_URL,
-                    headers={"Authorization": f"Bearer {self.token}", "Accept": "application/json"},
-                    json=self._body(batch, today),
-                )
+                resp = self._post(self._body(batch, today))
             except self._httpx.HTTPError as exc:
                 out.errors.append(f"batch {n}: {type(exc).__name__}: {exc}")
                 continue
@@ -311,6 +328,13 @@ class GitHubModelsExtractor:
             out.errors.append(f"batch {n}: reply was not valid JSON; {len(batch)} items deferred")
             return
         apply_results(batch, results, out)
+
+
+def _is_json(resp) -> bool:
+    try:
+        return isinstance(resp.json(), dict)
+    except ValueError:
+        return False
 
 
 def apply_results(batch: list[RawCandidate], results: list[dict], out: ExtractResult) -> None:

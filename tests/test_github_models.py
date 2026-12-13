@@ -55,6 +55,8 @@ def test_request_shape_and_parsing():
     req = seen[0]
     assert req["url"] == config.GITHUB_MODELS_URL
     assert req["headers"]["authorization"] == "Bearer ghs_test"
+    assert req["headers"]["accept"] == "application/vnd.github+json"
+    assert req["headers"]["x-github-api-version"] == config.GITHUB_MODELS_API_VERSIONS[0]
     body = req["body"]
     assert body["model"] == config.GITHUB_MODEL
     assert body["response_format"]["type"] == "json_schema"
@@ -101,7 +103,7 @@ def test_auth_problem_is_fatal(status):
 def test_server_error_skips_batch_and_continues():
     seen = []
     cands = [cand(f"https://a.com/{i}") for i in range(config.LLM_BATCH_SIZE + 1)]
-    out = extractor([(500, "oops"), (200, completion([result(0)]))], seen).extract(cands, TODAY)
+    out = extractor([(500, {"error": "oops"}), (200, completion([result(0)]))], seen).extract(cands, TODAY)
     assert len(out.listings) == 1 and "HTTP 500" in out.errors[0]
 
 
@@ -133,7 +135,29 @@ def test_choose_extractor(monkeypatch):
 def test_non_json_reply_stops_and_is_recorded(status, body):
     seen = []
     cands = [cand(f"https://a.com/{i}") for i in range(config.LLM_BATCH_SIZE * 2)]
-    out = extractor([(status, body)], seen).extract(cands, TODAY)
-    assert len(seen) == 1  # stops instead of hammering a broken endpoint
+    tries = len(config.GITHUB_MODELS_API_VERSIONS)
+    out = extractor([(status, body)] * tries, seen).extract(cands, TODAY)
+    assert len(seen) == tries  # each API version tried once, then it stops
     assert out.processed_ids == {}
     assert "unexpected reply" in out.errors[0] and f"HTTP {status}" in out.errors[0]
+
+
+def test_api_version_probe_locks_first_working_version():
+    seen = []
+    n = config.LLM_BATCH_SIZE + 1
+    responses = [(200, "OK\r\n"),  # like the real failure: first version answers plain text
+                 (200, completion([result(i) for i in range(config.LLM_BATCH_SIZE)])),
+                 (200, completion([result(0)]))]
+    ex = extractor(responses, seen)
+    out = ex.extract([cand(f"https://a.com/{i}") for i in range(n)], TODAY)
+    versions = [r["headers"].get("x-github-api-version") for r in seen]
+    assert versions == config.GITHUB_MODELS_API_VERSIONS[:2] + [config.GITHUB_MODELS_API_VERSIONS[1]]
+    assert ex.api_version == config.GITHUB_MODELS_API_VERSIONS[1]
+    assert len(out.listings) == n and out.errors == []
+
+
+def test_no_version_header_option():
+    seen = []
+    ex = extractor([(200, "OK"), (200, "OK"), (200, completion([result(0)]))], seen)
+    ex.extract([cand("https://a.com/1")], TODAY)
+    assert "x-github-api-version" not in seen[-1]["headers"] and ex.api_version == ""
