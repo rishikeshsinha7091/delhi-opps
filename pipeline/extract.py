@@ -260,7 +260,19 @@ class GitHubModelsExtractor:
             if resp.status_code >= 400:
                 out.errors.append(f"batch {n}: HTTP {resp.status_code}: {resp.text[:300]}")
                 continue
-            self._read(batch, resp.json(), out, n)
+            try:
+                data = resp.json() if resp.status_code == 200 else None
+            except ValueError:
+                data = None
+            if not isinstance(data, dict):
+                # Redirects, empty bodies, HTML pages: the endpoint itself is wrong or changed.
+                # Every batch would fail the same way, so stop and record what came back.
+                out.errors.append(
+                    f"unexpected reply from GitHub Models, stopping LLM step: HTTP {resp.status_code}, "
+                    f"content-type={resp.headers.get('content-type')!r}, "
+                    f"location={resp.headers.get('location')!r}, body={resp.text[:300]!r}")
+                break
+            self._read(batch, data, out, n)
         return out
 
     def _body(self, batch: list[RawCandidate], today: date) -> dict:

@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import config, prefilter, runlog
-from .extract import ClaudeExtractor, Extractor, GitHubModelsExtractor, KeywordExtractor
+from .extract import ClaudeExtractor, ExtractResult, Extractor, GitHubModelsExtractor, KeywordExtractor
 from .http import PoliteFetcher
 from .models import RawCandidate
 from .normalize import content_hash, stable_id
@@ -106,7 +106,13 @@ def run(data_dir: Path, sources, extractor: Extractor, tavily: TavilyClient | No
     todo = prefilter.prioritise(todo)
     send, deferred = todo[: config.LLM_MAX_CANDIDATES_PER_RUN], todo[config.LLM_MAX_CANDIDATES_PER_RUN:]
 
-    result = extractor.extract(send, today_ist(now)) if send else None
+    result = None
+    if send:
+        try:
+            result = extractor.extract(send, today_ist(now))
+        except Exception as exc:  # a broken LLM step must not lose the run log
+            result = ExtractResult(errors=[f"extractor crashed: {type(exc).__name__}: {exc}"])
+            log.errors.append(traceback.format_exc(limit=4))
     fresh = result.listings if result else []
     if result:
         for c in send:

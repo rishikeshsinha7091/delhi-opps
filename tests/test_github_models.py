@@ -127,3 +127,13 @@ def test_choose_extractor(monkeypatch):
     assert isinstance(choose_extractor(), GitHubModelsExtractor)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test")
     assert type(choose_extractor()).__name__ == "ClaudeExtractor"
+
+
+@pytest.mark.parametrize("status,body", [(200, ""), (200, "<html>not json</html>"), (301, "")])
+def test_non_json_reply_stops_and_is_recorded(status, body):
+    seen = []
+    cands = [cand(f"https://a.com/{i}") for i in range(config.LLM_BATCH_SIZE * 2)]
+    out = extractor([(status, body)], seen).extract(cands, TODAY)
+    assert len(seen) == 1  # stops instead of hammering a broken endpoint
+    assert out.processed_ids == {}
+    assert "unexpected reply" in out.errors[0] and f"HTTP {status}" in out.errors[0]

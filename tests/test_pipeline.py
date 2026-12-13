@@ -98,3 +98,13 @@ def test_llm_auth_failure_fails_run(tmp_path):
     log = run(tmp_path, [FixtureSource("tavily", [c("https://a.com/1")])], AuthFail(), None, fetcher(), now=T0)
     assert log.outcome == "failed"
     assert not (tmp_path / "listings.json").exists()
+
+
+def test_extractor_crash_still_saves_run_log(tmp_path):
+    class Crashing:
+        def extract(self, cands, today):
+            raise ValueError("boom")
+    log = run(tmp_path, [FixtureSource("tavily", [c("https://a.com/1")])], Crashing(), None, fetcher(), now=T0)
+    assert log.outcome == "degraded"
+    latest = json.loads((tmp_path / "runs" / "latest.json").read_text())
+    assert "extractor crashed: ValueError: boom" in latest["llm"]["errors"][0]
