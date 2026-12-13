@@ -1,13 +1,20 @@
-"""Relevance filtering and field extraction with Claude Haiku 5.5.
+"""Relevance filtering and field extraction with an LLM.
 
-Candidates go to the model in small batches. Structured outputs
-(`output_config.format`) guarantee the reply is JSON matching EXTRACTION_SCHEMA,
-so there is no free-text parsing. Whatever the model says is still validated
-here: the link and ID always come from the candidate URL, never from the model.
+Two backends share one prompt, one JSON schema and one validator:
+- GitHubModelsExtractor (default, free): GitHub Models via the workflow's own
+  GITHUB_TOKEN, no extra account or key.
+- ClaudeExtractor (optional upgrade): Claude Haiku 5.5, used when an
+  ANTHROPIC_API_KEY is set.
+
+Candidates go to the model in small batches. Structured outputs guarantee the
+reply is JSON matching EXTRACTION_SCHEMA, so there is no free-text parsing.
+Whatever the model says is still validated here: the link and ID always come
+from the candidate URL, never from the model.
 """
 from __future__ import annotations
 
 import json
+import time
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Protocol
@@ -81,20 +88,25 @@ PRICE_IN, PRICE_OUT = 0.10, 0.50
 
 @dataclass
 class Usage:
+    provider: str = ""
+    model: str = ""
     requests: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
     cache_read_tokens: int = 0
     cache_write_tokens: int = 0
+    price_in: float = 0.0  # USD per million tokens; 0 for free providers
+    price_out: float = 0.0
 
     @property
     def est_cost_usd(self) -> float:
         return round(
-            (self.input_tokens + 1.25 * self.cache_write_tokens + 0.1 * self.cache_read_tokens) / 1e6 * PRICE_IN
-            + self.output_tokens / 1e6 * PRICE_OUT, 5)
+            (self.input_tokens + 1.25 * self.cache_write_tokens + 0.1 * self.cache_read_tokens) / 1e6 * self.price_in
+            + self.output_tokens / 1e6 * self.price_out, 5)
 
     def to_dict(self) -> dict:
-        return {**self.__dict__, "est_cost_usd": self.est_cost_usd}
+        d = {k: v for k, v in self.__dict__.items() if not k.startswith("price_")}
+        return {**d, "est_cost_usd": self.est_cost_usd}
 
 
 @dataclass
@@ -162,7 +174,8 @@ class ClaudeExtractor:
         self.client = client or anthropic.Anthropic(max_retries=2)
 
     def extract(self, cands: list[RawCandidate], today: date) -> ExtractResult:
-        out = ExtractResult()
+        out = ExtractResult(usage=Usage(provider="anthropic", model=config.MODEL,
+                                        price_in=PRICE_IN, price_out=PRICE_OUT))
         for start in range(0, len(cands), config.LLM_BATCH_SIZE):
             batch = cands[start: start + config.LLM_BATCH_SIZE]
             try:
@@ -197,6 +210,95 @@ class ClaudeExtractor:
             return
         text = next((b.text for b in resp.content if b.type == "text"), "")
         apply_results(batch, json.loads(text).get("results", []), out)
+
+
+class GitHubModelsExtractor:
+    """Free extraction through GitHub Models (OpenAI-compatible chat completions).
+
+    In GitHub Actions the workflow's own GITHUB_TOKEN works as the key, as long as
+    the workflow grants `permissions: models: read`. The free tier is rate limited
+    (per minute and per day), so requests are spaced out and a rate-limit reply
+    stops the step for this run: the remaining items stay uncached and are retried
+    on the next run.
+    """
+
+    def __init__(self, token: str, model: str | None = None, client=None,
+                 min_interval: float | None = None, sleep=time.sleep):
+        import httpx
+
+        self._httpx = httpx
+        self.token = token
+        self.model = model or config.GITHUB_MODEL
+        self.client = client or httpx.Client(timeout=90)
+        self.min_interval = config.GITHUB_MODELS_MIN_INTERVAL_S if min_interval is None else min_interval
+        self._sleep = sleep
+
+    def extract(self, cands: list[RawCandidate], today: date) -> ExtractResult:
+        out = ExtractResult(usage=Usage(provider="github-models", model=self.model))
+        for n, start in enumerate(range(0, len(cands), config.LLM_BATCH_SIZE)):
+            batch = cands[start: start + config.LLM_BATCH_SIZE]
+            if n:
+                self._sleep(self.min_interval)
+            try:
+                resp = self.client.post(
+                    config.GITHUB_MODELS_URL,
+                    headers={"Authorization": f"Bearer {self.token}", "Accept": "application/json"},
+                    json=self._body(batch, today),
+                )
+            except self._httpx.HTTPError as exc:
+                out.errors.append(f"batch {n}: {type(exc).__name__}: {exc}")
+                continue
+            if resp.status_code in (401, 403):
+                out.errors.append(
+                    f"authentication failed, stopping LLM step: HTTP {resp.status_code} "
+                    f"(does the workflow have `permissions: models: read`?) {resp.text[:200]}")
+                break
+            if resp.status_code == 429:
+                left = len(cands) - start
+                out.errors.append(f"rate limited by GitHub Models; {left} items deferred to next run: {resp.text[:200]}")
+                break
+            if resp.status_code >= 400:
+                out.errors.append(f"batch {n}: HTTP {resp.status_code}: {resp.text[:300]}")
+                continue
+            self._read(batch, resp.json(), out, n)
+        return out
+
+    def _body(self, batch: list[RawCandidate], today: date) -> dict:
+        return {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": render_batch(batch, today)},
+            ],
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {"name": "extraction", "strict": True, "schema": EXTRACTION_SCHEMA},
+            },
+            "temperature": 0,
+            "max_tokens": 3000,
+        }
+
+    def _read(self, batch: list[RawCandidate], data: dict, out: ExtractResult, n: int) -> None:
+        u = data.get("usage") or {}
+        out.usage.requests += 1
+        out.usage.input_tokens += u.get("prompt_tokens") or 0
+        out.usage.output_tokens += u.get("completion_tokens") or 0
+        try:
+            choice = data["choices"][0]
+            message = choice["message"]
+        except (KeyError, IndexError, TypeError):
+            out.errors.append(f"batch {n}: unexpected response shape")
+            return
+        if message.get("refusal") or choice.get("finish_reason") not in ("stop", None):
+            out.errors.append(f"batch {n}: finish_reason={choice.get('finish_reason')}; "
+                              f"{len(batch)} items deferred")
+            return
+        try:
+            results = json.loads(message.get("content") or "").get("results", [])
+        except (json.JSONDecodeError, AttributeError):
+            out.errors.append(f"batch {n}: reply was not valid JSON; {len(batch)} items deferred")
+            return
+        apply_results(batch, results, out)
 
 
 def apply_results(batch: list[RawCandidate], results: list[dict], out: ExtractResult) -> None:

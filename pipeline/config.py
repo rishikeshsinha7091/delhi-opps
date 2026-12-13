@@ -16,6 +16,11 @@ REPO_URL = os.environ.get("DELHIOPPS_REPO_URL", "https://github.com/delhi-opps")
 USER_AGENT = f"DelhiOppsBot/0.1 (+{REPO_URL}; student project, low volume)"
 
 # ---------- LLM ----------
+# Default backend: GitHub Models (free, uses the workflow's GITHUB_TOKEN).
+GITHUB_MODELS_URL = "https://models.github.ai/inference/chat/completions"
+GITHUB_MODEL = os.environ.get("DELHIOPPS_GITHUB_MODEL", "openai/gpt-4.1-mini")
+GITHUB_MODELS_MIN_INTERVAL_S = 5.0  # stay well under the free tier's per-minute limit
+# Optional upgrade: Claude Haiku 5.5, used instead when ANTHROPIC_API_KEY is set.
 MODEL = "claude-haiku-5-5"
 LLM_BATCH_SIZE = 8
 LLM_MAX_CANDIDATES_PER_RUN = int(os.environ.get("DELHIOPPS_LLM_MAX", "60"))

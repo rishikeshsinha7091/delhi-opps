@@ -1,6 +1,6 @@
 """Run the pipeline once: collect → prefilter → extract → merge → write.
 
-    python -m pipeline.main              # real run (needs ANTHROPIC_API_KEY; TAVILY_API_KEY recommended)
+    python -m pipeline.main              # real run (GITHUB_TOKEN or ANTHROPIC_API_KEY; TAVILY_API_KEY recommended)
     python -m pipeline.main --dry-run    # offline: fixture candidates, keyword extractor, writes to data-dryrun/
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import config, prefilter, runlog
-from .extract import ClaudeExtractor, Extractor, KeywordExtractor
+from .extract import ClaudeExtractor, Extractor, GitHubModelsExtractor, KeywordExtractor
 from .http import PoliteFetcher
 from .models import RawCandidate
 from .normalize import content_hash, stable_id
@@ -177,6 +177,16 @@ def dry_run_sources() -> list:
     return [FixtureSource(n, c) for n, c in by_source.items()] + [BrokenSource()]
 
 
+def choose_extractor() -> Extractor | None:
+    """Claude if a paid key is configured, else free GitHub Models, else nothing."""
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return ClaudeExtractor()
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        return GitHubModelsExtractor(token)
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="offline run with fixtures and no API calls")
@@ -191,13 +201,16 @@ def main(argv: list[str] | None = None) -> int:
             data_dir = args.data_dir or config.ROOT / "data-dryrun"
             log = run(data_dir, dry_run_sources(), KeywordExtractor(), None, fetcher, dry_run=True)
         else:
-            if not os.environ.get("ANTHROPIC_API_KEY"):
-                print("ERROR: ANTHROPIC_API_KEY is not set (add it as a GitHub Actions secret).", file=sys.stderr)
+            extractor = choose_extractor()
+            if extractor is None:
+                print("ERROR: no LLM credentials. In GitHub Actions GITHUB_TOKEN is provided automatically "
+                      "(free GitHub Models); locally set GITHUB_TOKEN or ANTHROPIC_API_KEY in .env.",
+                      file=sys.stderr)
                 return 2
             key = os.environ.get("TAVILY_API_KEY")
             tavily = TavilyClient(key, config.TAVILY_BUDGET_PER_RUN) if key else None
             data_dir = args.data_dir or config.DATA_DIR
-            log = run(data_dir, default_sources(), ClaudeExtractor(), tavily, fetcher)
+            log = run(data_dir, default_sources(), extractor, tavily, fetcher)
     finally:
         fetcher.close()
         if tavily:
