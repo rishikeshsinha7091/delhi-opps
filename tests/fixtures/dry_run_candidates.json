@@ -1,0 +1,8 @@
+[
+  {"url": "https://example.org/fixture/vlsi-rtl-intern-noida?utm_source=x", "title": "[FIXTURE] RTL Design Intern (VLSI) - Noida", "snippet": "Fictional fixture. Verilog/SystemVerilog RTL internship for 3rd-year ECE students, summer 2027, Noida.", "source": "tavily", "hints": {}},
+  {"url": "https://example.org/fixture/embedded-firmware-remote", "title": "[FIXTURE] Embedded Firmware Intern - Remote", "snippet": "Fictional fixture. STM32 firmware, RTOS, remote internship open to B.Tech students.", "source": "tavily", "hints": {}},
+  {"url": "https://example.org/fixture/edge-ai-hackathon", "title": "[FIXTURE] Edge AI Hackathon 2027", "snippet": "Fictional fixture. 36-hour TinyML hackathon for students, pan-India, online.", "source": "devfolio", "hints": {"type": "hackathon"}},
+  {"url": "https://example.org/fixture/senior-asic-manager", "title": "[FIXTURE] Senior ASIC Manager", "snippet": "Fictional fixture. 12+ years experience.", "source": "tavily", "hints": {}},
+  {"url": "https://example.org/fixture/marketing-intern", "title": "[FIXTURE] Marketing Intern", "snippet": "Fictional fixture. Social media marketing.", "source": "tavily", "hints": {}},
+  {"url": "https://example.org/fixture/semiconductor-workshop-delhi", "title": "[FIXTURE] Semiconductor Workshop, Delhi", "snippet": "Fictional fixture. One-day workshop on chip design for students in Delhi.", "source": "unstop", "hints": {"type": "event"}}
+]
