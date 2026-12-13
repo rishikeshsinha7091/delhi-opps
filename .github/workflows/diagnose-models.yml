@@ -1,0 +1,44 @@
+name: diagnose-models (temporary)
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  models: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Catalog
+        run: |
+          curl -sS -i https://models.github.ai/catalog/models \
+            -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2026-03-10" | head -c 3000; echo
+      - name: Chat completion (minimal)
+        run: |
+          for model in openai/gpt-4.1-mini openai/gpt-4o-mini; do
+            echo "=== $model"
+            curl -sS -i -X POST https://models.github.ai/inference/chat/completions \
+              -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2026-03-10" -H "Content-Type: application/json" \
+              -d "{\"model\":\"$model\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with the word hi.\"}]}" \
+              | head -c 2500; echo
+          done
+      - name: Chat completion via Python httpx (same as pipeline)
+        run: |
+          pip -q install httpx
+          python - <<'EOF'
+          import httpx, os
+          r = httpx.post("https://models.github.ai/inference/chat/completions",
+              headers={"Authorization": f"Bearer {os.environ['TOKEN']}",
+                       "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2026-03-10"},
+              json={"model": "openai/gpt-4.1-mini", "messages": [{"role": "user", "content": "Reply with the word hi."}]},
+              timeout=60)
+          print(r.status_code, dict(r.headers))
+          print(r.text[:1500])
+          print("request went to:", r.request.url, "proxy env:", {k: v for k, v in os.environ.items() if "proxy" in k.lower()})
+          EOF
