@@ -10,7 +10,8 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: write
+  contents: write   # commit data/listings.json
+  models: read      # free GitHub Models via GITHUB_TOKEN
 
 concurrency:
   group: pipeline
@@ -36,6 +37,9 @@ jobs:
 
       - name: Run pipeline
         env:
+          # Free default: GitHub Models with the workflow's built-in token (no secret needed).
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional paid upgrade: if this secret exists, Claude Haiku 5.5 is used instead.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           DELHIOPPS_REPO_URL: ${{ github.server_url }}/${{ github.repository }}

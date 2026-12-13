@@ -12,7 +12,7 @@ https://raw.githubusercontent.com/<your-username>/delhi-opps/main/data/listings.
 ## How it works
 
 ```
-sources ──► dedupe by URL ──► keyword prefilter ──► extract cache ──► Claude Haiku 5.5 ──► merge ──► listings.json
+sources ──► dedupe by URL ──► keyword prefilter ──► extract cache ──► LLM (free) ──► merge ──► listings.json
  (search,     (stable ID)       (free)               (skip unchanged)   (filter + fields)    (first/last seen,
   platforms,                                                                                  new flag, expiry)
   careers)
@@ -25,7 +25,7 @@ sources ──► dedupe by URL ──► keyword prefilter ──► extract ca
 | **Fallback** | When a platform is blocked or renders only with JavaScript, up to 2 platforms per run get a site-restricted Tavily search instead. Company career sites (mostly Workday/Eightfold single-page apps) are *only* reached that way, 2 companies per run, rotated. |
 | **Prefilter** | A free keyword match (VLSI, RTL, Verilog, FPGA, embedded, firmware, edge AI, …) drops obviously unrelated items and senior roles before anything is sent to the LLM. |
 | **Extract cache** | `data/extract_cache.json` stores a content hash per listing, so unchanged items are not sent to the LLM again. |
-| **LLM** | `claude-haiku-5-5` gets batches of 8 candidates with **structured outputs** (JSON schema) at low effort, decides relevance for your profile and extracts the fields. Output is validated: the link and ID always come from the candidate URL, invalid enums and dates become `null`, and the per-run cap is 60 candidates. |
+| **LLM** | By default **GitHub Models** (`openai/gpt-4.1-mini`), which is **free** and uses the workflow's built-in `GITHUB_TOKEN`, so there's no account or key to set up. It gets batches of 8 candidates with **structured outputs** (JSON schema), decides relevance for your profile and extracts the fields. Requests are spaced 5 s apart to stay inside the free tier's limits; if a daily limit is hit, the remaining items are simply retried on the next run. *Optional paid upgrade:* add an `ANTHROPIC_API_KEY` secret and Claude Haiku 5.5 (about $1/month) is used instead, with no code change. Output is validated: the link and ID always come from the candidate URL, invalid enums and dates become `null`, and the per-run cap is 60 candidates. |
 | **Merge** | Stable ID = sha1 of the normalised URL (tracking params, `www.`, `http`, trailing slashes and fragments removed). `first_seen` is kept, `last_seen` is updated, and `is_new` is true only on the run an item first appears. |
 | **Expiry** | Items whose deadline is before today (IST) are dropped. Items without a deadline are dropped after 21 days unseen, and any item is dropped after 45 days unseen. |
 | **Isolation** | A crashing or blocked source is logged and the run continues. The run is marked **failed** (and `listings.json` left untouched) only if *every* source errors or the Anthropic key is rejected. |
@@ -77,10 +77,12 @@ A source marked `skipped` because of robots.txt or a 403 is the intended behavio
 ### 1. Repository secrets
 In GitHub, open **the repo → Settings → Secrets and variables → Actions → New repository secret** and add:
 
-| Name | Where to get it |
-|---|---|
-| `ANTHROPIC_API_KEY` | platform.claude.com → API keys (needs a few dollars of credit; expected spend is about $1/month) |
-| `TAVILY_API_KEY` | app.tavily.com → API keys (the free tier of 1,000 searches/month is enough) |
+| Name | Needed? | Where to get it |
+|---|---|---|
+| `TAVILY_API_KEY` | **yes** | app.tavily.com → API keys (the free tier of 1,000 searches/month is enough) |
+| `ANTHROPIC_API_KEY` | no (optional paid upgrade) | platform.claude.com → API keys. Only add it if you want Claude Haiku 5.5 instead of the free GitHub Models; it costs about $1/month. |
+
+The free AI step needs no secret: GitHub provides `GITHUB_TOKEN` to the workflow automatically, and the workflow already has the `models: read` permission it needs.
 
 Keys are never committed. `.env` is in `.gitignore`; only `.env.example` is tracked.
 
@@ -93,7 +95,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pytest -q                              # unit + end-to-end tests, no network
 python -m pipeline.main --dry-run      # offline run with fixtures → data-dryrun/
-cp .env.example .env                   # fill in keys, then:
+cp .env.example .env                   # fill in TAVILY_API_KEY + GITHUB_TOKEN (a personal token) or ANTHROPIC_API_KEY, then:
 python -m pipeline.main                # real run → data/
 ```
 
@@ -104,17 +106,19 @@ Everything adjustable lives in `pipeline/config.py`: search queries, career doma
 | Variable | Default | Effect |
 |---|---|---|
 | `DELHIOPPS_TAVILY_BUDGET` | 8 | max Tavily searches per run (8 × 120 runs ≈ 960/month) |
-| `DELHIOPPS_LLM_MAX` | 60 | max candidates sent to Claude per run |
+| `DELHIOPPS_LLM_MAX` | 60 | max candidates sent to the LLM per run |
+| `DELHIOPPS_GITHUB_MODEL` | `openai/gpt-4.1-mini` | which GitHub Models model to use |
 
 ## Cost (estimate)
 
 | Item | Monthly |
 |---|---|
-| Claude Haiku 5.5 ($0.10 / M input, $0.50 / M output) | about $0.40–0.80 typical, under $1.50 at the 60-item cap every run |
-| Tavily | $0 within the free tier |
-| GitHub Actions | $0 (public repo) |
+| AI step: GitHub Models (default) | **$0**: free tier, rate limited; about 4–8 requests per run, ~30/day |
+| Tavily | **$0** within the free tier |
+| GitHub Actions | **$0** (public repo) |
+| *Optional:* Claude Haiku 5.5 instead | about $1/month (under $1.50 at the 60-item cap every run) |
 
-The estimated LLM cost of each run is in its run log (`llm.est_cost_usd`).
+**Default total: $0/month.** Each run's log shows which provider was used and the estimated cost (`llm.provider`, `llm.est_cost_usd`).
 
 ## Project layout
 
@@ -125,7 +129,7 @@ pipeline/
   http.py         polite fetcher (robots.txt, rate limit, block detection)
   normalize.py    URL normalisation, stable IDs
   prefilter.py    free keyword filter + prioritisation
-  extract.py      Claude Haiku 5.5 extraction (structured outputs)
+  extract.py      LLM extraction: GitHub Models (free default) or Claude Haiku 5.5 (optional)
   store.py        merge / dedupe / expiry / persistence
   runlog.py       run logs
   sources/        tavily.py, platforms.py, careers.py, base.py
