@@ -16,13 +16,30 @@ REPO_URL = os.environ.get("DELHIOPPS_REPO_URL", "https://github.com/delhi-opps")
 USER_AGENT = f"DelhiOppsBot/0.1 (+{REPO_URL}; student project, low volume)"
 
 # ---------- LLM ----------
-# Default backend: GitHub Models (free, uses the workflow's GITHUB_TOKEN).
-GITHUB_MODELS_URL = "https://models.github.ai/inference/chat/completions"
-# GitHub's examples show different X-GitHub-Api-Version values; the first that returns JSON is kept.
-# "" means "send no version header".
-GITHUB_MODELS_API_VERSIONS = ["2026-03-10", "2022-11-28", ""]
-GITHUB_MODEL = os.environ.get("DELHIOPPS_GITHUB_MODEL", "openai/gpt-4.1-mini")
-GITHUB_MODELS_MIN_INTERVAL_S = 5.0  # stay well under the free tier's per-minute limit
+# Free backends (OpenAI-compatible). The first one whose API key is set is used.
+# Model names change often, so each provider is asked which models exist: the
+# first available "preferred" model wins, then the newest model matching a
+# "family" hint. Override with DELHIOPPS_LLM_MODEL.
+FREE_PROVIDERS = {
+    "groq": {
+        "env": "GROQ_API_KEY",
+        "base_url": "https://api.groq.com/openai/v1",
+        "preferred_models": ["openai/gpt-oss-120b", "openai/gpt-oss-20b",
+                             "llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+        "family_hints": ["gpt-oss", "llama"],
+        "min_interval_s": 10.0,
+    },
+    "gemini": {
+        "env": "GEMINI_API_KEY",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "preferred_models": ["gemini-2.5-flash", "gemini-2.5-flash-lite"],
+        "family_hints": ["flash"],
+        "min_interval_s": 15.0,
+    },
+}
+LLM_MODEL_OVERRIDE = os.environ.get("DELHIOPPS_LLM_MODEL") or None
+NON_CHAT_MODEL_HINTS = ("embed", "whisper", "tts", "guard", "aqa", "imagen", "veo", "audio",
+                        "moderation", "transcribe", "image", "live", "native", "safeguard")
 # Optional upgrade: Claude Haiku 5.5, used instead when ANTHROPIC_API_KEY is set.
 MODEL = "claude-haiku-5-5"
 LLM_BATCH_SIZE = 8

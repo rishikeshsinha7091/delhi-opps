@@ -8,6 +8,7 @@ from pipeline.extract import ExtractResult, KeywordExtractor
 from pipeline.http import PoliteFetcher
 from pipeline.main import BrokenSource, FixtureSource, dry_run_sources, run
 from pipeline.models import RawCandidate
+from pipeline.normalize import stable_id
 
 T0 = datetime(2026, 12, 13, 0, 30, tzinfo=timezone.utc)
 
@@ -108,3 +109,36 @@ def test_extractor_crash_still_saves_run_log(tmp_path):
     assert log.outcome == "degraded"
     latest = json.loads((tmp_path / "runs" / "latest.json").read_text())
     assert "extractor crashed: ValueError: boom" in latest["llm"]["errors"][0]
+
+
+def test_keyword_items_are_rechecked_once_an_ai_key_is_added(tmp_path):
+    good, junk = c("https://a.com/good"), c("https://a.com/junk", title="VLSI course discount", snippet="asic")
+    src = [FixtureSource("tavily", [good, junk])]
+    run(tmp_path, src, KeywordExtractor(), None, fetcher(), now=T0)  # keyword mode publishes both
+    assert json.loads((tmp_path / "listings.json").read_text())["count"] == 2
+
+    class FakeAI:
+        name = "groq"
+
+        def __init__(self):
+            self.sent = []
+
+        def extract(self, cands, today):
+            self.sent.append([x.url for x in cands])
+            out = KeywordExtractor().extract(cands, today)
+            jid = stable_id("https://a.com/junk")
+            out.processed_ids[jid] = False
+            out.listings = [l for l in out.listings if l.id != jid]
+            return out
+
+    ai = FakeAI()
+    log = run(tmp_path, src, ai, None, fetcher(), now=T0 + timedelta(hours=6))
+    assert sorted(ai.sent[0]) == ["https://a.com/good", "https://a.com/junk"]  # not skipped by cache
+    items = json.loads((tmp_path / "listings.json").read_text())["items"]
+    assert [i["link"] for i in items] == ["https://a.com/good"]
+    assert log.merge["dropped_on_recheck"] == 1
+    cache = json.loads((tmp_path / "extract_cache.json").read_text())
+    assert {v["via"] for v in cache.values()} == {"groq"}
+
+    run(tmp_path, src, ai, None, fetcher(), now=T0 + timedelta(hours=12))
+    assert len(ai.sent) == 1  # third run: AI results cached, nothing re-sent

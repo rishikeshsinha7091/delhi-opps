@@ -1,6 +1,6 @@
 """Run the pipeline once: collect → prefilter → extract → merge → write.
 
-    python -m pipeline.main              # real run (GITHUB_TOKEN or ANTHROPIC_API_KEY; TAVILY_API_KEY recommended)
+    python -m pipeline.main              # real run (TAVILY_API_KEY + GROQ_API_KEY / GEMINI_API_KEY / ANTHROPIC_API_KEY)
     python -m pipeline.main --dry-run    # offline: fixture candidates, keyword extractor, writes to data-dryrun/
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import config, prefilter, runlog
-from .extract import ClaudeExtractor, ExtractResult, Extractor, GitHubModelsExtractor, KeywordExtractor
+from .extract import ClaudeExtractor, ExtractResult, Extractor, KeywordExtractor, OpenAICompatExtractor
 from .http import PoliteFetcher
 from .models import RawCandidate
 from .normalize import content_hash, stable_id
@@ -94,11 +94,13 @@ def run(data_dir: Path, sources, extractor: Extractor, tavily: TavilyClient | No
     by_id = unique_by_id(raw, log)
 
     passed = {cid: c for cid, c in by_id.items() if prefilter.passes(c)}
+    via = getattr(extractor, "name", type(extractor).__name__)
     todo, cache_hits = [], 0
     for cid, c in passed.items():
         h = content_hash(c.title, c.snippet)
         entry = cache.get(cid)
-        if entry and entry.get("hash") == h:
+        upgrade = entry is not None and entry.get("via") == "keyword" and via != "keyword"
+        if entry and entry.get("hash") == h and not upgrade:
             cache_hits += 1
             entry["last_seen"] = iso(now)
         else:
@@ -119,11 +121,15 @@ def run(data_dir: Path, sources, extractor: Extractor, tavily: TavilyClient | No
             cid = stable_id(c.url)
             if cid in result.processed_ids:
                 cache[cid] = {"hash": content_hash(c.title, c.snippet),
-                              "relevant": result.processed_ids[cid], "last_seen": iso(now)}
+                              "relevant": result.processed_ids[cid], "last_seen": iso(now), "via": via}
         log.llm = {**result.usage.to_dict(), "errors": result.errors}
         log.errors.extend(f"llm: {e}" for e in result.errors)
 
-    items, merge_stats = merge(previous, fresh, by_id.keys(), now)
+    # An item published earlier (e.g. by keyword mode) that the extractor now rejects is removed.
+    rejected = {cid for cid, ok in (result.processed_ids.items() if result else []) if not ok}
+    kept_previous = [p for p in previous if p.id not in rejected]
+    items, merge_stats = merge(kept_previous, fresh, by_id.keys(), now)
+    merge_stats["dropped_on_recheck"] = len(previous) - len(kept_previous)
 
     cutoff = now - timedelta(days=config.EXTRACT_CACHE_TTL_DAYS)
     cache = {k: v for k, v in cache.items() if parse_iso(v["last_seen"]) >= cutoff}
@@ -183,14 +189,15 @@ def dry_run_sources() -> list:
     return [FixtureSource(n, c) for n, c in by_source.items()] + [BrokenSource()]
 
 
-def choose_extractor() -> Extractor | None:
-    """Claude if a paid key is configured, else free GitHub Models, else nothing."""
+def choose_extractor() -> Extractor:
+    """Paid Claude if its key is set, else the first free provider with a key, else keywords only."""
     if os.environ.get("ANTHROPIC_API_KEY"):
         return ClaudeExtractor()
-    token = os.environ.get("GITHUB_TOKEN")
-    if token:
-        return GitHubModelsExtractor(token)
-    return None
+    for provider, spec in config.FREE_PROVIDERS.items():
+        key = os.environ.get(spec["env"])
+        if key:
+            return OpenAICompatExtractor(provider, key, model=config.LLM_MODEL_OVERRIDE)
+    return KeywordExtractor()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -208,11 +215,9 @@ def main(argv: list[str] | None = None) -> int:
             log = run(data_dir, dry_run_sources(), KeywordExtractor(), None, fetcher, dry_run=True)
         else:
             extractor = choose_extractor()
-            if extractor is None:
-                print("ERROR: no LLM credentials. In GitHub Actions GITHUB_TOKEN is provided automatically "
-                      "(free GitHub Models); locally set GITHUB_TOKEN or ANTHROPIC_API_KEY in .env.",
-                      file=sys.stderr)
-                return 2
+            if isinstance(extractor, KeywordExtractor):
+                print("NOTE: no AI key set (GROQ_API_KEY, GEMINI_API_KEY or ANTHROPIC_API_KEY); "
+                      "using keyword-only matching, results will be rough.", file=sys.stderr)
             key = os.environ.get("TAVILY_API_KEY")
             tavily = TavilyClient(key, config.TAVILY_BUDGET_PER_RUN) if key else None
             data_dir = args.data_dir or config.DATA_DIR

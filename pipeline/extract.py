@@ -1,10 +1,11 @@
 """Relevance filtering and field extraction with an LLM.
 
-Two backends share one prompt, one JSON schema and one validator:
-- GitHubModelsExtractor (default, free): GitHub Models via the workflow's own
-  GITHUB_TOKEN, no extra account or key.
-- ClaudeExtractor (optional upgrade): Claude Haiku 5.5, used when an
+All backends share one prompt, one JSON schema and one validator:
+- OpenAICompatExtractor (free): Groq or Google Gemini free tiers, chosen by
+  which API key is configured.
+- ClaudeExtractor (optional paid upgrade): Claude Haiku 5.5, used when an
   ANTHROPIC_API_KEY is set.
+- KeywordExtractor: no key at all; free, offline, rough results.
 
 Candidates go to the model in small batches. Structured outputs guarantee the
 reply is JSON matching EXTRACTION_SCHEMA, so there is no free-text parsing.
@@ -167,6 +168,8 @@ def to_listing(c: RawCandidate, r: dict) -> Listing | None:
 
 
 class ClaudeExtractor:
+    name = "anthropic"
+
     def __init__(self, client=None):
         import anthropic
 
@@ -212,100 +215,148 @@ class ClaudeExtractor:
         apply_results(batch, json.loads(text).get("results", []), out)
 
 
-class GitHubModelsExtractor:
-    """Free extraction through GitHub Models (OpenAI-compatible chat completions).
+class OpenAICompatExtractor:
+    """Extraction through any OpenAI-compatible chat-completions API (free tiers).
 
-    In GitHub Actions the workflow's own GITHUB_TOKEN works as the key, as long as
-    the workflow grants `permissions: models: read`. The free tier is rate limited
-    (per minute and per day), so requests are spaced out and a rate-limit reply
-    stops the step for this run: the remaining items stay uncached and are retried
-    on the next run.
+    Used for Groq and Google Gemini (see config.FREE_PROVIDERS). Free tiers change,
+    so this class is defensive:
+    - It asks the provider which models exist and picks the configured one, or the
+      first available model from the provider's preference list.
+    - It asks for strict JSON-schema output, and falls back to plain JSON mode
+      (schema described in the prompt) if the model doesn't support schemas.
+    - It spaces requests out, honours short `retry-after` waits on 429, and stops
+      on a long rate limit: unprocessed items stay uncached and are retried on the
+      next run.
     """
 
-    def __init__(self, token: str, model: str | None = None, client=None,
+    MAX_RATE_LIMIT_WAITS = 3
+    MAX_WAIT_S = 65.0
+
+    def __init__(self, provider: str, api_key: str, model: str | None = None, client=None,
                  min_interval: float | None = None, sleep=time.sleep):
         import httpx
 
+        spec = config.FREE_PROVIDERS[provider]
         self._httpx = httpx
-        self.token = token
-        self.model = model or config.GITHUB_MODEL
-        self.client = client or httpx.Client(timeout=90)
-        self.min_interval = config.GITHUB_MODELS_MIN_INTERVAL_S if min_interval is None else min_interval
+        self.name = provider
+        self.base_url = spec["base_url"].rstrip("/")
+        self.api_key = api_key
+        self.preferred = [model] if model else []
+        self.preferred += spec["preferred_models"]
+        self.family_hints = spec.get("family_hints", [])
+        self.model: str | None = None
+        self.client = client or httpx.Client(timeout=120)
+        self.min_interval = spec["min_interval_s"] if min_interval is None else min_interval
         self._sleep = sleep
-        self.api_version: str | None = None  # settled by the first request that gets a JSON reply
+        self.json_mode = "schema"  # downgraded to "object" if the model rejects schemas
 
-    def _headers(self, version: str) -> dict:
-        h = {"Authorization": f"Bearer {self.token}", "Accept": "application/vnd.github+json"}
-        if version:
-            h["X-GitHub-Api-Version"] = version
-        return h
+    # ----- helpers -----
+    def _headers(self) -> dict:
+        return {"Authorization": f"Bearer {self.api_key}", "Accept": "application/json"}
 
-    def _post(self, body: dict):
-        """POST once; on the first call, try each configured API version until one gives JSON."""
-        versions = [self.api_version] if self.api_version is not None else config.GITHUB_MODELS_API_VERSIONS
-        resp = None
-        for i, version in enumerate(versions):
-            if i:
-                self._sleep(self.min_interval)
-            resp = self.client.post(config.GITHUB_MODELS_URL, headers=self._headers(version), json=body)
-            if resp.status_code in (401, 403, 429) or _is_json(resp):
-                if self.api_version is None and _is_json(resp) and resp.status_code < 400:
-                    self.api_version = version
-                return resp
-        return resp
+    def _pick_model(self, out: ExtractResult) -> bool:
+        """Choose a model that the provider currently serves. False = can't continue."""
+        try:
+            resp = self.client.get(f"{self.base_url}/models", headers=self._headers())
+        except self._httpx.HTTPError as exc:
+            out.errors.append(f"could not list {self.name} models: {exc}")
+            self.model = self.preferred[0]
+            return True
+        if resp.status_code in (401, 403):
+            out.errors.append(f"authentication failed, stopping LLM step: {self.name} HTTP "
+                              f"{resp.status_code}: {resp.text[:200]}")
+            return False
+        try:
+            available = [m["id"] for m in resp.json().get("data", []) if isinstance(m, dict) and m.get("id")]
+        except (ValueError, AttributeError):
+            available = []
+        # Gemini lists ids as "models/gemini-x"; compare on the last path segment.
+        short = {a.rsplit("/", 1)[-1]: a for a in available}
+        for want in self.preferred:
+            if want in available or want in short:
+                self.model = want if want in available else short[want].rsplit("/", 1)[-1]
+                return True
+        chat = [a for a in short if not any(b in a for b in config.NON_CHAT_MODEL_HINTS)]
+        family = [a for a in chat if any(h in a for h in self.family_hints)]
+        if family or chat:
+            self.model = sorted(family or chat, reverse=True)[0]  # newest-looking name first
+            out.errors.append(f"none of the preferred {self.name} models are available; using {self.model}")
+            return True
+        if available:
+            out.errors.append(f"{self.name} lists no usable chat model: {available[:10]}")
+            return False
+        self.model = self.preferred[0]  # listing failed or was empty: try the first choice anyway
+        return True
 
+    def _body(self, batch: list[RawCandidate], today: date) -> dict:
+        user = render_batch(batch, today)
+        if self.json_mode == "schema":
+            fmt = {"type": "json_schema",
+                   "json_schema": {"name": "extraction", "strict": True, "schema": EXTRACTION_SCHEMA}}
+        else:
+            fmt = {"type": "json_object"}
+            user += ("\n\nReply with only a JSON object that matches this JSON schema:\n"
+                     + json.dumps(EXTRACTION_SCHEMA, separators=(",", ":")))
+        return {
+            "model": self.model,
+            "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}],
+            "response_format": fmt,
+            "temperature": 0,
+            "max_tokens": 4000,
+        }
+
+    # ----- main loop -----
     def extract(self, cands: list[RawCandidate], today: date) -> ExtractResult:
-        out = ExtractResult(usage=Usage(provider="github-models", model=self.model))
-        for n, start in enumerate(range(0, len(cands), config.LLM_BATCH_SIZE)):
-            batch = cands[start: start + config.LLM_BATCH_SIZE]
+        out = ExtractResult(usage=Usage(provider=self.name))
+        if not self._pick_model(out):
+            return out
+        out.usage.model = self.model or ""
+        waits = 0
+        batches = [cands[i: i + config.LLM_BATCH_SIZE] for i in range(0, len(cands), config.LLM_BATCH_SIZE)]
+        n = 0
+        while n < len(batches):
+            batch = batches[n]
             if n:
                 self._sleep(self.min_interval)
             try:
-                resp = self._post(self._body(batch, today))
+                resp = self.client.post(f"{self.base_url}/chat/completions", headers=self._headers(),
+                                        json=self._body(batch, today))
             except self._httpx.HTTPError as exc:
                 out.errors.append(f"batch {n}: {type(exc).__name__}: {exc}")
+                n += 1
                 continue
-            if resp.status_code in (401, 403):
-                out.errors.append(
-                    f"authentication failed, stopping LLM step: HTTP {resp.status_code} "
-                    f"(does the workflow have `permissions: models: read`?) {resp.text[:200]}")
+            status = resp.status_code
+            if status in (401, 403):
+                out.errors.append(f"authentication failed, stopping LLM step: {self.name} HTTP {status}: "
+                                  f"{resp.text[:200]}")
                 break
-            if resp.status_code == 429:
-                left = len(cands) - start
-                out.errors.append(f"rate limited by GitHub Models; {left} items deferred to next run: {resp.text[:200]}")
+            if status == 429:
+                wait = _retry_after(resp)
+                if wait is not None and wait <= self.MAX_WAIT_S and waits < self.MAX_RATE_LIMIT_WAITS:
+                    waits += 1
+                    self._sleep(wait + 1)
+                    continue  # same batch again
+                left = sum(len(b) for b in batches[n:])
+                out.errors.append(f"rate limited by {self.name}; {left} items deferred to next run: "
+                                  f"{resp.text[:200]}")
                 break
-            if resp.status_code >= 400:
-                out.errors.append(f"batch {n}: HTTP {resp.status_code}: {resp.text[:300]}")
+            if status == 400 and self.json_mode == "schema" and _mentions_format(resp.text):
+                self.json_mode = "object"
+                out.errors.append(f"{self.model} rejected JSON-schema output; using plain JSON mode")
+                continue  # same batch again
+            if status >= 400:
+                out.errors.append(f"batch {n}: HTTP {status}: {resp.text[:300]}")
+                n += 1
                 continue
-            try:
-                data = resp.json() if resp.status_code == 200 else None
-            except ValueError:
-                data = None
-            if not isinstance(data, dict):
-                # Redirects, empty bodies, HTML pages: the endpoint itself is wrong or changed.
-                # Every batch would fail the same way, so stop and record what came back.
+            data = resp.json() if _is_json(resp) else None
+            if data is None:
                 out.errors.append(
-                    f"unexpected reply from GitHub Models, stopping LLM step: HTTP {resp.status_code}, "
-                    f"content-type={resp.headers.get('content-type')!r}, "
-                    f"location={resp.headers.get('location')!r}, body={resp.text[:300]!r}")
+                    f"unexpected reply from {self.name}, stopping LLM step: HTTP {status}, "
+                    f"content-type={resp.headers.get('content-type')!r}, body={resp.text[:300]!r}")
                 break
             self._read(batch, data, out, n)
+            n += 1
         return out
-
-    def _body(self, batch: list[RawCandidate], today: date) -> dict:
-        return {
-            "model": self.model,
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": render_batch(batch, today)},
-            ],
-            "response_format": {
-                "type": "json_schema",
-                "json_schema": {"name": "extraction", "strict": True, "schema": EXTRACTION_SCHEMA},
-            },
-            "temperature": 0,
-            "max_tokens": 3000,
-        }
 
     def _read(self, batch: list[RawCandidate], data: dict, out: ExtractResult, n: int) -> None:
         u = data.get("usage") or {}
@@ -323,11 +374,38 @@ class GitHubModelsExtractor:
                               f"{len(batch)} items deferred")
             return
         try:
-            results = json.loads(message.get("content") or "").get("results", [])
-        except (json.JSONDecodeError, AttributeError):
+            parsed = json.loads(_strip_fences(message.get("content") or ""))
+            results = parsed.get("results", []) if isinstance(parsed, dict) else []
+        except json.JSONDecodeError:
             out.errors.append(f"batch {n}: reply was not valid JSON; {len(batch)} items deferred")
             return
-        apply_results(batch, results, out)
+        apply_results(batch, [r for r in results if isinstance(r, dict)], out)
+
+
+def _retry_after(resp) -> float | None:
+    for h in ("retry-after", "x-ratelimit-reset-requests", "x-ratelimit-reset-tokens"):
+        v = resp.headers.get(h)
+        if not v:
+            continue
+        v = v.strip().rstrip("s")  # Groq sends e.g. "7.66s"
+        try:
+            return float(v)
+        except ValueError:
+            continue
+    return None
+
+
+def _mentions_format(text: str) -> bool:
+    t = text.lower()
+    return "response_format" in t or "json_schema" in t or "json schema" in t
+
+
+def _strip_fences(s: str) -> str:
+    s = s.strip()
+    if s.startswith("```"):
+        s = s.split("\n", 1)[1] if "\n" in s else ""
+        s = s.rsplit("```", 1)[0]
+    return s.strip()
 
 
 def _is_json(resp) -> bool:
@@ -350,12 +428,14 @@ def apply_results(batch: list[RawCandidate], results: list[dict], out: ExtractRe
 
 
 class KeywordExtractor:
-    """Offline stand-in for --dry-run: no network, no cost, rough results."""
+    """No-AI fallback (and --dry-run): no network, no cost, rough results."""
+
+    name = "keyword"
 
     def extract(self, cands: list[RawCandidate], today: date) -> ExtractResult:
         from .prefilter import keyword_score
 
-        out = ExtractResult()
+        out = ExtractResult(usage=Usage(provider="keyword", model="none"))
         results = []
         for i, c in enumerate(cands):
             text = f"{c.title} {c.snippet}".lower()
