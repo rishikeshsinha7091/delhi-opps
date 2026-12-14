@@ -88,6 +88,10 @@ def run(data_dir: Path, sources, extractor: Extractor, tavily: TavilyClient | No
 
     previous = load_listings(listings_path)
     cache: dict[str, dict] = load_json(cache_path, {})
+    for p in previous:  # listings written before `checked_by` existed: recover it from the cache
+        if cache.get(p.id, {}).get("via") == "keyword":
+            p.checked_by = "keyword"
+            p.relevance = min(p.relevance, config.KEYWORD_MAX_RELEVANCE)
 
     ctx = RunContext(fetcher=fetcher, tavily=tavily, run_number=run_number)
     raw = collect(sources, ctx, log)

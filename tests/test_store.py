@@ -83,3 +83,9 @@ def test_round_trip_through_json(tmp_path):
     # Merging a loaded file again behaves the same as in-memory state.
     run2, stats = merge(loaded, [], [], T2)
     assert stats["new"] == 0 and not any(i.is_new for i in run2)
+
+
+def test_ai_checked_listings_rank_above_keyword_matches():
+    items, _ = merge([], [make("https://x.com/kw", relevance=55, checked_by="keyword"),
+                          make("https://x.com/ai", relevance=45)], [], T0)
+    assert [i.link for i in items] == ["https://x.com/ai", "https://x.com/kw"]

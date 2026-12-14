@@ -22,7 +22,7 @@ from ..models import RawCandidate
 from .base import RunContext, SourceResult
 from .tavily import BudgetExhausted
 
-MAX_CARD_TEXT = 600
+MAX_CARD_TEXT = 1200
 
 
 @dataclass
@@ -66,7 +66,7 @@ class PlatformSource:
             url = urljoin(base_url, a["href"]).split("#")[0]
             if not self.link_pattern.search(url):
                 continue
-            card = _card_for(a)
+            card = _card_for(a, self.link_pattern, base_url)
             title = _clean(a.get_text(" ")) or _clean(a.get("title", "")) or _title_from_url(url)
             snippet = _clean(card.get_text(" "))[:MAX_CARD_TEXT] if card is not None else ""
             hints = {"type": self.default_type} if self.default_type else {}
@@ -92,16 +92,24 @@ class PlatformSource:
                             note=f"{reason}; used site-restricted search ({len(found)} results)")
 
 
-def _card_for(a):
-    """Walk up a few levels to find the element that holds the whole listing card."""
+def _card_for(a, pattern: re.Pattern, base_url: str):
+    """The largest ancestor of `a` that contains exactly one listing link: the whole card.
+
+    Climbing stops just before an element that would also hold a second listing (the
+    list container), so card text such as stipend, location and deadline is included
+    without mixing in neighbouring cards. Independent of the site's class names.
+    """
+    target = urljoin(base_url, a["href"]).split("#")[0]
     node = a
-    for _ in range(4):
+    for _ in range(12):
         parent = node.parent
-        if parent is None or parent.name in ("body", "html", "main"):
+        if parent is None or parent.name in ("body", "html", "[document]"):
+            break
+        links = {urljoin(base_url, x["href"]).split("#")[0] for x in parent.find_all("a", href=True)}
+        listing_links = {u for u in links if pattern.search(u)}
+        if listing_links - {target}:
             break
         node = parent
-        if len(_clean(node.get_text(" "))) > 120:
-            break
     return node
 
 

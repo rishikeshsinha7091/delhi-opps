@@ -55,12 +55,13 @@ sources ──► dedupe by URL ──► keyword prefilter ──► extract ca
     "source": "internshala",
     "first_seen": "2026-12-13T00:30:05Z",
     "last_seen": "2026-12-13T00:30:05Z",
-    "is_new": true
+    "is_new": true,
+    "checked_by": "ai"                  // "ai" | "keyword" (rough match, not yet AI-checked)
   }]
 }
 ```
 
-Items are sorted by relevance, then by deadline.
+Items are sorted with AI-checked ones first, then by relevance, then by deadline. Keyword-only matches are capped at relevance 55.
 
 ## Run logs
 

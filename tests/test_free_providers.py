@@ -209,3 +209,19 @@ def test_choose_extractor(monkeypatch):
     assert choose_extractor().name == "groq"
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test")
     assert isinstance(choose_extractor(), ClaudeExtractor)
+
+
+def test_reasoning_effort_low_for_gpt_oss_and_dropped_if_rejected():
+    srv = Server([(400, {"error": {"message": "unknown parameter: reasoning_effort"}}),
+                  (200, completion([result(0)]))])
+    ex = make(srv)
+    out = ex.extract([cand("https://a.com/1")], TODAY)
+    assert srv.posts[0]["body"]["reasoning_effort"] == "low"
+    assert "reasoning_effort" not in srv.posts[1]["body"]
+    assert len(out.listings) == 1
+
+
+def test_no_reasoning_effort_for_other_models():
+    srv = Server([(200, completion([result(0)]))], model_list=models("llama-3.1-8b-instant"))
+    make(srv).extract([cand("https://a.com/1")], TODAY)
+    assert "reasoning_effort" not in srv.posts[0]["body"]

@@ -133,7 +133,7 @@ def render_batch(cands: list[RawCandidate], today: date) -> str:
     return "\n".join(lines)
 
 
-def to_listing(c: RawCandidate, r: dict) -> Listing | None:
+def to_listing(c: RawCandidate, r: dict, checked_by: str = "ai") -> Listing | None:
     """Validate one model result against its candidate. None if unusable or not relevant."""
     if not r.get("relevant"):
         return None
@@ -164,6 +164,7 @@ def to_listing(c: RawCandidate, r: dict) -> Listing | None:
         domain=domain,
         relevance=relevance,
         source=c.source,
+        checked_by=checked_by,
     )
 
 
@@ -229,8 +230,8 @@ class OpenAICompatExtractor:
       next run.
     """
 
-    MAX_RATE_LIMIT_WAITS = 3
-    MAX_WAIT_S = 65.0
+    MAX_RATE_LIMIT_WAITS = 8   # free tiers have small per-minute token budgets; waiting is cheap
+    MAX_WAIT_S = 90.0
 
     def __init__(self, provider: str, api_key: str, model: str | None = None, client=None,
                  min_interval: float | None = None, sleep=time.sleep):
@@ -249,6 +250,7 @@ class OpenAICompatExtractor:
         self.min_interval = spec["min_interval_s"] if min_interval is None else min_interval
         self._sleep = sleep
         self.json_mode = "schema"  # downgraded to "object" if the model rejects schemas
+        self.send_reasoning_effort = True  # dropped if the provider rejects the parameter
 
     # ----- helpers -----
     def _headers(self) -> dict:
@@ -303,6 +305,8 @@ class OpenAICompatExtractor:
             "response_format": fmt,
             "temperature": 0,
             "max_tokens": 4000,
+            # Reasoning models (gpt-oss) otherwise spend most of a small free token budget thinking.
+            **({"reasoning_effort": "low"} if self.send_reasoning_effort and "gpt-oss" in (self.model or "") else {}),
         }
 
     # ----- main loop -----
@@ -340,6 +344,9 @@ class OpenAICompatExtractor:
                 out.errors.append(f"rate limited by {self.name}; {left} items deferred to next run: "
                                   f"{resp.text[:200]}")
                 break
+            if status == 400 and self.send_reasoning_effort and "reasoning_effort" in resp.text:
+                self.send_reasoning_effort = False
+                continue  # same batch again, without the parameter
             if status == 400 and self.json_mode == "schema" and _mentions_format(resp.text):
                 self.json_mode = "object"
                 out.errors.append(f"{self.model} rejected JSON-schema output; using plain JSON mode")
@@ -415,13 +422,14 @@ def _is_json(resp) -> bool:
         return False
 
 
-def apply_results(batch: list[RawCandidate], results: list[dict], out: ExtractResult) -> None:
+def apply_results(batch: list[RawCandidate], results: list[dict], out: ExtractResult,
+                  checked_by: str = "ai") -> None:
     for r in results:
         idx = r.get("candidate_index")
         if not isinstance(idx, int) or not 0 <= idx < len(batch):
             continue
         c = batch[idx]
-        listing = to_listing(c, r)
+        listing = to_listing(c, r, checked_by)
         out.processed_ids[stable_id(c.url)] = listing is not None
         if listing:
             out.listings.append(listing)
@@ -447,7 +455,9 @@ class KeywordExtractor:
                 "candidate_index": i, "relevant": score > 0, "title": c.title, "org": c.hints.get("org"),
                 "type": ltype, "location": None, "mode": "remote" if "remote" in text or "work from home" in text else None,
                 "deadline": None, "stipend": None, "summary": c.snippet[:300],
-                "domain": "vlsi" if score >= 3 else "embedded", "relevance": min(100, 40 + 10 * score),
+                "domain": "vlsi" if score >= 3 else "embedded",
+                # Capped low so unverified keyword matches never outrank AI-checked listings.
+                "relevance": min(config.KEYWORD_MAX_RELEVANCE, 40 + 5 * score),
             })
-        apply_results(cands, results, out)
+        apply_results(cands, results, out, checked_by="keyword")
         return out

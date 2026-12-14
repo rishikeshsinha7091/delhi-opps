@@ -142,3 +142,23 @@ def test_keyword_items_are_rechecked_once_an_ai_key_is_added(tmp_path):
 
     run(tmp_path, src, ai, None, fetcher(), now=T0 + timedelta(hours=12))
     assert len(ai.sent) == 1  # third run: AI results cached, nothing re-sent
+
+
+def test_keyword_listings_are_labelled_and_capped(tmp_path):
+    run(tmp_path, [FixtureSource("tavily", [c("https://a.com/1", snippet="verilog asic vlsi rtl fpga soc")])],
+        KeywordExtractor(), None, fetcher(), now=T0)
+    item = json.loads((tmp_path / "listings.json").read_text())["items"][0]
+    assert item["checked_by"] == "keyword" and item["relevance"] <= 55
+
+
+def test_old_keyword_listings_are_backfilled_from_cache(tmp_path):
+    run(tmp_path, [FixtureSource("tavily", [c("https://a.com/1")])], KeywordExtractor(), None, fetcher(), now=T0)
+    path = tmp_path / "listings.json"
+    data = json.loads(path.read_text())
+    for i in data["items"]:  # simulate a file written before checked_by existed
+        del i["checked_by"]
+        i["relevance"] = 100
+    path.write_text(json.dumps(data))
+    run(tmp_path, [], KeywordExtractor(), None, fetcher(), now=T0 + timedelta(hours=6))
+    item = json.loads(path.read_text())["items"][0]
+    assert item["checked_by"] == "keyword" and item["relevance"] == 55

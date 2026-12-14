@@ -41,6 +41,8 @@ class Listing:
     first_seen: str = ""
     last_seen: str = ""
     is_new: bool = False
+    # "ai" = checked and extracted by an LLM; "keyword" = rough keyword-only match, not yet AI-checked
+    checked_by: str = "ai"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

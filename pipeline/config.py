@@ -46,6 +46,7 @@ LLM_BATCH_SIZE = 8
 LLM_MAX_CANDIDATES_PER_RUN = int(os.environ.get("DELHIOPPS_LLM_MAX", "60"))
 LLM_TEXT_CHARS = 1500
 MIN_RELEVANCE = 40  # extracted items below this score are not published
+KEYWORD_MAX_RELEVANCE = 55  # keyword-only matches are ranked below AI-checked ones
 EXTRACT_CACHE_TTL_DAYS = 45  # forget cache entries not seen for this long
 
 # ---------- HTTP politeness ----------

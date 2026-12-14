@@ -112,3 +112,11 @@ def test_sources_skip_cleanly_without_tavily_key():
     ctx = RunContext(fetcher=fetcher({}), tavily=None, run_number=0)
     assert SearchSource().fetch(ctx).status == "skipped"
     assert CareersSource().fetch(ctx).status == "skipped"
+
+
+def test_card_text_includes_details_but_not_neighbours():
+    html = (FIXTURES / "nested_cards.html").read_text()
+    cands = {c.title: c for c in INTERNSHALA.parse(html, "https://internshala.com/internships/vlsi-internship/")}
+    vlsi = cands["VLSI Intern"].snippet
+    assert "₹12,000" in vlsi and "20 Jan" in vlsi and "Noida" in vlsi
+    assert "Embedded" not in vlsi and "₹8,000" not in vlsi

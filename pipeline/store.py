@@ -105,7 +105,8 @@ def merge(
 
 def _sort_key(item: Listing) -> tuple:
     deadline = parse_deadline(item.deadline)
-    return (-int(item.relevance or 0), deadline or date.max, item.title.lower())
+    unverified = item.checked_by != "ai"  # AI-checked listings first, then keyword-only matches
+    return (unverified, -int(item.relevance or 0), deadline or date.max, item.title.lower())
 
 
 # ---------- persistence ----------
