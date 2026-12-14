@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T07:09:02Z",
-  "run_id": "20261214T070902Z",
-  "count": 131,
-  "new_count": 44,
+  "generated_at": "2026-12-14T09:19:18Z",
+  "run_id": "20261214T091918Z",
+  "count": 129,
+  "new_count": 3,
   "items": [
     {
       "id": "e1dccf6624a835fc",
@@ -39,7 +39,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "9c77875d62bc95f4",
@@ -57,7 +57,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "3ff2bab5972fc44d",
@@ -218,8 +218,8 @@
       "relevance": 100,
       "source": "unstop(search)",
       "first_seen": "2026-12-14T07:09:02Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
     },
     {
       "id": "7728509633e193a2",
@@ -237,7 +237,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "1f4787728511d62e",
@@ -255,7 +255,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "9d7f0c5055378451",
@@ -273,7 +273,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "34be8a9d6d9bb40e",
@@ -309,7 +309,7 @@
       "source": "careers:Intel",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "f545d35e51e69082",
@@ -327,7 +327,7 @@
       "source": "careers:Renesas",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "2b28ac8bab7c8c39",
@@ -345,7 +345,7 @@
       "source": "careers:Renesas",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "550987b71544f22c",
@@ -363,7 +363,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "3b091ecf8deb5e2f",
@@ -434,8 +434,8 @@
       "relevance": 100,
       "source": "unstop(search)",
       "first_seen": "2026-12-14T07:09:02Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
     },
     {
       "id": "4f1fe4f4d37bc57a",
@@ -470,8 +470,8 @@
       "relevance": 100,
       "source": "unstop(search)",
       "first_seen": "2026-12-14T07:09:02Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
     },
     {
       "id": "e82c78ab8eda8c9e",
@@ -489,7 +489,7 @@
       "source": "careers:Renesas",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "8ebcb8b82eb71144",
@@ -507,7 +507,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "2eb19ab8900773d2",
@@ -525,7 +525,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "220685968fc68cb8",
@@ -579,7 +579,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "d7fdef2f5cb0ba80",
@@ -633,7 +633,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "abacc5d2e1fbe894",
@@ -669,7 +669,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "8a67b5968c4c05aa",
@@ -687,7 +687,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "7f882d63848db159",
@@ -705,7 +705,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "18675b66077aaeac",
@@ -723,7 +723,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "f68152562d6ed5ee",
@@ -741,7 +741,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "9effe77f235b3d5d",
@@ -795,7 +795,7 @@
       "source": "careers:Renesas",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "7a98083e77ddd866",
@@ -812,8 +812,8 @@
       "relevance": 90,
       "source": "unstop(search)",
       "first_seen": "2026-12-14T07:09:02Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
     },
     {
       "id": "e3463104288c7e16",
@@ -830,8 +830,8 @@
       "relevance": 90,
       "source": "unstop(search)",
       "first_seen": "2026-12-14T07:09:02Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
     },
     {
       "id": "9e9169f2e006439d",
@@ -849,7 +849,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "fc7ca1291c0fdbfc",
@@ -866,8 +866,8 @@
       "relevance": 90,
       "source": "unstop(search)",
       "first_seen": "2026-12-14T07:09:02Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
     },
     {
       "id": "5bed913fc549d910",
@@ -885,7 +885,79 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": false
+    },
+    {
+      "id": "94d51a03b7c3b09b",
+      "title": "Embedded Systems",
+      "org": "Emoolar Technology Private Limited",
+      "type": "internship",
+      "location": "Remote",
+      "mode": "remote",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/work-from-home-embedded-systems-internship-at-emoolar-technology-private-limited1796966646",
+      "summary": "Work‑from‑home Embedded Systems internship with Emoolar Technology, suitable for 3rd‑year ECE students focusing on firmware and IoT development.",
+      "domain": "embedded",
+      "relevance": 85,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "7333edf481cde115",
+      "title": "Qualcomm PPT Systems Engineering | Virtual Summer 2027 Intern & Full-Time Info Session + Tech Talk",
+      "org": "Qualcomm",
+      "type": "event",
+      "location": "Remote",
+      "mode": "remote",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://careers.qualcomm.com/events/candidate/landing?plannedEventId=9m0xgyG3E",
+      "summary": "A virtual info session and tech talk about Qualcomm PPT Systems Engineering, covering power, performance, thermal and embedded system topics. Open to undergraduate students (including 3rd‑year ECE) interested in embedded and semiconductor engineering.",
+      "domain": "embedded",
+      "relevance": 85,
+      "source": "careers:Qualcomm",
+      "first_seen": "2026-12-14T09:19:18Z",
+      "last_seen": "2026-12-14T09:19:18Z",
       "is_new": true
+    },
+    {
+      "id": "42353c86a4bdad67",
+      "title": "VLSI Design",
+      "org": "Emoolar Technology Private Limited",
+      "type": "internship",
+      "location": "Remote",
+      "mode": "remote",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/work-from-home-part-time-vlsi-design-internship-at-emoolar-technology-private-limited1797164591",
+      "summary": "Remote part‑time VLSI design internship at Emoolar Technology Private Limited, open to undergraduate students for RTL/verification work.",
+      "domain": "vlsi",
+      "relevance": 85,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "d300bf9ad7eea03b",
+      "title": "Internet Of Things (IoT)",
+      "org": "Olus Infomatics",
+      "type": "internship",
+      "location": "Gurgaon",
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-gurgaon-at-olus-infomatics1793028183",
+      "summary": "IoT internship at Olus Infomatics in Gurgaon, suitable for ECE students.",
+      "domain": "embedded",
+      "relevance": 82,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
     },
     {
       "id": "ae7260d8a25c90f2",
@@ -903,7 +975,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "3406e29f96573939",
@@ -939,7 +1011,25 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
+    },
+    {
+      "id": "36b33676d2d9266f",
+      "title": "Embedded Systems",
+      "org": "New Qbitronics",
+      "type": "internship",
+      "location": "Multiple locations",
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/embedded-systems-internship-in-multiple-locations-at-new-qbitronics1797141548",
+      "summary": "Embedded Systems internship by New Qbitronics available at several locations, targeting engineering undergraduates. Aligns with embedded firmware and microcontroller interests.",
+      "domain": "embedded",
+      "relevance": 80,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
     },
     {
       "id": "31c84225f5486138",
@@ -957,7 +1047,25 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
+    },
+    {
+      "id": "5d7d80db5f83b63e",
+      "title": "Internet Of Things (IoT)",
+      "org": "Flex Ev Mobility Services Private Limited",
+      "type": "internship",
+      "location": "Delhi",
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-delhi-at-flex-ev-mobility-services-private-limited1795674424",
+      "summary": "IoT internship at Flex Ev Mobility Services Private Limited in Delhi, targeting ECE students.",
+      "domain": "embedded",
+      "relevance": 80,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
     },
     {
       "id": "24786d6fdf2d1ba3",
@@ -975,7 +1083,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "45a042febc4d4491",
@@ -993,7 +1101,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "628334730953829f",
@@ -1011,6 +1119,96 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": false
+    },
+    {
+      "id": "903cc0b7abc2da1a",
+      "title": "Internet Of Things (IoT)",
+      "org": "NutanTek Solutions LLP",
+      "type": "internship",
+      "location": "Ghaziabad",
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-ghaziabad-at-nutantek-solutions-llp1794939068",
+      "summary": "IoT internship at NutanTek Solutions LLP in Ghaziabad, suitable for 3rd-year ECE students interested in embedded systems.",
+      "domain": "embedded",
+      "relevance": 78,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "e33ca5894445f953",
+      "title": "Internet Of Things (IoT)",
+      "org": "KRISHTEC",
+      "type": "internship",
+      "location": "Multiple locations",
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-multiple-locations-at-krishtec1796610822",
+      "summary": "IoT internship offered by KRISHTEC across multiple locations, open to undergraduate students. Suitable for ECE students interested in embedded/IoT projects.",
+      "domain": "embedded",
+      "relevance": 78,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "f78a1bf62160912a",
+      "title": "AI Electronics – BoltzEDA",
+      "org": "Boltzmann Labs Private Limited",
+      "type": "internship",
+      "location": "Remote",
+      "mode": "remote",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/work-from-home-ai-electronics--boltzeda-internship-at-boltzmann-labs-private-limited1796356577",
+      "summary": "Remote AI electronics internship at Boltzmann Labs, focusing on edge AI/TinyML hardware design, ideal for students with VLSI and AI hardware interests.",
+      "domain": "edge_ai",
+      "relevance": 75,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "e76ecc6a898b3e83",
+      "title": "Embedded Hardware Engineer",
+      "org": "Zaptics Research",
+      "type": "internship",
+      "location": "Noida",
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/embedded-hardware-engineer-internship-in-noida-at-zaptics-research1796017444",
+      "summary": "Embedded hardware engineering internship at Zaptics Research in Noida, suitable for 3rd‑year ECE students interested in firmware and hardware design.",
+      "domain": "embedded",
+      "relevance": 75,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "c815b065b390c5f6",
+      "title": "Electronics Engineering",
+      "org": "ACCELORA-AI PRIVATE LIMITED",
+      "type": "internship",
+      "location": "Remote",
+      "mode": "remote",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/work-from-home-electronics-engineering-internship-at-accelora-ai-private-limited1795109724",
+      "summary": "Work‑from‑home Electronics Engineering internship at ACCELORA‑AI Private Limited, open to undergraduate students.",
+      "domain": "semiconductor_other",
+      "relevance": 70,
+      "source": "internshala",
+      "first_seen": "2026-12-14T09:19:18Z",
+      "last_seen": "2026-12-14T09:19:18Z",
       "is_new": true
     },
     {
@@ -1029,7 +1227,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "dc3c8a5c8d4eb321",
@@ -1046,8 +1244,8 @@
       "relevance": 70,
       "source": "unstop(search)",
       "first_seen": "2026-12-14T07:09:02Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
     },
     {
       "id": "e7d6820a8f2d3622",
@@ -1065,6 +1263,24 @@
       "source": "careers:Samsung",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
+      "is_new": false
+    },
+    {
+      "id": "0145315e50b48216",
+      "title": "Internet Of Things (IoT)",
+      "org": "Emoolar Technology Private Limited",
+      "type": "internship",
+      "location": "Remote",
+      "mode": "remote",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/work-from-home-internet-of-things-iot-internship-at-emoolar-technology-private-limited1796964702",
+      "summary": "Remote IoT internship offered by Emoolar Technology Private Limited, open to undergraduate students for hands‑on experience in embedded IoT development.",
+      "domain": "embedded",
+      "relevance": 70,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
       "is_new": false
     },
     {
@@ -1101,7 +1317,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "b660e8cd2dc152be",
@@ -1119,24 +1335,24 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
-      "id": "42353c86a4bdad67",
-      "title": "VLSI Design",
-      "org": null,
+      "id": "67c8a4d57c9b579c",
+      "title": "Hardware Design",
+      "org": "Edith Defence Systems Private Limited",
       "type": "internship",
-      "location": null,
+      "location": "Multiple locations",
       "mode": null,
       "deadline": null,
       "stipend": null,
-      "link": "https://internshala.com/internship/detail/work-from-home-part-time-vlsi-design-internship-at-emoolar-technology-private-limited1797164591",
-      "summary": "VLSI Design Emoolar Technology Private Limited Actively hiring",
+      "link": "https://internshala.com/internship/detail/hardware-design-internship-in-multiple-locations-at-edith-defence-systems-private-limited1795750900",
+      "summary": "Hardware design internship across multiple locations at Edith Defence Systems, suitable for students interested in VLSI, ASIC/FPGA design and verification.",
       "domain": "vlsi",
-      "relevance": 70,
+      "relevance": 65,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T09:19:18Z",
       "is_new": false
     },
     {
@@ -1158,24 +1374,6 @@
       "is_new": false
     },
     {
-      "id": "acb4d4dc0a84faa7",
-      "title": "Automation Embedded And Electronics",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/automation-embedded-and-electronics-internship-in-pune-at-embone-technologies1792830400",
-      "summary": "Automation Embedded And Electronics EMBONE TECHNOLOGIES Actively hiring",
-      "domain": "embedded",
-      "relevance": 60,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
       "id": "50e75a07736e0bdc",
       "title": "Careers | Cadence",
       "org": "Cadence",
@@ -1194,21 +1392,57 @@
       "is_new": false
     },
     {
-      "id": "5cb5d8d95576446f",
-      "title": "Electronics & IoT",
-      "org": null,
+      "id": "1761cbd6705d1a94",
+      "title": "Electronics Engineering",
+      "org": "Countai Private Limited",
       "type": "internship",
-      "location": null,
-      "mode": null,
+      "location": "Remote",
+      "mode": "remote",
       "deadline": null,
       "stipend": null,
-      "link": "https://internshala.com/internship/detail/electronics-iot-internship-in-hyderabad-at-natureloop-eco-solutions-private-limited1793788040",
-      "summary": "Electronics & IoT Natureloop Eco Solutions Private Limited Actively hiring",
+      "link": "https://internshala.com/internship/detail/work-from-home-electronics-engineering-internship-at-countai-private-limited1796440756",
+      "summary": "Remote electronics engineering internship with Countai Private Limited, targeting undergraduate students for work on hardware and embedded systems.",
       "domain": "embedded",
       "relevance": 60,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "068c3e7541a2ca68",
+      "title": "Electronics Engineering",
+      "org": "AKS Tech",
+      "type": "internship",
+      "location": "Remote",
+      "mode": "remote",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/work-from-home-electronics-engineering-internship-at-aks-tech1795699645",
+      "summary": "Remote electronics engineering internship at AKS Tech, aimed at undergraduate students for work on embedded systems and firmware development.",
+      "domain": "embedded",
+      "relevance": 60,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "a53153b6c032ca4c",
+      "title": "Electronics Engineering (Intern)",
+      "org": "Nexaora",
+      "type": "internship",
+      "location": "Remote",
+      "mode": "remote",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/work-from-home-electronics-engineering-intern-internship-at-nexaora1796445365",
+      "summary": "Remote electronics engineering internship at Nexaora, suitable for B.Tech students interested in embedded hardware and firmware development.",
+      "domain": "embedded",
+      "relevance": 60,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
       "is_new": false
     },
     {
@@ -1230,24 +1464,6 @@
       "is_new": false
     },
     {
-      "id": "e76ecc6a898b3e83",
-      "title": "Embedded Hardware Engineer",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/embedded-hardware-engineer-internship-in-noida-at-zaptics-research1796017444",
-      "summary": "Embedded Hardware Engineer Zaptics Research Actively hiring",
-      "domain": "embedded",
-      "relevance": 60,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
       "id": "750f967df88f633d",
       "title": "Embedded Systems Engineer Internships in Delhi NCR 2027",
       "org": null,
@@ -1263,7 +1479,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "b12d8717b8313830",
@@ -1280,25 +1496,7 @@
       "relevance": 60,
       "source": "unstop(search)",
       "first_seen": "2026-12-14T07:09:02Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
-    },
-    {
-      "id": "4bf871164b457c2d",
-      "title": "Internet Of Things (IoT)",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-bangalore-at-chota-kissan-robotics1795509779",
-      "summary": "Internet Of Things (IoT) Chota Kissan Robotics Actively hiring",
-      "domain": "embedded",
-      "relevance": 60,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T09:19:18Z",
       "is_new": false
     },
     {
@@ -1338,24 +1536,6 @@
       "is_new": false
     },
     {
-      "id": "8bd45833cded146c",
-      "title": "Research Analyst (Embedded Systems & Hardware Technologies)",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/research-analyst-embedded-systems-hardware-technologies-internship-in-pune-at-10xtechclub1794663661",
-      "summary": "Research Analyst (Embedded Systems & Hardware Technologies) 10xTechClub Actively hiring",
-      "domain": "embedded",
-      "relevance": 60,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
       "id": "26698b02cea74c78",
       "title": "Samsung CSR India | Samsung Corporate Citizenship",
       "org": "Samsung",
@@ -1389,7 +1569,7 @@
       "source": "careers:Intel",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "42f1206a9a62c483",
@@ -1406,8 +1586,80 @@
       "relevance": 60,
       "source": "hack2skill(search)",
       "first_seen": "2026-12-14T07:09:02Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "6d9ac72f3a483eaa",
+      "title": "Electronics Engineering",
+      "org": "Trish I R&D Private Limited",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/electronics-engineering-internship-in-multiple-locations-at-trish-i-r-d-private-limited1796805287",
+      "summary": "Electronics Engineering internship at Trish I R&D Private Limited, open to undergraduate students; location not specified.",
+      "domain": "semiconductor_other",
+      "relevance": 55,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "22eb3915f5172bfa",
+      "title": "Embedded Software",
+      "org": "IncepCore Technologies Private Limited",
+      "type": "internship",
+      "location": "Hyderabad",
+      "mode": "onsite",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/embedded-software-internship-in-hyderabad-at-incepcore-technologies-private-limited1795607282",
+      "summary": "Embedded software internship in Hyderabad with IncepCore Technologies, targeting B.Tech students for firmware and RTOS development projects.",
+      "domain": "embedded",
+      "relevance": 55,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "a313f91b381dc93e",
+      "title": "Embedded Systems",
+      "org": "Edith Defence Systems Private Limited",
+      "type": "internship",
+      "location": "Navi Mumbai",
+      "mode": "onsite",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/embedded-systems-internship-in-navi-mumbai-at-edith-defence-systems-private-limited1795710177",
+      "summary": "Embedded Systems internship at Edith Defence Systems in Navi Mumbai, open to engineering undergraduates. Relevant to embedded firmware work but farther from Delhi‑NCR.",
+      "domain": "embedded",
+      "relevance": 55,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "4bf871164b457c2d",
+      "title": "Internet Of Things (IoT)",
+      "org": "Chota Kissan Robotics",
+      "type": "internship",
+      "location": "Bangalore",
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-bangalore-at-chota-kissan-robotics1795509779",
+      "summary": "IoT internship at Chota Kissan Robotics in Bangalore, offering hands‑on experience with embedded sensors and connectivity for undergraduate students.",
+      "domain": "embedded",
+      "relevance": 55,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
     },
     {
       "id": "6a622764a849d8f7",
@@ -1443,24 +1695,6 @@
       "source": "careers:MediaTek",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": false
-    },
-    {
-      "id": "f78a1bf62160912a",
-      "title": "AI Electronics – BoltzEDA",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/work-from-home-ai-electronics--boltzeda-internship-at-boltzmann-labs-private-limited1796356577",
-      "summary": "AI Electronics – BoltzEDA Boltzmann Labs Private Limited Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1514,61 +1748,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "6d9ac72f3a483eaa",
-      "title": "Electronics Engineering",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/electronics-engineering-internship-in-multiple-locations-at-trish-i-r-d-private-limited1796805287",
-      "summary": "Electronics Engineering Trish I R&D Private Limited",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "3d78f14e9d83ae6b",
-      "title": "Electronics Engineering",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/electronics-engineering-internship-in-jaipur-at-code-your-electronics1795164825",
-      "summary": "Electronics Engineering Code Your Electronics",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "b1ac5839b7dca98a",
-      "title": "Electronics Engineering",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/electronics-engineering-internship-in-ahmedabad-at-limelight1796708302",
-      "summary": "Electronics Engineering Limelight Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T09:19:18Z",
       "is_new": false
     },
     {
@@ -1586,97 +1766,25 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "b716451ffcfec867",
-      "title": "Electronics Engineering",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/electronics-engineering-internship-in-vadodara-at-prahari-technologies1795266241",
-      "summary": "Electronics Engineering Prahari Technologies Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "2ea03045f7019671",
-      "title": "Electronics Engineering",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/part-time-electronics-engineering-internship-in-bhopal-at-toyart-diy-enterprises1794986633",
-      "summary": "Electronics Engineering Toyart DIY Enterprises",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T09:19:18Z",
       "is_new": false
     },
     {
       "id": "1c6a41a08ab5143c",
       "title": "Electronics Engineering",
-      "org": null,
+      "org": "Layer Techno",
       "type": "internship",
       "location": null,
       "mode": null,
       "deadline": null,
       "stipend": null,
       "link": "https://internshala.com/internship/detail/electronics-engineering-internship-in-multiple-locations-at-layer-techno1795782413",
-      "summary": "Electronics Engineering Layer Techno",
-      "domain": "embedded",
+      "summary": "Electronics Engineering internship at Layer Techno, multiple locations, open to undergraduate students.",
+      "domain": "semiconductor_other",
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "2017d1034133053f",
-      "title": "Electronics Engineering",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/electronics-engineering-internship-in-ahmedabad-at-naxatra-labs1796183640",
-      "summary": "Electronics Engineering Naxatra Labs Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "3d0d43de344e30cf",
-      "title": "Electronics Engineering",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/electronics-engineering-internship-in-vapi-at-savitra-creation1796442756",
-      "summary": "Electronics Engineering Savitra Creation",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T09:19:18Z",
       "is_new": false
     },
     {
@@ -1690,114 +1798,6 @@
       "stipend": null,
       "link": "https://internshala.com/internship/detail/electronics-engineering-internship-in-mumbai-at-oneaccord1796804257",
       "summary": "Electronics Engineering OneAccord",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "1761cbd6705d1a94",
-      "title": "Electronics Engineering",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/work-from-home-electronics-engineering-internship-at-countai-private-limited1796440756",
-      "summary": "Electronics Engineering Countai Private Limited Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "068c3e7541a2ca68",
-      "title": "Electronics Engineering",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/work-from-home-electronics-engineering-internship-at-aks-tech1795699645",
-      "summary": "Electronics Engineering AKS Tech Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "21b6b981ca90096f",
-      "title": "Electronics Engineering",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/electronics-engineering-internship-in-gandhinagar-at-galanto-innovations-private-limited1795013902",
-      "summary": "Electronics Engineering Galanto Innovations Private Limited Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "c68dd491bd0214a3",
-      "title": "Electronics Engineering & R&D",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/electronics-engineering-r-d-internship-in-jhansi-at-gaurav-panda1794798739",
-      "summary": "Electronics Engineering & R&D Gaurav Panda",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "a53153b6c032ca4c",
-      "title": "Electronics Engineering (Intern)",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/work-from-home-electronics-engineering-intern-internship-at-nexaora1796445365",
-      "summary": "Electronics Engineering (Intern) Nexaora Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "22eb3915f5172bfa",
-      "title": "Embedded Software",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/embedded-software-internship-in-hyderabad-at-incepcore-technologies-private-limited1795607282",
-      "summary": "Embedded Software IncepCore Technologies Private Limited Actively hiring",
       "domain": "embedded",
       "relevance": 50,
       "source": "internshala",
@@ -1824,24 +1824,6 @@
       "is_new": false
     },
     {
-      "id": "9130dd1620e026af",
-      "title": "Embedded Systems",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/embedded-systems-internship-in-jaipur-at-zenith1794382458",
-      "summary": "Embedded Systems Zenith",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
       "id": "377bc95102e6871e",
       "title": "Embedded Systems",
       "org": null,
@@ -1852,78 +1834,6 @@
       "stipend": null,
       "link": "https://internshala.com/internship/detail/embedded-systems-internship-in-bangalore-at-embedded-tech-and-systems1796621180",
       "summary": "Embedded Systems Embedded Tech and Systems",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "36b33676d2d9266f",
-      "title": "Embedded Systems",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/embedded-systems-internship-in-multiple-locations-at-new-qbitronics1797141548",
-      "summary": "Embedded Systems New Qbitronics",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "8aa504c053f62319",
-      "title": "Embedded Systems",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/embedded-systems-internship-in-chennai-at-kadamba-technologies-private-limited1795096589",
-      "summary": "Embedded Systems Kadamba Technologies Private Limited Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "94d51a03b7c3b09b",
-      "title": "Embedded Systems",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/work-from-home-embedded-systems-internship-at-emoolar-technology-private-limited1796966646",
-      "summary": "Embedded Systems Emoolar Technology Private Limited Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "a313f91b381dc93e",
-      "title": "Embedded Systems",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/embedded-systems-internship-in-navi-mumbai-at-edith-defence-systems-private-limited1795710177",
-      "summary": "Embedded Systems Edith Defence Systems Private Limited Actively hiring",
       "domain": "embedded",
       "relevance": 50,
       "source": "internshala",
@@ -1946,24 +1856,6 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-14T03:56:30Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "67c8a4d57c9b579c",
-      "title": "Hardware Design",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/hardware-design-internship-in-multiple-locations-at-edith-defence-systems-private-limited1795750900",
-      "summary": "Hardware Design Edith Defence Systems Private Limited Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
@@ -2004,150 +1896,6 @@
       "is_new": false
     },
     {
-      "id": "5d7d80db5f83b63e",
-      "title": "Internet Of Things (IoT)",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-delhi-at-flex-ev-mobility-services-private-limited1795674424",
-      "summary": "Internet Of Things (IoT) Flex Ev Mobility Services Private Limited",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "903cc0b7abc2da1a",
-      "title": "Internet Of Things (IoT)",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-ghaziabad-at-nutantek-solutions-llp1794939068",
-      "summary": "Internet Of Things (IoT) NutanTek Solutions LLP",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": false
-    },
-    {
-      "id": "d300bf9ad7eea03b",
-      "title": "Internet Of Things (IoT)",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-gurgaon-at-olus-infomatics1793028183",
-      "summary": "Internet Of Things (IoT) Olus Infomatics Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "91d20f3b66162c87",
-      "title": "Internet Of Things (IoT)",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-jaipur-at-mobirapid-private-limited1796204613",
-      "summary": "Internet Of Things (IoT) Mobirapid Private Limited",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "e33ca5894445f953",
-      "title": "Internet Of Things (IoT)",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-multiple-locations-at-krishtec1796610822",
-      "summary": "Internet Of Things (IoT) KRISHTEC Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "0145315e50b48216",
-      "title": "Internet Of Things (IoT)",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/work-from-home-internet-of-things-iot-internship-at-emoolar-technology-private-limited1796964702",
-      "summary": "Internet Of Things (IoT) Emoolar Technology Private Limited Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "e99a52e42ef3ae2a",
-      "title": "Internet Of Things (IoT)",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-bangalore-at-laita-automation-private-limited1796322370",
-      "summary": "Internet Of Things (IoT) Laita Automation Private Limited Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "c44cf8894f05a83f",
-      "title": "IoT Field Application Engineer",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/iot-field-application-engineer-internship-in-multiple-locations-at-unio-labs1794398659",
-      "summary": "IoT Field Application Engineer UNIO Labs Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
       "id": "deb1a69751b3e318",
       "title": "Job results | Renesas Careers",
       "org": "Renesas",
@@ -2163,7 +1911,7 @@
       "source": "careers:Renesas",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "d1a1734b10d10204",
@@ -2180,7 +1928,7 @@
       "relevance": 50,
       "source": "devfolio",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T09:19:18Z",
       "is_new": false
     },
     {
@@ -2199,7 +1947,7 @@
       "source": "careers:Intel",
       "first_seen": "2026-12-14T07:09:02Z",
       "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "392f9d8ca9aa61e0",
@@ -2274,24 +2022,6 @@
       "is_new": false
     },
     {
-      "id": "d8c71c3059abca5c",
-      "title": "Robotics",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/robotics-internship-in-coimbatore-at-countai-private-limited1796012680",
-      "summary": "Robotics Countai Private Limited Actively hiring",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
       "id": "32e5cd69f649f5fc",
       "title": "Robotics",
       "org": null,
@@ -2306,24 +2036,6 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-14T03:56:30Z",
-      "last_seen": "2026-12-14T07:09:02Z",
-      "is_new": false
-    },
-    {
-      "id": "620145a519fe337c",
-      "title": "Robotics Trainer",
-      "org": null,
-      "type": "internship",
-      "location": null,
-      "mode": null,
-      "deadline": null,
-      "stipend": null,
-      "link": "https://internshala.com/internship/detail/robotics-trainer-internship-in-lucknow-at-klassway1795079156",
-      "summary": "Robotics Trainer KlassWAY",
-      "domain": "embedded",
-      "relevance": 50,
-      "source": "internshala",
-      "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
@@ -2360,7 +2072,259 @@
       "relevance": 50,
       "source": "devfolio",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "b1ac5839b7dca98a",
+      "title": "Electronics Engineering",
+      "org": "Limelight",
+      "type": "internship",
+      "location": "Ahmedabad",
+      "mode": "onsite",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/electronics-engineering-internship-in-ahmedabad-at-limelight1796708302",
+      "summary": "Electronics Engineering internship at Limelight in Ahmedabad for undergraduate engineers.",
+      "domain": "semiconductor_other",
+      "relevance": 45,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "b716451ffcfec867",
+      "title": "Electronics Engineering",
+      "org": "Prahari Technologies",
+      "type": "internship",
+      "location": "Vadodara",
+      "mode": "onsite",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/electronics-engineering-internship-in-vadodara-at-prahari-technologies1795266241",
+      "summary": "Electronics Engineering internship at Prahari Technologies in Vadodara. Open to engineering undergraduates.",
+      "domain": "semiconductor_other",
+      "relevance": 45,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "2017d1034133053f",
+      "title": "Electronics Engineering",
+      "org": "Naxatra Labs",
+      "type": "internship",
+      "location": "Ahmedabad",
+      "mode": "onsite",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/electronics-engineering-internship-in-ahmedabad-at-naxatra-labs1796183640",
+      "summary": "Electronics Engineering internship at Naxatra Labs in Ahmedabad for undergraduate engineers.",
+      "domain": "semiconductor_other",
+      "relevance": 45,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "c68dd491bd0214a3",
+      "title": "Electronics Engineering & R&D",
+      "org": "Gaurav Panda",
+      "type": "internship",
+      "location": "Jhansi",
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/electronics-engineering-r-d-internship-in-jhansi-at-gaurav-panda1794798739",
+      "summary": "Electronics Engineering & R&D internship at Gaurav Panda in Jhansi, for engineering undergraduates.",
+      "domain": "semiconductor_other",
+      "relevance": 45,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "9130dd1620e026af",
+      "title": "Embedded Systems",
+      "org": "Zenith",
+      "type": "internship",
+      "location": "Jaipur",
+      "mode": "onsite",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/embedded-systems-internship-in-jaipur-at-zenith1794382458",
+      "summary": "Embedded Systems internship at Zenith in Jaipur targeting engineering undergraduates.",
+      "domain": "embedded",
+      "relevance": 45,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "8aa504c053f62319",
+      "title": "Embedded Systems",
+      "org": "Kadamba Technologies Private Limited",
+      "type": "internship",
+      "location": "Chennai",
+      "mode": "onsite",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/embedded-systems-internship-in-chennai-at-kadamba-technologies-private-limited1795096589",
+      "summary": "Embedded Systems internship at Kadamba Technologies Private Limited in Chennai for engineering students.",
+      "domain": "embedded",
+      "relevance": 45,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "c893fe97bc2eccac",
+      "title": "Internet Of Things (IoT)",
+      "org": "Techiesms",
+      "type": "internship",
+      "location": "Ahmedabad",
+      "mode": "onsite",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-ahmedabad-at-techiesms1794751446",
+      "summary": "Internet of Things (IoT) internship at Techiesms in Ahmedabad for engineering students.",
+      "domain": "embedded",
+      "relevance": 45,
+      "source": "internshala",
+      "first_seen": "2026-12-14T09:19:18Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": true
+    },
+    {
+      "id": "8bd45833cded146c",
+      "title": "Research Analyst (Embedded Systems & Hardware Technologies)",
+      "org": "10xTechClub",
+      "type": "internship",
+      "location": "Pune",
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/research-analyst-embedded-systems-hardware-technologies-internship-in-pune-at-10xtechclub1794663661",
+      "summary": "Research analyst internship focusing on embedded systems and hardware technologies at 10xTechClub, Pune, open to engineering undergraduates.",
+      "domain": "embedded",
+      "relevance": 45,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "d8c71c3059abca5c",
+      "title": "Robotics",
+      "org": "Countai Private Limited",
+      "type": "internship",
+      "location": "Coimbatore",
+      "mode": "onsite",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/robotics-internship-in-coimbatore-at-countai-private-limited1796012680",
+      "summary": "Robotics internship based in Coimbatore with Countai Private Limited, offering hands‑on experience in embedded robotics hardware for engineering students.",
+      "domain": "embedded",
+      "relevance": 45,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "acb4d4dc0a84faa7",
+      "title": "Automation Embedded And Electronics",
+      "org": "EMBONE TECHNOLOGIES",
+      "type": "internship",
+      "location": "Pune",
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/automation-embedded-and-electronics-internship-in-pune-at-embone-technologies1792830400",
+      "summary": "Automation, embedded and electronics internship at EMBONE TECHNOLOGIES, Pune, offering exposure to hardware automation projects for undergraduates.",
+      "domain": "embedded",
+      "relevance": 40,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "5cb5d8d95576446f",
+      "title": "Electronics & IoT",
+      "org": "Natureloop Eco Solutions Private Limited",
+      "type": "internship",
+      "location": "Hyderabad",
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/electronics-iot-internship-in-hyderabad-at-natureloop-eco-solutions-private-limited1793788040",
+      "summary": "Electronics and IoT internship at Natureloop Eco Solutions in Hyderabad, suitable for students interested in embedded firmware and sensor integration.",
+      "domain": "embedded",
+      "relevance": 40,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "91d20f3b66162c87",
+      "title": "Internet Of Things (IoT)",
+      "org": "Mobirapid Private Limited",
+      "type": "internship",
+      "location": "Jaipur",
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-jaipur-at-mobirapid-private-limited1796204613",
+      "summary": "IoT internship at Mobirapid Private Limited in Jaipur, for students interested in embedded IoT.",
+      "domain": "embedded",
+      "relevance": 40,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "e99a52e42ef3ae2a",
+      "title": "Internet Of Things (IoT)",
+      "org": "Laita Automation Private Limited",
+      "type": "internship",
+      "location": "Bangalore",
+      "mode": "onsite",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/internet-of-things-iot-internship-in-bangalore-at-laita-automation-private-limited1796322370",
+      "summary": "Internet of Things (IoT) internship at Laita Automation Private Limited in Bangalore for engineering students.",
+      "domain": "embedded",
+      "relevance": 40,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
+      "is_new": false
+    },
+    {
+      "id": "c44cf8894f05a83f",
+      "title": "IoT Field Application Engineer",
+      "org": "UNIO Labs",
+      "type": "internship",
+      "location": "Multiple Locations",
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/iot-field-application-engineer-internship-in-multiple-locations-at-unio-labs1794398659",
+      "summary": "IoT Field Application Engineer internship at UNIO Labs across multiple locations, suitable for engineering undergraduates.",
+      "domain": "embedded",
+      "relevance": 40,
+      "source": "internshala",
+      "first_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T09:19:18Z",
       "is_new": false
     }
   ]

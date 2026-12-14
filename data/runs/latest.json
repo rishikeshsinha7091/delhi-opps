@@ -1,16 +1,16 @@
 {
-  "run_id": "20261214T070902Z",
-  "run_number": 5,
-  "started_at": "2026-12-14T07:09:02Z",
+  "run_id": "20261214T091918Z",
+  "run_number": 6,
+  "started_at": "2026-12-14T09:19:18Z",
   "dry_run": false,
-  "finished_at": "2026-12-14T07:09:37Z",
-  "duration_s": 35.0,
+  "finished_at": "2026-12-14T09:22:16Z",
+  "duration_s": 177.9,
   "sources": [
     {
       "name": "internshala",
       "status": "ok",
-      "found": 62,
-      "note": "62 links from 4 pages",
+      "found": 59,
+      "note": "59 links from 4 pages",
       "duration_s": 12.6
     },
     {
@@ -18,7 +18,7 @@
       "status": "fallback",
       "found": 10,
       "note": "no listing links found (likely JS-rendered); used site-restricted search (10 results)",
-      "duration_s": 6.7
+      "duration_s": 6.9
     },
     {
       "name": "devfolio",
@@ -32,53 +32,57 @@
       "status": "fallback",
       "found": 10,
       "note": "no listing links found (likely JS-rendered); used site-restricted search (10 results)",
-      "duration_s": 4.2
+      "duration_s": 4.9
     },
     {
       "name": "careers",
       "status": "ok",
       "found": 20,
-      "note": "companies this run: ['Renesas', 'Intel']",
-      "duration_s": 1.9
+      "note": "companies this run: ['Qualcomm', 'Texas Instruments']",
+      "duration_s": 1.6
     },
     {
       "name": "tavily",
       "status": "ok",
       "found": 40,
       "note": "4 queries",
-      "duration_s": 5.2
+      "duration_s": 3.3
     }
   ],
   "counts": {
-    "candidates_raw": 171,
-    "unique": 170,
-    "after_prefilter": 130,
-    "cache_skipped": 59,
+    "candidates_raw": 168,
+    "unique": 166,
+    "after_prefilter": 134,
+    "cache_skipped": 0,
     "sent_to_llm": 60,
-    "deferred_by_cap": 11,
-    "extracted_relevant": 44,
-    "published": 131
+    "deferred_by_cap": 74,
+    "extracted_relevant": 35,
+    "published": 129
   },
   "llm": {
-    "provider": "keyword",
-    "model": "none",
-    "requests": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "requests": 6,
+    "input_tokens": 13677,
+    "output_tokens": 11978,
     "cache_read_tokens": 0,
     "cache_write_tokens": 0,
     "est_cost_usd": 0.0,
-    "errors": []
+    "errors": [
+      "rate limited by groq; 12 items deferred to next run: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9sxe17hemyb03w3zd2h88n6` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6088, Req"
+    ]
   },
   "merge": {
-    "new": 44,
-    "updated": 0,
-    "seen_again": 47,
+    "new": 3,
+    "updated": 32,
+    "seen_again": 13,
     "expired": 0,
-    "dropped_on_recheck": 0
+    "dropped_on_recheck": 5
   },
   "http_requests": 12,
   "tavily_searches": 8,
-  "errors": [],
-  "outcome": "ok"
+  "errors": [
+    "llm: rate limited by groq; 12 items deferred to next run: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9sxe17hemyb03w3zd2h88n6` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6088, Req"
+  ],
+  "outcome": "degraded"
 }
