@@ -2,7 +2,7 @@
 
 Finds **VLSI-first, then embedded / edge-AI / semiconductor** internships, hackathons and events in
 **Delhi-NCR** (plus remote and pan-India ones open to students) and publishes them as one JSON file,
-`data/listings.json`, refreshed 4x a day by GitHub Actions. A mobile app (Phase 2, `/app`) reads that
+`data/listings.json`, refreshed 4x a day by GitHub Actions. The Android app in `/app` reads that
 file from:
 
 ```
@@ -121,6 +121,19 @@ Everything adjustable lives in `pipeline/config.py`: search queries, career doma
 
 **Default total: $0/month.** Each run's log shows which provider was used and the estimated cost (`llm.provider`, `llm.est_cost_usd`).
 
+## Android app (`/app`)
+
+An Expo (React Native, TypeScript) app that works offline.
+
+- **Install:** on your phone, open this repo's **Releases** page → *DelhiOpps app (latest)* → download `DelhiOpps.apk` and open it. Android asks once to allow installs from your browser; allow it. Install a newer APK the same way and it updates in place, keeping your saved items.
+- **Builds:** `.github/workflows/build-apk.yml` runs on every push that touches `app/`, or when started manually. It runs the type check and tests, runs `expo prebuild` and `gradlew assembleRelease`, then replaces the `app-latest` release. No Expo account or EAS is needed. The APK is signed with the template's debug key, which is fine for personal installs but not for the Play Store.
+- **Offline:** each download of `listings.json` is stored in SQLite (`src/db.ts`). With no connection the app shows the saved copy and an "offline copy" note.
+- **Features:** a *New* badge (first seen since your last visit), filters by type (internship / hackathon / event) and region (Delhi-NCR / remote / rest of India), sorting by best match / deadline / newest, Saved and Applied tabs stored on the device, and tap a card to open the listing.
+- **Unverified items:** listings only the keyword fallback has checked (`checked_by: "keyword"`) are hidden until the AI checks them. Settings → *Show unverified listings* shows them.
+- **Alerts (optional):** Settings → *New-listing alerts*. A background task (`expo-background-task`, about every 6 h, with timing decided by Android) downloads the file and posts a local notification when new AI-checked listings appear. No push server or account is involved.
+
+Local development: `cd app && npm install && npm test && npx tsc --noEmit`.
+
 ## Project layout
 
 ```
@@ -136,5 +149,7 @@ pipeline/
   sources/        tavily.py, platforms.py, careers.py, base.py
 tests/            pytest suite + fixtures (synthetic, not copies of real sites)
 data/             listings.json, extract_cache.json, runs/
-.github/workflows/pipeline.yml
+.github/workflows/pipeline.yml   4x/day data pipeline
+.github/workflows/build-apk.yml  Android APK → Releases
+app/              Expo app: App.tsx, src/{db,sync,alerts,logic}.ts, src/components/
 ```
