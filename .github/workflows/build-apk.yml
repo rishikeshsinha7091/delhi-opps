@@ -1,7 +1,8 @@
 name: Build Android app
 
-# Builds the DelhiOpps APK on GitHub's servers and publishes it on the
-# repo's Releases page (tag "app-latest"), ready to install on a phone.
+# Builds the DelhiOpps APK on GitHub's servers, checks that an emulator copy
+# launches and stays open, then publishes the phone APK on the repo's
+# Releases page (tag "app-latest"). A build that crashes is never published.
 on:
   push:
     branches: [main]
@@ -19,25 +20,30 @@ concurrency:
 
 jobs:
   build:
+    name: Build (${{ matrix.target }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      matrix:
+        include:
+          - target: phone      # every modern Android phone
+            abi: arm64-v8a
+          - target: emulator   # only for the launch test
+            abi: x86_64
     defaults:
       run:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: app/package-lock.json
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Install dependencies
@@ -56,18 +62,64 @@ jobs:
 
       - name: Build APK
         working-directory: app/android
-        # Release build (JS bundled inside, works without a computer), signed with
-        # the template's debug key: fine for installing on your own phone.
-        # Only arm64 (every modern Android phone) to keep the build fast and small.
-        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+        # Release build (JS bundled inside), signed with the template's debug
+        # key: fine for installing on your own phone.
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=${{ matrix.abi }} --no-daemon
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ matrix.target }}
+          path: app/android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 7
+
+  launch-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk-emulator
+          path: app/apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Launch on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          working-directory: app
+          script: ./scripts/smoke-test.sh apk/app-release.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: launch-test
+          path: |
+            app/smoke.png
+            app/logcat.txt
+          if-no-files-found: ignore
+
+  publish:
+    needs: launch-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk-phone
       - name: Publish to Releases
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk DelhiOpps.apk
+          mv app-release.apk DelhiOpps.apk
           gh release delete app-latest --yes --cleanup-tag || true
           gh release create app-latest DelhiOpps.apk \
             --title "DelhiOpps app (latest)" \
-            --notes "Built from ${GITHUB_SHA::7} on $(date -u +'%Y-%m-%d %H:%M UTC'). Download DelhiOpps.apk on your Android phone and open it to install or update." \
+            --notes "Built from ${GITHUB_SHA::7} on $(date -u +'%Y-%m-%d %H:%M UTC') and launch-tested on an emulator. Download DelhiOpps.apk on your Android phone (use Firefox if Chrome blocks it) and open it to install or update." \
             --target "$GITHUB_SHA"

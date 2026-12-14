@@ -31,7 +31,8 @@
       [
         "expo-notifications",
         {}
-      ]
+      ],
+      "./plugins/withNoMinify"
     ]
   }
 }
