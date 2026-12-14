@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T03:56:30Z",
-  "run_id": "20261214T035630Z",
-  "count": 87,
-  "new_count": 27,
+  "generated_at": "2026-12-14T07:09:02Z",
+  "run_id": "20261214T070902Z",
+  "count": 131,
+  "new_count": 44,
   "items": [
     {
       "id": "e1dccf6624a835fc",
@@ -21,6 +21,42 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
+    },
+    {
+      "id": "510c1772cc4acaad",
+      "title": "25 Internship For Students in Embedded Systems Job Vacancies | Indeed",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://in.indeed.com/q-internship-for-students-in-embedded-systems-jobs.html",
+      "summary": "# internship for students in embedded systems jobs\n## Job Post Details\nAbout the Role\n\nWe are looking for enthusiastic and passionate Embedded Systems Engineering Interns who are interested in working on real-world electronics and embedded product development.\n\nThe intern will get hands-on exposure ",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "9c77875d62bc95f4",
+      "title": "41 Embedded Systems Jobs for freshers in Delhi, Jun | Internshala",
+      "org": null,
+      "type": "event",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/fresher-jobs/embedded-systems-jobs-in-delhi",
+      "summary": "# 41 Embedded Systems Jobs for Freshers in Delhi\n## STEM Innovation Engineer (Electronics Engineer)\nIf you are passionate about technology and have expertise in Embedded Systems, Arduino, ESP32, Raspberry Pi, Internet of Things (IoT), Robotics, and 3D Printing, then we want to hear from you! Key Res",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": true
     },
     {
@@ -39,7 +75,7 @@
       "source": "careers:MediaTek",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "d3d9cea298fa13a5",
@@ -57,7 +93,7 @@
       "source": "careers:MediaTek",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "601454cc0394f9c8",
@@ -75,7 +111,7 @@
       "source": "careers:MediaTek",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "3eaf2ce9670be04e",
@@ -93,7 +129,7 @@
       "source": "careers:MediaTek",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "dfceed5429a9d2cf",
@@ -111,7 +147,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "250db007d0b58571",
@@ -129,7 +165,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "52f58938b9c8a26f",
@@ -147,7 +183,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a548cfca984ce8ad",
@@ -168,6 +204,78 @@
       "is_new": false
     },
     {
+      "id": "e6444c5ad389f556",
+      "title": "Chip-o-Mania - 2025",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://unstop.com/competitions/chip-o-mania-srijan-2025-jadavpur-university-kolkata-1418823",
+      "summary": "# Chip-o-Mania\n## Stages and Timelines\n--> 15 Apr 25, 06:29 PM CUT \n\n### Abstract Submission (Online Screening)\n\nTeams will submit an abstract (max. 4 pages) outlining their approach to the given problem statement. Format can be PDF,Doc or PPT. The problem Statement would be in the domain of Analog,",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "unstop(search)",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "7728509633e193a2",
+      "title": "Embedded Systems Internship | Work on Live Hardware Projects – LetsIntern",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://letsintern.in/embedded-systems-internship-live-projects",
+      "summary": "# Embedded Systems with AI Internship\n## Skills You Can Build for Embedded & AI Careers\nThe internship is designed to provide interdisciplinary exposure for students preparing for embedded, electronics, IoT, robotics and edge-AI pathways.\n\n### ⚙️ Embedded Developer\n\nMicrocontrollers, C/C++, peripher",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "1f4787728511d62e",
+      "title": "GenElek Technologies Embedded Systems Internship in Delhi",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.embeddedengineerjobs.in/2025/03/genelek-technologies-embedded-systems-.html",
+      "summary": "# Embedded Systems Internship – GenElek Technologies (Delhi, In-Office)\nEmbedded Systems Internship in Delhi: GenElek Technologies Private Limited, a pioneering startup in assistive robotics, is offering an exciting Embedded Systems Internship in Delhi. This two-month, full-time opportunity is ideal",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "9d7f0c5055378451",
+      "title": "GitHub - Sarthzk/internship-tracker: Auto-updated tech internships in India from 160+ company career pages, with Telegram alerts. Serverless on GitHub Actions. · GitHub",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://github.com/Sarthzk/internship-tracker",
+      "summary": "| Company | Role | Location | Term | Batch | Duration | Apply | Age |\n|---|---|---|---|---|---|---|---|\n| QualcommSemiconductor | Interim Engineering Intern\\_2027\\_HW🎓 Masters, Bachelors: Electrical Engineering , VLSI , Embedde… | Bangalore, India; Hyderabad, Telangāna, India | 2027 | — | — | Apply ",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
       "id": "34be8a9d6d9bb40e",
       "title": "How to Become an Asic Verification Engineer: Career Path & Guide | Himalayas",
       "org": null,
@@ -183,6 +291,78 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
+    },
+    {
+      "id": "12ab8a88def11a00",
+      "title": "Intel Careers",
+      "org": "Intel",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://intel.wd1.myworkdayjobs.com/en-US/External?q=game",
+      "summary": "# Intel Careers\n*   ### Linux System Software Engineer    locations India, Bangalore    posted on Posted 23 Days Ago   \n    *   JR0289180\n*   ### System Software Engineering Intern    locations Poland, Gdansk    posted on Posted 14 Days Ago   \n    *   JR0289489\n*   ### ICE Graduate Talent    locatio",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "careers:Intel",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "f545d35e51e69082",
+      "title": "Intern - Embedded job in REIN(Bangalore) (31B1) | Renesas Careers",
+      "org": "Renesas",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://jobs.renesas.com/job/intern-embedded-in-rein-bangalore-31b1-jid-386",
+      "summary": "This website uses cookies. By continuing to use this site, you are giving your consent to cookies being used. See our Privacy policy for more info.\n\nJUMP TO CONTENT\n\ncompany logo\n\nSearch\n\n日本語\n\nShortlist 0\n\ncompany logo\n\nShortlist 0\n\n# Intern - Embedded\n\n## This vacancy has now expired. Please see si",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "careers:Renesas",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "2b28ac8bab7c8c39",
+      "title": "Intern- Analog Design (Graduating from Year 2027) job in Tianjin, China | Renesas Careers",
+      "org": "Renesas",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://jobs.renesas.com/job/intern-analog-design-graduating-from-year-2027-in-tianjin-china-jid-4127",
+      "summary": "# Intern- Analog Design (Graduating from Year 2027)\n## This vacancy has now expired. Please see similar roles below...\nMust be currently enrolled full time in a university degree program pursuing a master degree.  Must not have graduated before April 2027.\n\n  \n\nCompany Description\n\n  \n\nRenesas is on",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "careers:Renesas",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "550987b71544f22c",
+      "title": "Internship for VLSI Design internship in Bangalore | Makeintern",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.makeintern.com/internship/detail/vlsi-design-internship-8382",
+      "summary": "It is specially designed for Pre-final and final year electronics / electrical engineering students. For further queries, contact us at +91 91084 90555 or vlsivm@maven-silicon.com Key-Features: â€¢ Industry-standard protocol based project â€¢ Internship Certificate â€¢ 24/7 Lab Access and Support â€",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": true
     },
     {
@@ -201,7 +381,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "36854d03ec4998ce",
@@ -219,7 +399,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "067877cf87661c3b",
@@ -237,6 +417,24 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
+    },
+    {
+      "id": "7b9a334c28b6f241",
+      "title": "SemiCon Hackathon - Explore, Innovate & Build with Semiconductors - 2026",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://unstop.com/hackathons/semicon-hackathon-explore-innovate-build-with-semiconductors-sarcathon-2026-iit-bombay-1744747/amp",
+      "summary": "# SemiCon Hackathon - Explore, Innovate & Build with Semiconductors / IIT Bombay: Stages and Timelines\n## Round 1 / The Screening Round / Online / 1–7 September 2026\nSubmit your proposed approach, demonstrating your understanding of the problem, technical thinking, and innovation. The strongest solu",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "unstop(search)",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": true
     },
     {
@@ -255,6 +453,78 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
+    },
+    {
+      "id": "5377c4d97acba59f",
+      "title": "UnPlugged - A 24-Hour Hardware Hackathon - 2026",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://unstop.com/hackathons/unplugged-a-24-hour-hardware-hackathon-shri-vile-parle-kelavani-mandals-dwarkadas-j-sanghvi-college-of-engine-1655514",
+      "summary": "# UnPlugged - A 24-Hour Hardware Hackathon\n## Shri Vile Parle Kelavani Mandal's Dwarkadas J. Sanghvi College of Engineering (DJSCE), Mumbai\nLocation No. U, 15, Bhaktivedanta Swami Rd, opp. Cooper Hospital, Navpada, JVPD Scheme, Vile Parle, Mumbai, Maharashtra 400056,  Mumbai, Maharashtra, India \n\nTe",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "unstop(search)",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "e82c78ab8eda8c9e",
+      "title": "Validation Intern job in Tempe, Arizona, United States | Renesas Careers",
+      "org": "Renesas",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://jobs.renesas.com/job/validation-intern-in-tempe-arizona-united-states-jid-6989",
+      "summary": "# Validation Intern\n## This vacancy has now expired. Please see similar roles below...\nSummer 2027 Internship (Must not have graduated before fall 2027.)\n\nMay 24, 2027 - August 13, 2027\n\n100% onsite\n\nWe are looking for a Validation Intern for our summer session.\n\nKey Responsibilities: [...] \n- Curre",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "careers:Renesas",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "8ebcb8b82eb71144",
+      "title": "Vijay Jayavel on Facebook: \"🚨 VLSI & SEMICONDUCTOR JOB ALERT | INTERNSHIPS TO EXPERIENCED ROLES Many of you have been asking me …\"",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.facebook.com/vijayjayavel95/videos/-vlsi-semiconductor-job-alert-internships-to-experienced-rolesmany-of-you-have-b/1755128955603890",
+      "summary": "# Vijay Jayavel on Facebook: \"🚨 VLSI & SEMICONDUCTOR JOB ALERT | INTERNSHIPS TO EXPERIENCED ROLES Many of you have been asking me …\"\n\n🚨 VLSI & SEMICONDUCTOR JOB ALERT | INTERNSHIPS TO EXPERIENCED ROLES\n\nMany of you have been asking me about VLSI internships, apprenticeship programs, and semiconducto",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "2eb19ab8900773d2",
+      "title": "VLSI & Embedded Internship in Bangalore for Freshers | IIES",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://iies.in/vlsi-and-embedded-internship",
+      "summary": "Our VLSI and Embedded Systems Internship in Bangalore offers real-world exposure to embedded system design, microcontroller programming, and hardware testing.  \nYou’ll work on live projects guided by industry professionals to strengthen your technical skills and prepare for a full-time career in the",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": true
     },
     {
@@ -273,7 +543,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "ec042258491aaebc",
@@ -291,6 +561,24 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
+    },
+    {
+      "id": "882b49ab1994a2b4",
+      "title": "VLSI Design Engineer Intern at SiliConch Systems",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://myinternships.in/internships/6a79870bf93ef93dac740db0",
+      "summary": "MyInternships.in\n\nPost InternshipRegister\n\nHome/Internships/Electronics & Electrical/VLSI Design Engineer Intern\n\nSiliConch Systems logo — SiliConch Systems VLSI Design Engineer Intern in Bengaluru, Karnataka\n\nSiliConch Systems VerifiedActively Hiring\n\n# VLSI Design Engineer Intern\n\nApply Now\n\nLocat",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": true
     },
     {
@@ -309,7 +597,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "633868d19d04af55",
@@ -327,6 +615,24 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
+    },
+    {
+      "id": "dca601678a2417f9",
+      "title": "VLSI Digital Design and Verification Apprenticeship - Synopsys - Bangalore",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://unstop.com/internships/vlsi-digital-design-and-verification-apprenticeship-synopsys-1840936/amp",
+      "summary": "12 days left\n\n# VLSI Digital Design and Verification Apprenticeship\n\n## Synopsys\n\n## Details\n\nSynopsys is hiring for the role of VLSI Digital Design and Verification Apprentice!\n\nResponsibilities of the Intern:  \n• Help design and verify semiconductor IP, from specifications and architecture through",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": true
     },
     {
@@ -345,6 +651,96 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
+    },
+    {
+      "id": "ce6dc9b4d40ee598",
+      "title": "Vlsi Internship Jobs in Greater Bengaluru Area (15 Open Roles) | LinkedIn",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://in.linkedin.com/jobs/vlsi-internship-jobs-greater-bengaluru-area",
+      "summary": "# 15 Vlsi Internship Jobs in Greater Bengaluru Area\n* ASIC Engineer Intern, Design \n### ASIC Engineer Intern, Design\n\n  #### Meta\n\n  Bengaluru, Karnataka, India \n\n  Actively Hiring\n* ASIC Engineer Intern, Design Verification \n### ASIC Engineer Intern, Design Verification\n\n  #### Meta\n\n  Bengaluru, K",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "8a67b5968c4c05aa",
+      "title": "VLSI Internship Opportunities | Meta, Qualcomm, Google, Lam Research & Marvell | The Silicon Sandbox",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.youtube.com/watch?v=bMhdDF-GW0c",
+      "summary": "# VLSI Internship Opportunities / Meta, Qualcomm, Google, Lam Research & Marvell / The Silicon Sandbox\n## Transcript\nThey are expecting you to be knowing the data structures, algorithm and also the oops concepts. Must obtain work authorization. This was similar to the previous rule. Then in turn to ",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "7f882d63848db159",
+      "title": "VLSI Internship with Design Verification in Bangalore | VLSIGuru",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://vlsiguru.com/blog/vlsi-internship-with-design-verification-in-bangalore",
+      "summary": "# VLSI Internship with Design Verification in Bangalore\n## What You Can Expect from a VLSI Internship with Design Verification in Bangalore\n##### Interns usually strengthen concepts related to:\n- Logic gates\n- Sequential circuits\n- State machines\n- Counters\n- Registers\n- Memory architectures\nA stron",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "18675b66077aaeac",
+      "title": "✨ Internship: VLSI Design Intern / freshers s 🏢 Company: Teaxus Instruments 📍 Location: Bangalore 💡 We are hiring VLSI interns interested in chip design and verification. You will work with our… | vls",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.linkedin.com/posts/vlsijobseekers24_internship-vlsi-design-intern-freshers-activity-7392021181224214529-gFDM",
+      "summary": "# vlsijobseekers.com’s Post\nView organization page for vlsijobseekers.com \n\nvlsijobseekers.com\n\n53,012 followers\n* Report this post [...] \n✨ Internship: VLSI Design Intern / freshers s 🏢 Company: Teaxus Instruments 📍 Location: Bangalore 💡 We are hiring VLSI interns interested in chip design and veri",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "f68152562d6ed5ee",
+      "title": "🔬⚡ *CHIPFORGE 2027 — FROM DESIGN TO SILICON!* Dream it. Design it. Verify it. Bring your chip innovations to life! 🚀 Get ready for *CHIPFORGE 2027*, an exciting hackathon that challenges aspiring… | S",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.linkedin.com/posts/srieshwar_chipforge-2027-from-design-to-silicon-activity-7535647790257819648-AOt1",
+      "summary": "🔬⚡ \\CHIPFORGE 2027 — FROM DESIGN TO SILICON! Dream it. Design it. Verify it. Bring your chip innovations to life! 🚀 Get ready for \\CHIPFORGE 2027\\, an exciting hackathon that challenges aspiring chip designers and semiconductor enthusiasts to explore the world of VLSI and chip design. Dive into the ",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": true
     },
     {
@@ -363,7 +759,7 @@
       "source": "tavily",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "1b9ec6cb990ed1b6",
@@ -381,6 +777,132 @@
       "source": "careers:MediaTek",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
+    },
+    {
+      "id": "8c2bc692aa274a32",
+      "title": "Creating an Impact with AI – My Internship Experience at Renesas",
+      "org": "Renesas",
+      "type": "internship",
+      "location": null,
+      "mode": "remote",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://jobs.renesas.com/article/2025-9/learning-and-making-an-impact-at-renesas",
+      "summary": "# Learning and Making an Impact as an Intern at Renesas\n## 3 Card/Text Snippet\nOn my first day of my internship at the Renesas office in Noida.\n\nI've always wanted to be part of a company where I could learn, contribute, and grow alongside talented people. That’s what drew me to Renesas. The company",
+      "domain": "vlsi",
+      "relevance": 90,
+      "source": "careers:Renesas",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "7a98083e77ddd866",
+      "title": "HACK THE HARDWARE INDIA 2.O ( HTH INDIA 2.O) - BUILD.INNOVATE.WIN - 2026",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://unstop.com/hackathons/hack-the-hardware-india-20-hth-india-20-build-innovate-win-suryodaya-college-of-engineering-technology-nagpur-1730720/amp",
+      "summary": "# Hack the Hardware India 2.0 (HTH India 2.0) — Build. Innovate. Win.\n## All that you need to know about Hack the Hardware India 2.0 (HTH India 2.0) — Build. Innovate. Win.\nThe competition aims to bridge the gap between academic learning and practical engineering by encouraging participants to desig",
+      "domain": "vlsi",
+      "relevance": 90,
+      "source": "unstop(search)",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "e3463104288c7e16",
+      "title": "HACKTRONICS 2.0 - 2026",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://unstop.com/hackathons/hacktronics-20-hacktronics-20-anurag-university-1638299/amp",
+      "summary": "# Hacktronics 2.0\n## All that you need to know about Hacktronics 2.0\n- Hacktronics 2.0 is a 30-hour national-level offline hackathon.\n- The hackathon consists of four domains:\n- Robotics\n- AIIoT\n- TrackSat\n- VLSI\n- Problem statements will be provided  for VLSI & TrackSat at the start of the hackatho",
+      "domain": "vlsi",
+      "relevance": 90,
+      "source": "unstop(search)",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "9e9169f2e006439d",
+      "title": "OppVault on Instagram: \"No slides. No simulation. You solder the real thing — in 24 hours. 👇 This is OVERCLOCK 2027, a 24-ho…\"",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.instagram.com/p/Dgm9w7zI78h",
+      "summary": "#OVERCLOCK2027 #HardwareHackathon #HackathonIndia #Electronics #EmbeddedSystems #Robotics #IoT #EngineeringStudents #BTech #ECE #EEE #FCRIT #NaviMumbai #Unstop #Hackathon #StudentHackathon #IndianStudents #BuildInPublic #CircuitDesign #Soldering #TechEvents #StudentOpportunities #STEMIndia #MakerCom",
+      "domain": "vlsi",
+      "relevance": 90,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "fc7ca1291c0fdbfc",
+      "title": "Prince iSolve Hack - 2026 | 1623208 // Unstop",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://unstop.com/hackathons/i-solve-prince-shri-venkateshwara-padmavathy-engineering-college-psvpec-chennai-tamil-nadu-1623208",
+      "summary": "# Prince iSolve Hack1623208\n## All that you need to know about Prince iSolve Hack\nTracks Include:  \n\\ Electric Vehicle  \n\\ Embedded System  \n\\ Renewable Energy Management  \n\\ IoT & Smart Cities  \n\\ VLSI  \n\\ Digitial Image Processing  \n\\ Wireless Sensor Network  \n\\ Biomedical And Health Care\n\nAbstrac",
+      "domain": "vlsi",
+      "relevance": 90,
+      "source": "unstop(search)",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "5bed913fc549d910",
+      "title": "Rathan Career Hub on Instagram: \"🚨 ECE & EIE STUDENTS – TECHNICAL INTERNSHIP ALERT! 🔥 Want real-world experience in Embedded Systems,…\"",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.instagram.com/reel/DgIUOIPN107",
+      "summary": "🎓 Eligibility:\n✅ Final-year students\n✅ Recent graduates\n✅ 2026 & 2027 batches\n✅ ECE and related engineering branches\n\n💻 TECHNICAL DOMAINS:\n🔹 Embedded Systems – STM32, ESP32, Arduino\n🔹 PCB Design – KiCad, Altium, EAGLE\n🔹 Sensor Integration – GNSS, Radar, LiDAR\n🔹 Communication Systems – VHF/UHF, Wi-Fi",
+      "domain": "vlsi",
+      "relevance": 90,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "ae7260d8a25c90f2",
+      "title": "50 Embedded System Internship Job Vacancies | Indeed",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://in.indeed.com/q-embedded-system-internship-jobs.html",
+      "summary": "# embedded system internship jobs\n## Job Post Details\n- Pursuing or recently completed B.E./B.Tech in Electronics and Communication Engineering (ECE), Electrical and Electronics Engineering (EEE), Instrumentation, or a related discipline.\n- Final-year students and fresh graduates are encouraged to a",
+      "domain": "vlsi",
+      "relevance": 80,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": true
     },
     {
@@ -399,6 +921,132 @@
       "source": "careers:MediaTek",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
+    },
+    {
+      "id": "1b5a6cdf72179317",
+      "title": "embedded hackathon",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.instagram.com/popular/embedded-hackathon",
+      "summary": "# embedded hackathon\nSahyadri College of Engineering and Management also held Electrothon 2026 on September 18–19, with a 24-hour Industry IoT/Safety theme for embedded systems and rapid prototyping ⁴ ⁵.\\n\\nTata Technologies is promoting InnoVent 2027 to encourage engineering students to develop pra",
+      "domain": "vlsi",
+      "relevance": 80,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "31c84225f5486138",
+      "title": "Embedded Systems - Internship At XiLiR Technologies In Delhi",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.electronicsforu.com/career/embedded-systems-internship-at-xilir-technologies-in-delhi",
+      "summary": "# APPLY HERE ON INTERNSHALA\nAPPLY HERE ON INTERNSHALA\n\nLocation: Delhi\n\nCompany: XiLiR Technologies LLP\n\nSelected intern’s day-to-day responsibilities include:\n- Preparing project-based core hardware setups for the embedded/engineering domain\n- Preparing documents related to projects\n- Coding for Mi",
+      "domain": "vlsi",
+      "relevance": 80,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "24786d6fdf2d1ba3",
+      "title": "IT News Online - Samsung Semiconductor India Research Conducts Hackathon for Students Under the 'Samsung Innovation Campus' Program",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.itnewsonline.com/news/Samsung-Semiconductor-India-Research-Conducts-Hackathon-for-Students-Under-the-Samsung-Innovation-Campus-Program/24851",
+      "summary": "Conducted in Bengaluru, the initiative empowered over 1100 undergraduate engineering students with theoretical and project training in technologies like AI and IoT. Certifications in these courses will make them job-ready and provide a platform that enables them to showcase their capabilities and pr",
+      "domain": "vlsi",
+      "relevance": 80,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "45a042febc4d4491",
+      "title": "Samsung Semiconductor India Research Celebrates Young Innovators and Future Tech Leaders; Conducts a Hackathon as part of ‘Samsung Innovation Campus’ Programme – Samsung Newsroom India",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://news.samsung.com/in/samsung-semiconductor-india-research-celebrates-young-innovators-and-future-tech-leaders-conducts-a-hackathon-as-part-of-samsung-innovation-campus-programme",
+      "summary": "Add as preferred  \nsource on Google\n\nSamsung Semiconductor India Research (SSIR) conducted a hackathon followed by an award ceremony for the students graduating under Samsung Innovation Campus, the flagship CSR programme of the brand. Conducted in Bengaluru, the initiative empowered over 1100 underg",
+      "domain": "vlsi",
+      "relevance": 80,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "628334730953829f",
+      "title": "Samsung Semiconductor India Research is hosting a hackathon to celebrate young innovators and future tech leaders through its ‘Samsung Innovation Campus’ program - CIO&Leader",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.cioandleader.com/samsung-semiconductor-india-research-is-hosting-a-hackathon-to-celebrate-young-innovators-and-future-tech-leaders-through-its-samsung-innovation-campus-program",
+      "summary": "Conducted in Bengaluru, the initiative empowered over 1100 undergraduate engineering students with theoretical and project training in cutting-edge technologies like AI and IOT. Certifications in these courses will make them job-ready, and also provide a platform that enables them to showcase their ",
+      "domain": "vlsi",
+      "relevance": 80,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "6c6bfcfc76f9507c",
+      "title": "Hackathon | SEMICON India",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.semiconindia.org/special-features-2026/Hackathon",
+      "summary": "# Hackathon\n## From Ideas to Industry Impact\nAs India's semiconductor ecosystem enters a new phase of growth, the need for skilled talent and industry-ready innovation has never been greater. Aligned with the Talent Development pillar of SEMICON 2.0, the hackathon is designed to bridge academia and ",
+      "domain": "vlsi",
+      "relevance": 70,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "dc3c8a5c8d4eb321",
+      "title": "Infineon Launchpad Hackathon - 2025",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://unstop.com/hackathons/infineon-launchpad-hackathon-chennai-institute-of-technology-1389069",
+      "summary": "# Infineon Launchpad Hackathon\n## All that you need to know about Infineon Launchpad Hackathon\n*   We are delighted to invite you to LAUNCHPAD 2025, a two-day Hackathon event that showcases the latest innovations and applications of circuit designs, embedded systems and software algorithms in the wo",
+      "domain": "vlsi",
+      "relevance": 70,
+      "source": "unstop(search)",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": true
     },
     {
@@ -438,6 +1086,42 @@
       "is_new": false
     },
     {
+      "id": "cc315ba5a0517460",
+      "title": "National Hackathon on Intelligent Circuits, Edge AI and Embedded Systems for Sustainable Development | IEEE CASS",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://ieee-cas.org/event/workshop/national-hackathon-intelligent-circuits-edge-ai-and-embedded-systems-sustainable",
+      "summary": "# National Hackathon on Intelligent Circuits, Edge AI and Embedded Systems for Sustainable Development\n## Event Menu\nAbout the Event:  \nThis is a 24-hour national hackathon where student teams from engineering institutions across India design and build working prototypes of hardware-driven solutions",
+      "domain": "vlsi",
+      "relevance": 70,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "b660e8cd2dc152be",
+      "title": "Semiconductor Hackathons: Building India’s Talent | i4C",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://i4c.in/blogs/semiconductor-hackathons-building-indias-talent",
+      "summary": "Unlike conventional software hackathons, semiconductor hackathons can cover areas such as:\n\nParticipants research a problem, develop a solution or prototype, and present their approach to industry experts.  \nThe SEMICON India Hackathon, implemented by i4C, provided students with an opportunity to wo",
+      "domain": "vlsi",
+      "relevance": 70,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
       "id": "42353c86a4bdad67",
       "title": "VLSI Design",
       "org": null,
@@ -452,7 +1136,7 @@
       "relevance": 70,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -471,7 +1155,7 @@
       "source": "careers:MediaTek",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "acb4d4dc0a84faa7",
@@ -488,7 +1172,7 @@
       "relevance": 60,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -524,7 +1208,7 @@
       "relevance": 60,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -560,8 +1244,44 @@
       "relevance": 60,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
+    },
+    {
+      "id": "750f967df88f633d",
+      "title": "Embedded Systems Engineer Internships in Delhi NCR 2027",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": "remote",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://devsunite.com/internships/embedded-systems-engineer-in-delhi-ncr",
+      "summary": "# Embedded Systems Engineer Internships in Delhi NCR 2027\nDevsUnite lists 8 open Embedded Systems Engineer internships in Delhi NCR right now, the newest posted on December 8, 2026. 1 of them can be done remotely. 0 state a stipend in the listing; the rest do not say. The companies with the most ope",
+      "domain": "embedded",
+      "relevance": 60,
+      "source": "tavily",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "b12d8717b8313830",
+      "title": "https://unstop.com/api/competition/get-attachment/624c5db54bb75_IEEE_Hackathon_Details.pdf",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://unstop.com/api/competition/get-attachment/624c5db54bb75_IEEE_Hackathon_Details.pdf",
+      "summary": "● Submit a presentation ( with not more than 10 slides ) briefly explaining your problem statement, objective, approach to implementation, and a rough execution timeline. The idea must address one of the themes and aim to be deployed at a mass scale.\n● The pitch must contain the technical details of",
+      "domain": "embedded",
+      "relevance": 60,
+      "source": "unstop(search)",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
     },
     {
       "id": "4bf871164b457c2d",
@@ -578,7 +1298,7 @@
       "relevance": 60,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -632,7 +1352,7 @@
       "relevance": 60,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -654,6 +1374,42 @@
       "is_new": false
     },
     {
+      "id": "29fe78911ea2ed68",
+      "title": "Software Solutions Engineering Intern",
+      "org": "Intel",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://intel.wd1.myworkdayjobs.com/en-US/External/job/Software-Solutions-Engineering-Intern_JR0289838",
+      "summary": "# Job Details:\n## Job Description:\nMay assist in solution architecture, feature prototyping, and performance analysis across diverse workloads and environments. Collaborates with hardware, firmware, and customer engineering teams to deliver scalable and optimized solutions. As an intern, learns and ",
+      "domain": "embedded",
+      "relevance": 60,
+      "source": "careers:Intel",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
+      "id": "42f1206a9a62c483",
+      "title": "Vistara Hackathon Delhi-Aviation Hackathon Bangalore 2017",
+      "org": null,
+      "type": "hackathon",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "http://hack2skill.com/vistara",
+      "summary": "Title: Vistara Hackathon Delhi-Aviation Hackathon Bangalore 2017\nIndia's Largest Aviation Hackathon. \\*Note- We're selecting teams on a rolling basis. Keep a watch on this list, we'll be adding more teams soon. Be prepared for the best hackathon experience. # About Vistara Hackathon. The world is ev",
+      "domain": "embedded",
+      "relevance": 60,
+      "source": "hack2skill(search)",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
+    },
+    {
       "id": "6a622764a849d8f7",
       "title": "[2027 Internship] Machine Learning Algorithm Engineer Intern | MediaTek Careers",
       "org": "MediaTek",
@@ -669,7 +1425,7 @@
       "source": "careers:MediaTek",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "99fad1c32c29c1a3",
@@ -687,7 +1443,7 @@
       "source": "careers:MediaTek",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "f78a1bf62160912a",
@@ -704,7 +1460,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -758,7 +1514,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -776,7 +1532,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -794,7 +1550,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -812,7 +1568,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -830,7 +1586,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -848,7 +1604,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -884,7 +1640,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -902,7 +1658,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -920,7 +1676,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -938,7 +1694,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -956,7 +1712,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -974,7 +1730,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -992,7 +1748,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1010,7 +1766,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1028,7 +1784,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1046,7 +1802,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1065,7 +1821,7 @@
       "source": "internshala",
       "first_seen": "2026-12-14T03:56:30Z",
       "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "9130dd1620e026af",
@@ -1082,7 +1838,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1100,7 +1856,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1118,7 +1874,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1136,7 +1892,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1154,7 +1910,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1172,7 +1928,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1190,8 +1946,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-14T03:56:30Z",
-      "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": false
     },
     {
       "id": "67c8a4d57c9b579c",
@@ -1208,7 +1964,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1262,7 +2018,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1298,7 +2054,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1316,7 +2072,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1334,7 +2090,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1352,7 +2108,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1370,7 +2126,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1388,8 +2144,26 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
+    },
+    {
+      "id": "deb1a69751b3e318",
+      "title": "Job results | Renesas Careers",
+      "org": "Renesas",
+      "type": "internship",
+      "location": null,
+      "mode": "remote",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://jobs.renesas.com/jobs",
+      "summary": "# Job results\n## Location\n  - Beijing(13)\n  - Chengdu(4)\n  - Shanghai(34)\n  - Shenzhen(16)\n  - Suzhou(4)\n  - Tianjin(1)\n- Czech Republic(5)\n  - Prague(5)\n- France(2)\n  - Sophia Antipolis(2)\n- Germany(21)\n  - Dresden(8)\n  - Duesseldorf(6)\n  - Germering(1)\n  - Munich(5)\n  - Nabern(1)\n- India(81)\n  - B",
+      "domain": "embedded",
+      "relevance": 50,
+      "source": "careers:Renesas",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
     },
     {
       "id": "d1a1734b10d10204",
@@ -1406,8 +2180,26 @@
       "relevance": 50,
       "source": "devfolio",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
+    },
+    {
+      "id": "a981848ef867d893",
+      "title": "Research Scientist PhD Intern - Graphics, ML",
+      "org": "Intel",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://intel.wd1.myworkdayjobs.com/en-US/External/job/Research-Scientist-Intern---Graphics--ML_JR0287525",
+      "summary": "# Job Details:\n## Job Description:\nThe Graphics Research Organization at Intel is seeking a highly motivated Research Scientist Intern to join its world-class team. This role offers an opportunity to help shape next-generation graphics technologies and experiences by conducting cutting-edge research",
+      "domain": "embedded",
+      "relevance": 50,
+      "source": "careers:Intel",
+      "first_seen": "2026-12-14T07:09:02Z",
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": true
     },
     {
       "id": "392f9d8ca9aa61e0",
@@ -1424,7 +2216,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1442,7 +2234,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1460,7 +2252,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1478,7 +2270,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1496,7 +2288,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1514,8 +2306,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-14T03:56:30Z",
-      "last_seen": "2026-12-14T03:56:30Z",
-      "is_new": true
+      "last_seen": "2026-12-14T07:09:02Z",
+      "is_new": false
     },
     {
       "id": "620145a519fe337c",
@@ -1532,7 +2324,7 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     },
     {
@@ -1568,7 +2360,7 @@
       "relevance": 50,
       "source": "devfolio",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T07:09:02Z",
       "is_new": false
     }
   ]

@@ -1,16 +1,16 @@
 {
-  "run_id": "20261214T035630Z",
-  "run_number": 4,
-  "started_at": "2026-12-14T03:56:30Z",
+  "run_id": "20261214T070902Z",
+  "run_number": 5,
+  "started_at": "2026-12-14T07:09:02Z",
   "dry_run": false,
-  "finished_at": "2026-12-14T03:57:08Z",
-  "duration_s": 38.7,
+  "finished_at": "2026-12-14T07:09:37Z",
+  "duration_s": 35.0,
   "sources": [
     {
       "name": "internshala",
       "status": "ok",
-      "found": 69,
-      "note": "69 links from 4 pages",
+      "found": 62,
+      "note": "62 links from 4 pages",
       "duration_s": 12.6
     },
     {
@@ -18,7 +18,7 @@
       "status": "fallback",
       "found": 10,
       "note": "no listing links found (likely JS-rendered); used site-restricted search (10 results)",
-      "duration_s": 7.2
+      "duration_s": 6.7
     },
     {
       "name": "devfolio",
@@ -32,32 +32,32 @@
       "status": "fallback",
       "found": 10,
       "note": "no listing links found (likely JS-rendered); used site-restricted search (10 results)",
-      "duration_s": 4.4
+      "duration_s": 4.2
     },
     {
       "name": "careers",
       "status": "ok",
       "found": 20,
-      "note": "companies this run: ['Micron', 'MediaTek']",
-      "duration_s": 3.9
+      "note": "companies this run: ['Renesas', 'Intel']",
+      "duration_s": 1.9
     },
     {
       "name": "tavily",
       "status": "ok",
       "found": 40,
       "note": "4 queries",
-      "duration_s": 6.4
+      "duration_s": 5.2
     }
   ],
   "counts": {
-    "candidates_raw": 178,
-    "unique": 178,
-    "after_prefilter": 140,
-    "cache_skipped": 46,
+    "candidates_raw": 171,
+    "unique": 170,
+    "after_prefilter": 130,
+    "cache_skipped": 59,
     "sent_to_llm": 60,
-    "deferred_by_cap": 34,
-    "extracted_relevant": 27,
-    "published": 87
+    "deferred_by_cap": 11,
+    "extracted_relevant": 44,
+    "published": 131
   },
   "llm": {
     "provider": "keyword",
@@ -71,9 +71,9 @@
     "errors": []
   },
   "merge": {
-    "new": 27,
+    "new": 44,
     "updated": 0,
-    "seen_again": 46,
+    "seen_again": 47,
     "expired": 0,
     "dropped_on_recheck": 0
   },
