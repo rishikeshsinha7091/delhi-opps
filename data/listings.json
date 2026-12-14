@@ -1,10 +1,154 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T17:33:33Z",
-  "run_id": "20261213T173333Z",
-  "count": 60,
-  "new_count": 60,
+  "generated_at": "2026-12-14T03:56:30Z",
+  "run_id": "20261214T035630Z",
+  "count": 87,
+  "new_count": 27,
   "items": [
+    {
+      "id": "e1dccf6624a835fc",
+      "title": "100 Vlsi Fresher, Verilog, Rtl Design Engineer Job Vacancies in Noida, Uttar Pradesh | Indeed",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://in.indeed.com/q-vlsi-fresher,-verilog,-rtl-design-engineer-l-noida,-uttar-pradesh-jobs.html",
+      "summary": "# vlsi fresher, verilog, rtl design engineer jobs in Noida, Uttar Pradesh\n  - Strong command of advanced node physical design flows from floorplan through routing and signoff to GDS.\n  - Help cross functional teams make better PPA tradeoffs…\n- Strong command of advanced node physical\n- Cadence Desig",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "3ff2bab5972fc44d",
+      "title": "5G RF SOC Verification Internship 2027 | MediaTek Careers",
+      "org": "MediaTek",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://careers.mediatek.com/en/jobs/MUK120241017000?query=India",
+      "summary": "# 5G RF SOC Verification Internship 2027\n## Master's Degree\n### Job Description\nAs our successful Design Verification Intern, your day to day duties will include: • Working with RFIC designers to develop and verify behavioural models for RF and mixed signal blocks • Functional verification of RF and",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "careers:MediaTek",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "d3d9cea298fa13a5",
+      "title": "[2027 Internship] Analog Integrated Circuit Design Intern | MediaTek Careers",
+      "org": "MediaTek",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://careers.mediatek.com/en/jobs/MSL120230327005",
+      "summary": "# \\[2027 Internship] Analog Integrated Circuit Design Intern\n## No Work Expe.\n### Job Description\n\\[What’s in it for you?] • Be exposed to part of the RF analog IC design flow in MediaTek, the 5th largest global fabless semiconductor company. He / She will participate in some of the following areas:",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "careers:MediaTek",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "601454cc0394f9c8",
+      "title": "[2027 Internship] CPU Design Intern | MediaTek Careers",
+      "org": "MediaTek",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://careers.mediatek.com/en/jobs/MSL120230114024",
+      "summary": "# \\[2027 Internship] CPU Design Intern\n## No Work Expe.\n### Job Description\n\\[What's in it for you?] • Designing ARM based CPU on latest smartphone products. • Developing CPU RTL model, defining timing constraint (SDC), low-power model (UPF) • Benchmark and evaluate CPU performance under different c",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "careers:MediaTek",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "3eaf2ce9670be04e",
+      "title": "[2027 Internship] Custom IC Layout Engineer Intern | MediaTek Careers",
+      "org": "MediaTek",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://careers.mediatek.com/en/jobs/MSL120230327002",
+      "summary": "# \\[2027 Internship] Custom IC Layout Engineer Intern\n## No Work Expe.\n### Job Description\nscratch • Learn the essentials of Physical Design (aka Layout) for Integrated Circuits – no prior experience needed • Be part of a passionate team working on cutting-edge Foundation IP, Analog IP, or RFIC usin",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "careers:MediaTek",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "dfceed5429a9d2cf",
+      "title": "Anumita Agarwal - Former Intern @ CDOT |Physical Design and Verification|Digital RTL Design | Cadence Virtuoso & EDA tools|ECE’26-JSSATEN - JSS ACADEMY OF TECHNICAL EDUCATION, NOIDA",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.linkedin.com/in/anumita-agarwal-85a216252",
+      "summary": "# Anumita Agarwal\nFormer Intern @ CDOT | Physical Design and Verification | Digital RTL Design | Cadence Virtuoso & EDA tools | ECE’26-JSSATEN\nNoida, Uttar Pradesh, India, IN  \n500 connections, 1294 followers\n\n## About\nI’m a passionate and curious Electronics and Communication Engineering student, d",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "250db007d0b58571",
+      "title": "ASIC Design/Verification Intern",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://dyumnin.com/career/openings/intern",
+      "summary": "# ASIC Design/Verification Intern\nValid Through: October 15, 2025\n\n6 months internship in ASIC Design/verification.\n\nWe are looking for a highly motivated Engineer to contribute to our cutting-edge ASIC and FPGA development projects. This role involves working on the full design cycle, from specific",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "52f58938b9c8a26f",
+      "title": "Asic Verification Engineer Jobs In Remote India - 1084 Asic Verification Engineer Job Vacancies In Remote India - Naukri.com",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": "remote",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.naukri.com/asic-verification-engineer-jobs-in-remote-india",
+      "summary": "Title: Asic Verification Engineer Jobs In Remote India - 1084 Asic Verification Engineer Job Vacancies In Remote India - Naukri.com\nasic verification engineer, remote india. # Asic Verification Engineer Jobs In Remote India. ## ASIC Verification Engineer (Emulation)\"). Image 3: Cisco logo Cisco4.125",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
     {
       "id": "a548cfca984ce8ad",
       "title": "Cadence | Design for AI and AI for Design",
@@ -21,6 +165,240 @@
       "source": "careers:Cadence",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
+      "is_new": false
+    },
+    {
+      "id": "34be8a9d6d9bb40e",
+      "title": "How to Become an Asic Verification Engineer: Career Path & Guide | Himalayas",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": "remote",
+      "deadline": null,
+      "stipend": null,
+      "link": "https://himalayas.app/career-guides/asic-verification-engineer",
+      "summary": "# Complete Asic Verification Engineer Career Guide\n## What does an Asic Verification Engineer do?\n### Work Environment\nWork typically occurs in an office or remote setup within an engineering team that mixes verification, RTL design, and physical design specialists. Teams hold frequent stand-ups and",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "3b091ecf8deb5e2f",
+      "title": "Internship Rtl Design Engineer Jobs | EmbeddedJobs",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://embedded.jobs/internship-rtl-design-engineer-jobs",
+      "summary": "# Search Internship Rtl Design Engineer Jobs\n## Join the Live Jobs Feed hot\n⏱︎ full-time\n\nRTL Verilog STA\n\n View Staff Engineer, RTL Design\n\nQualcomm logo\n\nRTL Design - Sr Engineer\n\n@ Qualcomm\n\n📍Bengaluru, India 🇮🇳\n\n📊 mid-level\n\n⏱︎ full-time\n\nC C++ Python\n\n View RTL Design - Sr Engineer\n\nQualcomm lo",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "36854d03ec4998ce",
+      "title": "Meta Internship 2026: ASIC Engineer Role in Bangalore | Salary & Eligi",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://content.techgig.com/upskilling-at-techgig/meta-internship-2026-asic-engineer-bangalore/articleshow/127622560.cms",
+      "summary": "This mirrors industry-standard verification pipelines used at companies like AMD and Intel, making the learning highly transferable.\n\nIn previous Meta internship cohorts, 20–30% of interns transitioned to full-time roles or returned for internships, in line with industry hiring trends.\n\nBangalore re",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "067877cf87661c3b",
+      "title": "NXP Internship 2027 | ECE Students | VLSI, SoC Design & Verification | Apply Now!",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.youtube.com/watch?v=zmCwvWRn8s0",
+      "summary": "# NXP Internship 2027 / ECE Students / VLSI, SoC Design & Verification / Apply Now!\n🚀 NXP Technical Internship 2027 | ECE | VLSI | SoC Design | Verification\n\nLooking to enter the semiconductor industry? NXP Semiconductors has opened applications for its Technical Internship 2027 in India!\n\nThis oppo",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "4f1fe4f4d37bc57a",
+      "title": "Top 15 VLSI Internships for B.Tech Students in 2027: Companies, Stipend & Application Timeline",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.pw.live/placement/exams/top-15-vlsi-internships-for-btech-students",
+      "summary": "Many students learn Digital Electronics, Verilog and circuit design during their engineering course but struggle to get practical experience. Internships can help bridge this gap by giving students exposure to chip design, testing, verification and semiconductor development.\n\nSeveral leading compani",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "220685968fc68cb8",
+      "title": "VLSI Career in India 2027: Roles, Skills, Roadmap",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.masaischool.com/blog/semiconductor-vlsi-careers-india-2027",
+      "summary": "# VLSI Career in India 2027: Roles, Skills and How to Start\nQuick answer\n\nWhat semiconductor and VLSI jobs exist in India, who they suit, and how a student can prepare for them going into 2027.\n\nVLSI Career in India 2027: Roles, Skills and How to Start [...] \n## Do you need an MTech to get in?\nIf yo",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "ec042258491aaebc",
+      "title": "VLSI Design & Verification Recruitment India | Teksands",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://teksands.ai/vlsi-design-verification-recruitment-agency",
+      "summary": "# VLSI Design & Verification Recruitment - RTL, DV, Physical Design and DFT, Screened by Tape-Out Evidence\n## VLSI Design & Verification Recruitment: The Short Answer\nWho we serve\n\nTier-1 product companies with India design centres, EDA tool companies, fabless startups, and RISC-V IP houses.\n\nCities",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "d7fdef2f5cb0ba80",
+      "title": "VLSI Design Engineer Intern at SiliConch Systems in Noida",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://myinternships.in/internships/siliconch-systems-vlsi-design-engineer-intern-noida-82bb43",
+      "summary": "# VLSI Design Engineer Intern\n## Similar internshipshiring now\nApply\n\nLocus.sh logo — Locus.sh internships & jobs in India\n\nPower BI Developer Intern\n\nLocus.sh\n\nHybridNoida, Uttar Pradesh17K/mo\n\nApply\n\n## Skills you'll use\n\nVerilog / SystemVerilogRTL DesignASIC / FPGA ArchitectureCadence / Synopsys ",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "633868d19d04af55",
+      "title": "VLSI Design Intern at Samsung R&D Institute India in Noida",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://myinternships.in/internships/samsung-r-and-d-institute-india-is-hiring-vlsi-design-intern-noida-da788a",
+      "summary": "# VLSI Design Intern\n## What you'll do\n## Skills you'll use\n\n- Assist in RTL design, verification and simulation\n- Write and debug Verilog/VHDL and testbenches\n- Support synthesis and physical-design flows\n- Automate tasks using Python/Tcl scripts\n- Document design specifications and test results\n- ",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "abacc5d2e1fbe894",
+      "title": "VLSI Internship for 2nd, 3rd & Final Year ECE Students",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://chipxpert.in/best-vlsi-internship-program-for-2nd-and-3rd-year-b-tech-students",
+      "summary": "# What You'll Learn\nASIC / FPGA implementation\n\n## Who Can Apply?\n\nThis VLSI Internship is ideal for:\n- - B.Tech 2nd and 3rd year students (ECE, EEE, EIE, CSE – anyone interested in hardware)\n  - Students passionate about semiconductors, chip design, and embedded systems\n  - Learners who want practi",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "9effe77f235b3d5d",
+      "title": "🚀 Cisco Spring Internship 2027! Cisco is hiring ASIC Engineer Interns in India! 🎓 Eligible batch: 2027 graduates 🏠 Work mode: Hybrid 💻 Areas: ASIC Design, Physical Design, Digital Design & Verificatio",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://www.threads.com/@nixi0.9/post/DgO9qlhGTxw/cisco-spring-internship-cisco-is-hiring-asic-engineer-interns-in-india-eligible",
+      "summary": "Home New thread Search Messages Activity Profile Insights Log in More Thread 70 views nixi0.9 Career Advice 11/26/26 🚀 Cisco Spring Internship 2027! Cisco is hiring ASIC Engineer Interns in India! 🎓 Eligible batch: 2027 graduates 🏠 Work mode: Hybrid 💻 Areas: ASIC Design, Physical Design, Digital Des",
+      "domain": "vlsi",
+      "relevance": 100,
+      "source": "tavily",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "1b9ec6cb990ed1b6",
+      "title": "[2027 Internship] Design Automation Engineer Intern | MediaTek Careers",
+      "org": "MediaTek",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://careers.mediatek.com/en/jobs/MSL120260904001",
+      "summary": "# \\[2027 Internship] Design Automation Engineer Intern\n## Bachelor's Degree\n### Job Description\nprojects involving simulation, layout, verification, and design processes • Collaborate with experienced Design Automation, CAD, Design, and Layout Engineers • Gain practical experience at the intersectio",
+      "domain": "vlsi",
+      "relevance": 90,
+      "source": "careers:MediaTek",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "3406e29f96573939",
+      "title": "[2027 Internship] CPU Design Implementation Intern | MediaTek Careers",
+      "org": "MediaTek",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://careers.mediatek.com/en/jobs/MSL120250731000",
+      "summary": "# \\[2027 Internship] CPU Design Implementation Intern\n## Bachelor's Degree\n### Main Requirements and Qualifications\n1. \\[What you bring]\n2. • Good Knowledge of CPU Architecture and Design\n3. • Interest in gaining exposure to real-world IC design flows and most advanced semiconductor technology node ",
+      "domain": "vlsi",
+      "relevance": 80,
+      "source": "careers:MediaTek",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
       "is_new": true
     },
     {
@@ -39,7 +417,7 @@
       "source": "careers:Samsung",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "7d879648654f3e7d",
@@ -57,7 +435,7 @@
       "source": "careers:Cadence",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "42353c86a4bdad67",
@@ -74,7 +452,25 @@
       "relevance": 70,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
+    },
+    {
+      "id": "e2ca0cd831771ffe",
+      "title": "[2027 Internship] Full Stack Software Engineer Intern | MediaTek Careers",
+      "org": "MediaTek",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://careers.mediatek.com/en/jobs/MSL120230114013",
+      "summary": "# \\[2027 Internship] Full Stack Software Engineer Intern\n## Bachelor's Degree\n### Job Description\nThe candidate will be part of Content Management System ( team responsible for data analysis, visualization and creation of web applications for a bigger team responsible for ensuring the electrical, lo",
+      "domain": "embedded",
+      "relevance": 60,
+      "source": "careers:MediaTek",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
       "is_new": true
     },
     {
@@ -92,8 +488,8 @@
       "relevance": 60,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "50e75a07736e0bdc",
@@ -111,7 +507,7 @@
       "source": "careers:Cadence",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "5cb5d8d95576446f",
@@ -128,8 +524,8 @@
       "relevance": 60,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "7fd2c930c8d75087",
@@ -147,7 +543,7 @@
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "e76ecc6a898b3e83",
@@ -164,8 +560,8 @@
       "relevance": 60,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "4bf871164b457c2d",
@@ -182,8 +578,8 @@
       "relevance": 60,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "eba6266f5ebec6b3",
@@ -201,7 +597,7 @@
       "source": "careers:Samsung",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "735e6d309a13a5a5",
@@ -219,7 +615,7 @@
       "source": "careers:Cadence",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "8bd45833cded146c",
@@ -236,8 +632,8 @@
       "relevance": 60,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "26698b02cea74c78",
@@ -255,6 +651,42 @@
       "source": "careers:Samsung",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
+      "is_new": false
+    },
+    {
+      "id": "6a622764a849d8f7",
+      "title": "[2027 Internship] Machine Learning Algorithm Engineer Intern | MediaTek Careers",
+      "org": "MediaTek",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://careers.mediatek.com/zh-cn/jobs/MSL120230327000?query=Internship",
+      "summary": "# \\[2027 Internship] Machine Learning Algorithm Engineer Intern\n类别\n\n## Chip Design\n\n工作地点\n\n## 新加玻\n\n经验要求\n\n## 无工作经验\n\n### 职位描述\n\n\\[What’s in it for you?] • Learning algorithm for machine vision/natural language processing • Develop new applications (Android App) in the next generation smartphone, surveil",
+      "domain": "embedded",
+      "relevance": 50,
+      "source": "careers:MediaTek",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": true
+    },
+    {
+      "id": "99fad1c32c29c1a3",
+      "title": "AI & Wireless Communication Systems Internship 2027 | MediaTek Careers",
+      "org": "MediaTek",
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://careers.mediatek.com/en/jobs/MUK120261028001?returnUrl=%2FeREC%2FJobSearch%3FsortBy%3D%26order%3D%26page%3D1%26searchKey%3DAI%2520Technology%2520Planning%2520Senior%2520Manager%26category%3D%26workExp%3D%26branch%3D%26program%3D",
+      "summary": "# AI & Wireless Communication Systems Internship 2027\n## Bachelor's Degree\n### Job Description\nAre you eager to explore how artificial intelligence is transforming advanced cellular communication systems? MediaTek is offering a hands-on internship for talented students passionate about the intersect",
+      "domain": "embedded",
+      "relevance": 50,
+      "source": "careers:MediaTek",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
       "is_new": true
     },
     {
@@ -272,8 +704,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "461944b684ea7e67",
@@ -291,7 +723,7 @@
       "source": "careers:Cadence",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "0c7b6aefd7470666",
@@ -309,7 +741,7 @@
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "8d87211d6d2e66a1",
@@ -326,8 +758,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "6d9ac72f3a483eaa",
@@ -344,8 +776,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "3d78f14e9d83ae6b",
@@ -362,8 +794,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "b1ac5839b7dca98a",
@@ -380,8 +812,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "0c6c113a2f41b05f",
@@ -398,8 +830,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "b716451ffcfec867",
@@ -416,8 +848,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "2ea03045f7019671",
@@ -434,8 +866,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "1c6a41a08ab5143c",
@@ -452,8 +884,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "2017d1034133053f",
@@ -470,8 +902,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "3d0d43de344e30cf",
@@ -488,8 +920,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "a0295782864a63ba",
@@ -506,8 +938,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "1761cbd6705d1a94",
@@ -524,8 +956,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "068c3e7541a2ca68",
@@ -542,8 +974,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "21b6b981ca90096f",
@@ -560,8 +992,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "c68dd491bd0214a3",
@@ -579,7 +1011,7 @@
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a53153b6c032ca4c",
@@ -596,8 +1028,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "22eb3915f5172bfa",
@@ -614,7 +1046,25 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
+    },
+    {
+      "id": "9c893f6761abf64a",
+      "title": "Embedded Software",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/embedded-software-internship-in-hyderabad-at-bbk-human-resource1796732204",
+      "summary": "Embedded Software BBK HUMAN RESOURCE",
+      "domain": "embedded",
+      "relevance": 50,
+      "source": "internshala",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
       "is_new": true
     },
     {
@@ -632,8 +1082,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "377bc95102e6871e",
@@ -650,8 +1100,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "36b33676d2d9266f",
@@ -668,8 +1118,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "8aa504c053f62319",
@@ -686,8 +1136,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "94d51a03b7c3b09b",
@@ -704,8 +1154,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "a313f91b381dc93e",
@@ -722,7 +1172,25 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
+    },
+    {
+      "id": "d52359c2e14b564e",
+      "title": "Embedded Systems",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/embedded-systems-internship-in-mumbai-at-improvians1795078359",
+      "summary": "Embedded Systems Improvians",
+      "domain": "embedded",
+      "relevance": 50,
+      "source": "internshala",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
       "is_new": true
     },
     {
@@ -740,8 +1208,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "f33f8cd4fe8e73df",
@@ -759,7 +1227,7 @@
       "source": "careers:Cadence",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "3ffac50f3d2183a6",
@@ -777,7 +1245,7 @@
       "source": "careers:Cadence",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "5d7d80db5f83b63e",
@@ -794,8 +1262,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "903cc0b7abc2da1a",
@@ -812,8 +1280,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "d300bf9ad7eea03b",
@@ -830,8 +1298,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "91d20f3b66162c87",
@@ -848,8 +1316,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "e33ca5894445f953",
@@ -866,8 +1334,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "0145315e50b48216",
@@ -884,8 +1352,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "e99a52e42ef3ae2a",
@@ -902,8 +1370,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "c44cf8894f05a83f",
@@ -920,8 +1388,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "d1a1734b10d10204",
@@ -938,8 +1406,8 @@
       "relevance": 50,
       "source": "devfolio",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "392f9d8ca9aa61e0",
@@ -956,8 +1424,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "d3e5fb5fe3d9d08a",
@@ -974,8 +1442,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "dd27ecb281a2d7d2",
@@ -992,8 +1460,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "f91d9e638da4ca25",
@@ -1010,8 +1478,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "d8c71c3059abca5c",
@@ -1028,7 +1496,25 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
+    },
+    {
+      "id": "32e5cd69f649f5fc",
+      "title": "Robotics",
+      "org": null,
+      "type": "internship",
+      "location": null,
+      "mode": null,
+      "deadline": null,
+      "stipend": null,
+      "link": "https://internshala.com/internship/detail/robotics-internship-in-chennai-at-istudio-technologies1795058575",
+      "summary": "Robotics IStudio Technologies",
+      "domain": "embedded",
+      "relevance": 50,
+      "source": "internshala",
+      "first_seen": "2026-12-14T03:56:30Z",
+      "last_seen": "2026-12-14T03:56:30Z",
       "is_new": true
     },
     {
@@ -1046,8 +1532,8 @@
       "relevance": 50,
       "source": "internshala",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     },
     {
       "id": "4b8b75e158113fb8",
@@ -1065,7 +1551,7 @@
       "source": "careers:Cadence",
       "first_seen": "2026-12-13T17:33:33Z",
       "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "3226d69c71abd10e",
@@ -1082,8 +1568,8 @@
       "relevance": 50,
       "source": "devfolio",
       "first_seen": "2026-12-13T17:33:33Z",
-      "last_seen": "2026-12-13T17:33:33Z",
-      "is_new": true
+      "last_seen": "2026-12-14T03:56:30Z",
+      "is_new": false
     }
   ]
 }
