@@ -1,0 +1,73 @@
+name: Build Android app
+
+# Builds the DelhiOpps APK on GitHub's servers and publishes it on the
+# repo's Releases page (tag "app-latest"), ready to install on a phone.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck and test
+        run: |
+          npx tsc --noEmit
+          npx jest --ci
+
+      - name: Generate native Android project
+        run: npx expo prebuild --platform android --no-install
+        env:
+          EXPO_OFFLINE: '1'
+          CI: '1'
+
+      - name: Build APK
+        working-directory: app/android
+        # Release build (JS bundled inside, works without a computer), signed with
+        # the template's debug key: fine for installing on your own phone.
+        # Only arm64 (every modern Android phone) to keep the build fast and small.
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+
+      - name: Publish to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk DelhiOpps.apk
+          gh release delete app-latest --yes --cleanup-tag || true
+          gh release create app-latest DelhiOpps.apk \
+            --title "DelhiOpps app (latest)" \
+            --notes "Built from ${GITHUB_SHA::7} on $(date -u +'%Y-%m-%d %H:%M UTC'). Download DelhiOpps.apk on your Android phone and open it to install or update." \
+            --target "$GITHUB_SHA"
