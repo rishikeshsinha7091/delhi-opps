@@ -12,15 +12,16 @@ import {
   View,
 } from 'react-native';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import { disableAlerts, enableAlerts } from './src/alerts';
 import { Chips } from './src/components/Chips';
-import { Segmented } from './src/components/Segmented';
+import { BottomNav } from './src/components/BottomNav';
+import { CategoryTabs } from './src/components/CategoryTabs';
 import { Sheet, SheetSection } from './src/components/Sheet';
 import { ListingCard } from './src/components/ListingCard';
 import { getMeta, loadListings, loadUserState, setMeta, setUserState } from './src/db';
-import { applyFilters, isNewForUser, sortItems, timeAgo, todayIST } from './src/logic';
+import { applyFilters, isNewForUser, regionOf, sortItems, timeAgo, todayIST } from './src/logic';
 import { syncListings } from './src/sync';
 import { colors, CONTROL_FONT_SCALE } from './src/theme';
 import type { Filters, Listing, RegionFilter, SortKey, TypeFilter, UserState, View as Tab } from './src/types';
@@ -30,12 +31,6 @@ const TYPE_OPTIONS: { value: TypeFilter; label: string }[] = [
   { value: 'internship', label: 'Internships' },
   { value: 'hackathon', label: 'Hackathons' },
   { value: 'event', label: 'Events' },
-];
-const REGION_OPTIONS: { value: RegionFilter; label: string }[] = [
-  { value: 'all', label: 'Anywhere' },
-  { value: 'ncr', label: 'Delhi-NCR' },
-  { value: 'remote', label: 'Remote' },
-  { value: 'india', label: 'Rest of India' },
 ];
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'relevance', label: 'Best match' },
@@ -57,7 +52,7 @@ function Main() {
   const [userState, setUserStateMap] = useState<Record<string, UserState>>({});
   const [filters, setFilters] = useState<Filters>({
     type: 'all',
-    region: 'all',
+    region: 'india',
     view: 'feed',
     sort: 'relevance',
     showUnverified: false,
@@ -69,7 +64,6 @@ function Main() {
   const [previousVisit, setPreviousVisit] = useState<string | null>(null);
   const [alertsOn, setAlertsOn] = useState(false);
   const [sheet, setSheet] = useState<'filters' | 'settings' | null>(null);
-  const insets = useSafeAreaInsets();
   const [, setTick] = useState(0); // re-render "x min ago" labels
   const syncing = useRef(false);
 
@@ -157,33 +151,45 @@ function Main() {
     () => sortItems(applyFilters(items, filters, userState), filters.sort),
     [items, filters, userState],
   );
+  // Badges: everything saved / applied / new across both categories
+  // (listings outside India that aren't remote are ignored everywhere).
   const counts = useMemo(() => {
     let saved = 0;
     let applied = 0;
-    const ids = new Set(items.map((i) => i.id));
-    for (const [id, s] of Object.entries(userState)) {
-      if (!ids.has(id)) continue;
-      if (s.saved) saved++;
-      if (s.applied) applied++;
+    let fresh = 0;
+    for (const i of items) {
+      if (!regionOf(i)) continue;
+      const s = userState[i.id];
+      if (s?.saved) saved++;
+      if (s?.applied) applied++;
+      if (i.checked_by === 'ai' && isNewForUser(i, previousVisit)) fresh++;
     }
-    return { saved, applied };
-  }, [items, userState]);
-  const newCount = useMemo(
-    () => items.filter((i) => i.checked_by === 'ai' && isNewForUser(i, previousVisit)).length,
-    [items, previousVisit],
+    return { saved, applied, fresh };
+  }, [items, userState, previousVisit]);
+  // How many listings each category tab would show with the current view and type.
+  const regionCounts = useMemo(
+    () => ({
+      india: applyFilters(items, { ...filters, region: 'india' }, userState).length,
+      remote: applyFilters(items, { ...filters, region: 'remote' }, userState).length,
+    }),
+    [items, filters, userState],
   );
 
-  const tabs: { value: Tab; label: string; badge?: number }[] = [
-    { value: 'feed', label: 'Feed', badge: newCount },
-    { value: 'saved', label: 'Saved', badge: counts.saved },
-    { value: 'applied', label: 'Applied', badge: counts.applied },
-  ];
-  const regionLabel = REGION_OPTIONS.find((o) => o.value === filters.region)?.label;
   const sortLabel = SORT_OPTIONS.find((o) => o.value === filters.sort)?.label;
-  const activeExtras = [
-    filters.region !== 'all' ? regionLabel : null,
-    filters.sort !== 'relevance' ? sortLabel : null,
-  ].filter(Boolean) as string[];
+  const sorted = filters.sort !== 'relevance';
+  const emptyText = !loaded
+    ? 'Loading…'
+    : items.length === 0
+      ? syncError
+        ? 'No saved copy yet. Connect to the internet and pull down to load listings.'
+        : 'Loading listings…'
+      : filters.view === 'saved'
+        ? `No saved ${filters.region === 'remote' ? 'remote' : 'India'} listings. Tap Save on a listing to keep it here.`
+        : filters.view === 'applied'
+          ? `Nothing in ${filters.region === 'remote' ? 'Remote' : 'India'} marked as applied yet.`
+          : filters.type !== 'all'
+            ? 'Nothing of this type here right now. Try All.'
+            : `No ${filters.region === 'remote' ? 'remote' : 'India'} listings right now.`;
 
   return (
     <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
@@ -194,10 +200,10 @@ function Main() {
               DelhiOpps
             </Text>
             <Text style={styles.sub} maxFontSizeMultiplier={CONTROL_FONT_SCALE} numberOfLines={1}>
-              {items.length ? `${items.length} listings · ` : ''}updated {timeAgo(generatedAt)}
+              Updated {timeAgo(generatedAt)}
             </Text>
           </View>
-          <IconButton icon="tune-variant" label="Filters" dot={activeExtras.length > 0} onPress={() => setSheet('filters')} />
+          <IconButton icon="sort-variant" label="Sort" dot={sorted} onPress={() => setSheet('filters')} />
           <IconButton icon="cog-outline" label="Settings" onPress={() => setSheet('settings')} />
         </View>
 
@@ -210,22 +216,25 @@ function Main() {
           </View>
         )}
 
-        <Segmented options={tabs} value={filters.view} onChange={(view) => setFilters((f) => ({ ...f, view }))} />
+        <CategoryTabs
+          options={[
+            { value: 'india', label: 'India', icon: 'map-marker-radius', count: regionCounts.india },
+            { value: 'remote', label: 'Remote', icon: 'laptop', count: regionCounts.remote },
+          ]}
+          value={filters.region}
+          onChange={(region: RegionFilter) => setFilters((f) => ({ ...f, region }))}
+        />
         <View style={styles.gap} />
         <Chips options={TYPE_OPTIONS} value={filters.type} onChange={(type) => setFilters((f) => ({ ...f, type }))} />
 
-        {activeExtras.length > 0 && (
+        {sorted && (
           <View style={styles.activeRow}>
             <Text style={styles.activeText} maxFontSizeMultiplier={CONTROL_FONT_SCALE} numberOfLines={1}>
-              {activeExtras.join(' · ')}
+              Sorted by {sortLabel?.toLowerCase()}
             </Text>
-            <Pressable
-              onPress={() => setFilters((f) => ({ ...f, region: 'all', sort: 'relevance' }))}
-              hitSlop={8}
-              accessibilityRole="button"
-            >
+            <Pressable onPress={() => setFilters((f) => ({ ...f, sort: 'relevance' }))} hitSlop={8} accessibilityRole="button">
               <Text style={styles.clear} maxFontSizeMultiplier={CONTROL_FONT_SCALE}>
-                Clear
+                Reset
               </Text>
             </Pressable>
           </View>
@@ -248,39 +257,30 @@ function Main() {
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={() => refresh(true)} colors={[colors.accent]} />
         }
-        contentContainerStyle={[styles.list, { paddingBottom: 24 + insets.bottom }]}
-        ListEmptyComponent={
-          <Text style={styles.empty}>
-            {!loaded
-              ? 'Loading…'
-              : items.length === 0
-                ? syncError
-                  ? 'No saved copy yet. Connect to the internet and pull down to load listings.'
-                  : 'Loading listings…'
-                : filters.view === 'saved'
-                  ? 'Nothing saved yet. Tap Save on a listing to keep it here.'
-                  : filters.view === 'applied'
-                    ? 'Nothing marked as applied yet.'
-                    : 'No listings match these filters.'}
-          </Text>
-        }
+        contentContainerStyle={styles.list}
+        ListEmptyComponent={<Text style={styles.empty}>{emptyText}</Text>}
       />
 
-      <Sheet visible={sheet === 'filters'} title="Filters" onClose={() => setSheet(null)}>
-        <SheetSection label="LOCATION">
-          <Chips
-            layout="wrap"
-            options={REGION_OPTIONS}
-            value={filters.region}
-            onChange={(region) => setFilters((f) => ({ ...f, region }))}
-          />
-        </SheetSection>
-        <SheetSection label="SORT BY">
+      <BottomNav
+        options={[
+          { value: 'feed', label: 'Feed', icon: 'home-variant-outline', iconOn: 'home-variant', badge: counts.fresh },
+          { value: 'saved', label: 'Saved', icon: 'bookmark-outline', iconOn: 'bookmark', badge: counts.saved },
+          { value: 'applied', label: 'Applied', icon: 'check-circle-outline', iconOn: 'check-circle', badge: counts.applied },
+        ]}
+        value={filters.view}
+        onChange={(view: Tab) => setFilters((f) => ({ ...f, view }))}
+      />
+
+      <Sheet visible={sheet === 'filters'} title="Sort by" onClose={() => setSheet(null)}>
+        <SheetSection label="ORDER">
           <Chips
             layout="wrap"
             options={SORT_OPTIONS}
             value={filters.sort}
-            onChange={(sort) => setFilters((f) => ({ ...f, sort }))}
+            onChange={(sort) => {
+              setFilters((f) => ({ ...f, sort }));
+              setSheet(null);
+            }}
           />
         </SheetSection>
       </Sheet>
@@ -394,7 +394,7 @@ const styles = StyleSheet.create({
   activeRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingTop: 10, gap: 12 },
   activeText: { flex: 1, fontSize: 12, color: colors.muted },
   clear: { fontSize: 12, fontWeight: '700', color: colors.accent },
-  list: { paddingTop: 4 },
+  list: { paddingTop: 4, paddingBottom: 16 },
   empty: { textAlign: 'center', color: colors.muted, marginTop: 60, paddingHorizontal: 30, lineHeight: 20 },
   settingRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
   settingTitle: { fontSize: 15, fontWeight: '600', color: colors.text },

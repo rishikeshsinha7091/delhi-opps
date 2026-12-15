@@ -25,15 +25,35 @@ export function parseSnapshot(raw: unknown): Snapshot {
   };
 }
 
-const NCR = ['delhi', 'noida', 'gurgaon', 'gurugram', 'ghaziabad', 'faridabad', 'ncr'];
 const REMOTE = ['remote', 'work from home', 'wfh', 'online', 'virtual', 'anywhere'];
 
-/** Which region bucket a listing falls into. Delhi-NCR wins over remote if both apply. */
-export function regionOf(item: Pick<Listing, 'location' | 'mode'>): Exclude<RegionFilter, 'all'> {
+// Words that place a listing in India: the country, regions, and the cities
+// and states that show up in listings. Matched as whole words.
+const INDIA = [
+  'india', 'pan-india', 'pan india', 'ncr', 'delhi', 'new delhi', 'noida', 'greater noida', 'gurgaon',
+  'gurugram', 'ghaziabad', 'faridabad', 'bangalore', 'bengaluru', 'hyderabad', 'secunderabad', 'chennai',
+  'mumbai', 'navi mumbai', 'thane', 'pune', 'kolkata', 'ahmedabad', 'gandhinagar', 'vadodara', 'surat',
+  'vapi', 'jaipur', 'lucknow', 'kanpur', 'chandigarh', 'mohali', 'indore', 'bhopal', 'nagpur', 'kochi',
+  'cochin', 'thiruvananthapuram', 'trivandrum', 'coimbatore', 'madurai', 'mysore', 'mysuru', 'mangalore',
+  'visakhapatnam', 'vizag', 'bhubaneswar', 'patna', 'ranchi', 'guwahati', 'dehradun', 'goa', 'tamil nadu',
+  'karnataka', 'kerala', 'maharashtra', 'gujarat', 'telangana', 'andhra pradesh', 'uttar pradesh',
+  'rajasthan', 'haryana', 'punjab', 'west bengal', 'odisha', 'bihar', 'madhya pradesh', 'roorkee',
+  'kharagpur', 'iit', 'nit', 'iiit',
+];
+const INDIA_RE = new RegExp(`\\b(${INDIA.map((w) => w.replace(/[-\s]/g, '[-\\s]')).join('|')})\\b`, 'i');
+
+export type Region = 'india' | 'remote';
+
+/**
+ * The listing's category: 'remote' if it can be done remotely, 'india' if it is
+ * in India (on-site or hybrid), otherwise null: it is ignored by the app
+ * (no location given, or abroad and on-site).
+ */
+export function regionOf(item: Pick<Listing, 'location' | 'mode'>): Region | null {
   const loc = (item.location ?? '').toLowerCase();
-  if (NCR.some((w) => loc.includes(w))) return 'ncr';
   if (item.mode === 'remote' || REMOTE.some((w) => loc.includes(w))) return 'remote';
-  return 'india';
+  if (INDIA_RE.test(loc)) return 'india';
+  return null;
 }
 
 /** Whole days from `today` (YYYY-MM-DD) until the deadline; null if there is none. */
@@ -68,7 +88,7 @@ export function applyFilters(
     if (f.view === 'applied' && !s?.applied) return false;
     if (f.view === 'feed' && !f.showUnverified && i.checked_by === 'keyword') return false;
     if (f.type !== 'all' && i.type !== f.type) return false;
-    if (f.region !== 'all' && regionOf(i) !== f.region) return false;
+    if (regionOf(i) !== f.region) return false; // also drops listings in neither category
     return true;
   });
 }

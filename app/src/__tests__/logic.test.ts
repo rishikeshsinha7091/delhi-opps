@@ -38,7 +38,7 @@ function item(id: string, over: Partial<Listing> = {}): Listing {
   };
 }
 
-const base: Filters = { type: 'all', region: 'all', view: 'feed', sort: 'relevance', showUnverified: false };
+const base: Filters = { type: 'all', region: 'india', view: 'feed', sort: 'relevance', showUnverified: false };
 
 describe('parseSnapshot', () => {
   it('keeps valid items and drops malformed ones', () => {
@@ -62,14 +62,21 @@ describe('parseSnapshot', () => {
 
 describe('regionOf', () => {
   it.each([
-    ['Noida', null, 'ncr'],
-    ['Delhi, Gurgaon, Chennai', null, 'ncr'],
-    ['Greater Noida', 'remote', 'ncr'],
+    ['Noida', null, 'india'],
+    ['Delhi, Gurgaon, Chennai', 'onsite', 'india'],
+    ['Bangalore', 'hybrid', 'india'],
+    ['Bengaluru, India', 'onsite', 'india'],
+    ['India (offline venue unspecified)', 'onsite', 'india'],
+    ['Pan-India', null, 'india'],
+    ['Coimbatore, Tamil Nadu', 'onsite', 'india'],
     ['Remote', null, 'remote'],
     ['Work from home', null, 'remote'],
     [null, 'remote', 'remote'],
-    ['Bangalore', 'onsite', 'india'],
-    [null, null, 'india'],
+    ['Noida', 'remote', 'remote'],
+    ['Hsinchu, Taiwan', 'onsite', null],
+    ['San Jose, CA', 'hybrid', null],
+    [null, null, null],
+    ['Indianapolis', 'onsite', null],
   ])('%s / %s -> %s', (location, mode, expected) => {
     expect(regionOf({ location, mode } as Listing)).toBe(expected);
   });
@@ -121,18 +128,21 @@ describe('applyFilters', () => {
     item('remote-hack', { type: 'hackathon', location: 'Online', mode: 'remote' }),
     item('blr-event', { type: 'event', location: 'Bangalore' }),
     item('kw', { checked_by: 'keyword' }),
+    item('abroad', { location: 'Hsinchu, Taiwan', mode: 'onsite' }),
   ];
   const ids = (f: Partial<Filters>, state = {}) => applyFilters(items, { ...base, ...f }, state).map((i) => i.id);
 
   it('hides keyword-only items in the feed unless asked', () => {
-    expect(ids({})).toEqual(['ncr-intern', 'remote-hack', 'blr-event']);
+    expect(ids({})).toEqual(['ncr-intern', 'blr-event']);
     expect(ids({ showUnverified: true })).toContain('kw');
   });
-  it('filters by type and region', () => {
-    expect(ids({ type: 'hackathon' })).toEqual(['remote-hack']);
-    expect(ids({ region: 'ncr' })).toEqual(['ncr-intern']);
+  it('splits into India and Remote and drops everything else', () => {
+    expect(ids({ region: 'india' })).toEqual(['ncr-intern', 'blr-event']);
     expect(ids({ region: 'remote' })).toEqual(['remote-hack']);
-    expect(ids({ region: 'india' })).toEqual(['blr-event']);
+    expect(ids({ region: 'remote', type: 'hackathon' })).toEqual(['remote-hack']);
+    expect(ids({ region: 'india', type: 'hackathon' })).toEqual([]);
+    expect(ids({ region: 'india', showUnverified: true })).not.toContain('abroad');
+    expect(ids({ region: 'remote', showUnverified: true })).not.toContain('abroad');
   });
   it('saved / applied views ignore the unverified toggle', () => {
     const state = { kw: { saved: true, applied: false }, 'blr-event': { saved: false, applied: true } };

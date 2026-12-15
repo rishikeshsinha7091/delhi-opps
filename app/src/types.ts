@@ -37,7 +37,7 @@ export interface UserState {
 }
 
 export type TypeFilter = 'all' | ListingType;
-export type RegionFilter = 'all' | 'ncr' | 'remote' | 'india';
+export type RegionFilter = 'india' | 'remote';
 export type View = 'feed' | 'saved' | 'applied';
 export type SortKey = 'relevance' | 'deadline' | 'newest';
 
