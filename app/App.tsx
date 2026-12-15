@@ -11,19 +11,22 @@ import {
   Text,
   View,
 } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { disableAlerts, enableAlerts } from './src/alerts';
 import { Chips } from './src/components/Chips';
+import { Segmented } from './src/components/Segmented';
+import { Sheet, SheetSection } from './src/components/Sheet';
 import { ListingCard } from './src/components/ListingCard';
 import { getMeta, loadListings, loadUserState, setMeta, setUserState } from './src/db';
 import { applyFilters, isNewForUser, sortItems, timeAgo, todayIST } from './src/logic';
 import { syncListings } from './src/sync';
-import { colors } from './src/theme';
+import { colors, CONTROL_FONT_SCALE } from './src/theme';
 import type { Filters, Listing, RegionFilter, SortKey, TypeFilter, UserState, View as Tab } from './src/types';
 
 const TYPE_OPTIONS: { value: TypeFilter; label: string }[] = [
-  { value: 'all', label: 'All types' },
+  { value: 'all', label: 'All' },
   { value: 'internship', label: 'Internships' },
   { value: 'hackathon', label: 'Hackathons' },
   { value: 'event', label: 'Events' },
@@ -36,8 +39,8 @@ const REGION_OPTIONS: { value: RegionFilter; label: string }[] = [
 ];
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'relevance', label: 'Best match' },
-  { value: 'deadline', label: 'Deadline' },
-  { value: 'newest', label: 'Newest' },
+  { value: 'deadline', label: 'Deadline soonest' },
+  { value: 'newest', label: 'Newest first' },
 ];
 
 export default function App() {
@@ -65,7 +68,8 @@ function Main() {
   const [generatedAt, setGeneratedAt] = useState<string | null>(null);
   const [previousVisit, setPreviousVisit] = useState<string | null>(null);
   const [alertsOn, setAlertsOn] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
+  const [sheet, setSheet] = useState<'filters' | 'settings' | null>(null);
+  const insets = useSafeAreaInsets();
   const [, setTick] = useState(0); // re-render "x min ago" labels
   const syncing = useRef(false);
 
@@ -169,67 +173,67 @@ function Main() {
     [items, previousVisit],
   );
 
-  const tabs: { value: Tab; label: string }[] = [
-    { value: 'feed', label: newCount ? `Feed · ${newCount} new` : 'Feed' },
-    { value: 'saved', label: `Saved (${counts.saved})` },
-    { value: 'applied', label: `Applied (${counts.applied})` },
+  const tabs: { value: Tab; label: string; badge?: number }[] = [
+    { value: 'feed', label: 'Feed', badge: newCount },
+    { value: 'saved', label: 'Saved', badge: counts.saved },
+    { value: 'applied', label: 'Applied', badge: counts.applied },
   ];
+  const regionLabel = REGION_OPTIONS.find((o) => o.value === filters.region)?.label;
+  const sortLabel = SORT_OPTIONS.find((o) => o.value === filters.sort)?.label;
+  const activeExtras = [
+    filters.region !== 'all' ? regionLabel : null,
+    filters.sort !== 'relevance' ? sortLabel : null,
+  ].filter(Boolean) as string[];
 
   return (
     <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
-      <View style={styles.header}>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.h1}>DelhiOpps</Text>
-          <Text style={styles.sub}>
-            Listings updated {timeAgo(generatedAt)}
-            {syncError ? ' · offline copy' : ''}
-          </Text>
+      <View style={styles.top}>
+        <View style={styles.header}>
+          <View style={styles.flex}>
+            <Text style={styles.h1} maxFontSizeMultiplier={CONTROL_FONT_SCALE}>
+              DelhiOpps
+            </Text>
+            <Text style={styles.sub} maxFontSizeMultiplier={CONTROL_FONT_SCALE} numberOfLines={1}>
+              {items.length ? `${items.length} listings · ` : ''}updated {timeAgo(generatedAt)}
+            </Text>
+          </View>
+          <IconButton icon="tune-variant" label="Filters" dot={activeExtras.length > 0} onPress={() => setSheet('filters')} />
+          <IconButton icon="cog-outline" label="Settings" onPress={() => setSheet('settings')} />
         </View>
-        <Pressable
-          onPress={() => setShowSettings((s) => !s)}
-          style={styles.gear}
-          accessibilityRole="button"
-          accessibilityLabel="Settings"
-        >
-          <Text style={styles.gearText}>{showSettings ? '✕' : '⚙'}</Text>
-        </Pressable>
+
+        {syncError && (
+          <View style={styles.banner}>
+            <MaterialCommunityIcons name="cloud-off-outline" size={16} color={colors.warnText} />
+            <Text style={styles.bannerText} maxFontSizeMultiplier={CONTROL_FONT_SCALE}>
+              Offline: showing your saved copy. Pull down to retry.
+            </Text>
+          </View>
+        )}
+
+        <Segmented options={tabs} value={filters.view} onChange={(view) => setFilters((f) => ({ ...f, view }))} />
+        <View style={styles.gap} />
+        <Chips options={TYPE_OPTIONS} value={filters.type} onChange={(type) => setFilters((f) => ({ ...f, type }))} />
+
+        {activeExtras.length > 0 && (
+          <View style={styles.activeRow}>
+            <Text style={styles.activeText} maxFontSizeMultiplier={CONTROL_FONT_SCALE} numberOfLines={1}>
+              {activeExtras.join(' · ')}
+            </Text>
+            <Pressable
+              onPress={() => setFilters((f) => ({ ...f, region: 'all', sort: 'relevance' }))}
+              hitSlop={8}
+              accessibilityRole="button"
+            >
+              <Text style={styles.clear} maxFontSizeMultiplier={CONTROL_FONT_SCALE}>
+                Clear
+              </Text>
+            </Pressable>
+          </View>
+        )}
       </View>
 
-      {syncError && (
-        <Text style={styles.banner}>
-          Couldn't refresh ({syncError}). Showing the copy saved on your phone. Pull down to retry.
-        </Text>
-      )}
-
-      {showSettings && (
-        <View style={styles.settings}>
-          <View style={styles.settingRow}>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.settingTitle}>New-listing alerts</Text>
-              <Text style={styles.settingHint}>Checks a few times a day in the background.</Text>
-            </View>
-            <Switch value={alertsOn} onValueChange={onAlertsChange} />
-          </View>
-          <View style={styles.settingRow}>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.settingTitle}>Show unverified listings</Text>
-              <Text style={styles.settingHint}>Keyword matches the AI hasn't checked yet.</Text>
-            </View>
-            <Switch value={filters.showUnverified} onValueChange={onUnverifiedChange} />
-          </View>
-        </View>
-      )}
-
-      <Chips options={tabs} value={filters.view} onChange={(view) => setFilters((f) => ({ ...f, view }))} />
-      <Chips options={TYPE_OPTIONS} value={filters.type} onChange={(type) => setFilters((f) => ({ ...f, type }))} />
-      <Chips
-        options={REGION_OPTIONS}
-        value={filters.region}
-        onChange={(region) => setFilters((f) => ({ ...f, region }))}
-      />
-      <Chips options={SORT_OPTIONS} value={filters.sort} onChange={(sort) => setFilters((f) => ({ ...f, sort }))} />
-
       <FlatList
+        style={styles.flex}
         data={visible}
         keyExtractor={(i) => i.id}
         renderItem={({ item }) => (
@@ -241,8 +245,10 @@ function Main() {
             onToggle={toggle}
           />
         )}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => refresh(true)} />}
-        contentContainerStyle={styles.list}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={() => refresh(true)} colors={[colors.accent]} />
+        }
+        contentContainerStyle={[styles.list, { paddingBottom: 24 + insets.bottom }]}
         ListEmptyComponent={
           <Text style={styles.empty}>
             {!loaded
@@ -252,42 +258,145 @@ function Main() {
                   ? 'No saved copy yet. Connect to the internet and pull down to load listings.'
                   : 'Loading listings…'
                 : filters.view === 'saved'
-                  ? 'Nothing saved yet. Tap ☆ Save on a listing.'
+                  ? 'Nothing saved yet. Tap Save on a listing to keep it here.'
                   : filters.view === 'applied'
                     ? 'Nothing marked as applied yet.'
                     : 'No listings match these filters.'}
           </Text>
         }
       />
+
+      <Sheet visible={sheet === 'filters'} title="Filters" onClose={() => setSheet(null)}>
+        <SheetSection label="LOCATION">
+          <Chips
+            layout="wrap"
+            options={REGION_OPTIONS}
+            value={filters.region}
+            onChange={(region) => setFilters((f) => ({ ...f, region }))}
+          />
+        </SheetSection>
+        <SheetSection label="SORT BY">
+          <Chips
+            layout="wrap"
+            options={SORT_OPTIONS}
+            value={filters.sort}
+            onChange={(sort) => setFilters((f) => ({ ...f, sort }))}
+          />
+        </SheetSection>
+      </Sheet>
+
+      <Sheet visible={sheet === 'settings'} title="Settings" onClose={() => setSheet(null)}>
+        <SettingRow
+          title="New-listing alerts"
+          hint="Checks a few times a day in the background and notifies you."
+          value={alertsOn}
+          onChange={onAlertsChange}
+        />
+        <SettingRow
+          title="Show unverified listings"
+          hint="Keyword matches the AI hasn't checked yet."
+          value={filters.showUnverified}
+          onChange={onUnverifiedChange}
+        />
+      </Sheet>
     </SafeAreaView>
+  );
+}
+
+function IconButton({
+  icon,
+  label,
+  dot,
+  onPress,
+}: {
+  icon: keyof typeof MaterialCommunityIcons.glyphMap;
+  label: string;
+  dot?: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [styles.iconBtn, pressed && { opacity: 0.6 }]}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={4}
+    >
+      <MaterialCommunityIcons name={icon} size={22} color={colors.text} />
+      {dot && <View style={styles.iconDot} />}
+    </Pressable>
+  );
+}
+
+function SettingRow({
+  title,
+  hint,
+  value,
+  onChange,
+}: {
+  title: string;
+  hint: string;
+  value: boolean;
+  onChange: (v: boolean) => void;
+}) {
+  return (
+    <View style={styles.settingRow}>
+      <View style={styles.flex}>
+        <Text style={styles.settingTitle}>{title}</Text>
+        <Text style={styles.settingHint}>{hint}</Text>
+      </View>
+      <Switch value={value} onValueChange={onChange} trackColor={{ true: colors.accent }} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 8, paddingBottom: 4 },
-  h1: { fontSize: 24, fontWeight: '800', color: colors.text },
-  sub: { fontSize: 12, color: colors.muted, marginTop: 2 },
-  gear: { padding: 8 },
-  gearText: { fontSize: 22, color: colors.text },
-  banner: {
-    backgroundColor: colors.warnBg,
-    color: colors.warnText,
-    fontSize: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 6,
-  },
-  settings: {
+  flex: { flex: 1 },
+  top: { flexShrink: 0, paddingBottom: 10 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingLeft: 20, paddingRight: 12, paddingTop: 8, paddingBottom: 12 },
+  h1: { fontSize: 28, fontWeight: '800', color: colors.text, letterSpacing: -0.5 },
+  sub: { fontSize: 13, color: colors.muted, marginTop: 1 },
+  iconBtn: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: colors.card,
-    marginHorizontal: 12,
-    marginVertical: 6,
-    borderRadius: 12,
-    padding: 12,
-    gap: 10,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
-  settingRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  settingTitle: { fontSize: 14, fontWeight: '600', color: colors.text },
-  settingHint: { fontSize: 12, color: colors.muted },
-  list: { paddingVertical: 6, paddingBottom: 40 },
-  empty: { textAlign: 'center', color: colors.muted, marginTop: 60, paddingHorizontal: 30 },
+  iconDot: {
+    position: 'absolute',
+    top: 8,
+    right: 9,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: colors.accent,
+    borderWidth: 1.5,
+    borderColor: colors.card,
+  },
+  banner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: colors.warnBg,
+    marginHorizontal: 16,
+    marginBottom: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 10,
+  },
+  bannerText: { flex: 1, fontSize: 12, color: colors.warnText },
+  gap: { height: 10 },
+  activeRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingTop: 10, gap: 12 },
+  activeText: { flex: 1, fontSize: 12, color: colors.muted },
+  clear: { fontSize: 12, fontWeight: '700', color: colors.accent },
+  list: { paddingTop: 4 },
+  empty: { textAlign: 'center', color: colors.muted, marginTop: 60, paddingHorizontal: 30, lineHeight: 20 },
+  settingRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
+  settingTitle: { fontSize: 15, fontWeight: '600', color: colors.text },
+  settingHint: { fontSize: 12, color: colors.muted, marginTop: 2 },
 });

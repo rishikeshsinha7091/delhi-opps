@@ -1,9 +1,10 @@
 import { memo } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
-import { daysLeft, formatDeadline } from '../logic';
+import { daysLeft, formatDeadline, sourceLabel, whereText } from '../logic';
 import type { Listing, UserState } from '../types';
-import { colors } from '../theme';
+import { colors, CONTROL_FONT_SCALE, domainColor } from '../theme';
 
 const DOMAIN_LABEL: Record<Listing['domain'], string> = {
   vlsi: 'VLSI',
@@ -26,11 +27,28 @@ interface Props {
   onToggle: (id: string, field: keyof UserState) => void;
 }
 
+type IconName = keyof typeof MaterialCommunityIcons.glyphMap;
+
+function Meta({ icon, text, tone }: { icon: IconName; text: string; tone?: 'danger' }) {
+  const color = tone === 'danger' ? colors.danger : colors.muted;
+  return (
+    <View style={styles.metaRow}>
+      <MaterialCommunityIcons name={icon} size={15} color={color} style={styles.metaIcon} />
+      <Text style={[styles.metaText, tone === 'danger' && styles.metaDanger]} numberOfLines={2}>
+        {text}
+      </Text>
+    </View>
+  );
+}
+
 function ListingCardImpl({ item, state, isNew, today, onToggle }: Props) {
   const deadline = formatDeadline(item.deadline, today);
   const left = daysLeft(item.deadline, today);
   const urgent = left !== null && left <= 7;
-  const where = [item.location, item.mode].filter(Boolean).join(' · ');
+  const where = whereText(item);
+  const accent = domainColor[item.domain];
+  const saved = !!state?.saved;
+  const applied = !!state?.applied;
 
   return (
     <Pressable
@@ -39,50 +57,83 @@ function ListingCardImpl({ item, state, isNew, today, onToggle }: Props) {
       accessibilityRole="link"
       accessibilityHint="Opens the listing in your browser"
     >
-      <View style={styles.tags}>
-        {isNew && <Text style={[styles.tag, styles.newTag]}>NEW</Text>}
-        <Text style={[styles.tag, styles.typeTag]}>{TYPE_LABEL[item.type]}</Text>
-        <Text style={[styles.tag, styles.domainTag]}>{DOMAIN_LABEL[item.domain]}</Text>
+      <View style={styles.topRow}>
+        <View style={[styles.dot, { backgroundColor: accent }]} />
+        <Text style={[styles.kicker, { color: accent }]} maxFontSizeMultiplier={CONTROL_FONT_SCALE} numberOfLines={1}>
+          {DOMAIN_LABEL[item.domain].toUpperCase()} · {TYPE_LABEL[item.type].toUpperCase()}
+        </Text>
+        <View style={styles.flex} />
         {item.checked_by === 'keyword' && (
-          <Text style={[styles.tag, styles.unverifiedTag]}>Unverified</Text>
+          <Text style={[styles.pill, styles.unverified]} maxFontSizeMultiplier={CONTROL_FONT_SCALE}>
+            Unverified
+          </Text>
+        )}
+        {isNew && (
+          <Text style={[styles.pill, styles.newPill]} maxFontSizeMultiplier={CONTROL_FONT_SCALE}>
+            NEW
+          </Text>
         )}
       </View>
 
-      <Text style={styles.title}>{item.title}</Text>
-      {!!item.org && <Text style={styles.org}>{item.org}</Text>}
-      {!!where && <Text style={styles.meta}>{where}</Text>}
-      {!!item.stipend && <Text style={styles.meta}>💰 {item.stipend}</Text>}
-      {!!deadline && (
-        <Text style={[styles.meta, urgent && styles.urgent]}>⏰ {deadline}</Text>
+      <Text style={styles.title} numberOfLines={3}>
+        {item.title}
+      </Text>
+      {!!item.org && (
+        <Text style={styles.org} numberOfLines={1}>
+          {item.org}
+        </Text>
       )}
+
+      <View style={styles.metaBlock}>
+        {!!where && <Meta icon="map-marker-outline" text={where} />}
+        {!!item.stipend && <Meta icon="cash" text={item.stipend} />}
+        {!!deadline && <Meta icon="clock-outline" text={deadline} tone={urgent ? 'danger' : undefined} />}
+      </View>
+
       {!!item.summary && (
-        <Text style={styles.summary} numberOfLines={3}>
+        <Text style={styles.summary} numberOfLines={2}>
           {item.summary}
         </Text>
       )}
 
-      <View style={styles.actions}>
+      <View style={styles.footer}>
+        <Text style={styles.source} numberOfLines={1} maxFontSizeMultiplier={CONTROL_FONT_SCALE}>
+          {sourceLabel(item.source)}
+        </Text>
         <Pressable
           onPress={() => onToggle(item.id, 'saved')}
-          style={[styles.btn, state?.saved && styles.btnOn]}
+          hitSlop={6}
+          style={({ pressed }) => [styles.action, saved && styles.actionSaved, pressed && styles.pressed]}
           accessibilityRole="button"
-          accessibilityState={{ selected: !!state?.saved }}
+          accessibilityLabel={saved ? 'Saved' : 'Save'}
+          accessibilityState={{ selected: saved }}
         >
-          <Text style={[styles.btnText, state?.saved && styles.btnTextOn]}>
-            {state?.saved ? '★ Saved' : '☆ Save'}
+          <MaterialCommunityIcons
+            name={saved ? 'bookmark' : 'bookmark-outline'}
+            size={17}
+            color={saved ? colors.accent : colors.muted}
+          />
+          <Text style={[styles.actionText, saved && { color: colors.accent }]} maxFontSizeMultiplier={CONTROL_FONT_SCALE}>
+            {saved ? 'Saved' : 'Save'}
           </Text>
         </Pressable>
         <Pressable
           onPress={() => onToggle(item.id, 'applied')}
-          style={[styles.btn, state?.applied && styles.btnOn]}
+          hitSlop={6}
+          style={({ pressed }) => [styles.action, applied && styles.actionApplied, pressed && styles.pressed]}
           accessibilityRole="button"
-          accessibilityState={{ selected: !!state?.applied }}
+          accessibilityLabel={applied ? 'Applied' : 'Mark applied'}
+          accessibilityState={{ selected: applied }}
         >
-          <Text style={[styles.btnText, state?.applied && styles.btnTextOn]}>
-            {state?.applied ? '✓ Applied' : 'Mark applied'}
+          <MaterialCommunityIcons
+            name={applied ? 'check-circle' : 'check-circle-outline'}
+            size={17}
+            color={applied ? colors.success : colors.muted}
+          />
+          <Text style={[styles.actionText, applied && { color: colors.success }]} maxFontSizeMultiplier={CONTROL_FONT_SCALE}>
+            {applied ? 'Applied' : 'Applied?'}
           </Text>
         </Pressable>
-        <Text style={styles.source}>via {item.source}</Text>
       </View>
     </Pressable>
   );
@@ -93,42 +144,61 @@ export const ListingCard = memo(ListingCardImpl);
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderRadius: 12,
-    padding: 14,
-    marginHorizontal: 12,
-    marginVertical: 6,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    paddingTop: 14,
+    paddingBottom: 10,
+    marginHorizontal: 16,
+    marginBottom: 12,
+    shadowColor: '#0B1220',
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 1,
   },
-  pressed: { opacity: 0.85 },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 6 },
-  tag: {
-    fontSize: 11,
-    fontWeight: '600',
+  pressed: { opacity: 0.75 },
+  flex: { flex: 1 },
+  topRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },
+  dot: { width: 7, height: 7, borderRadius: 4 },
+  kicker: { fontSize: 11, fontWeight: '700', letterSpacing: 0.6, flexShrink: 1 },
+  pill: {
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 0.4,
     paddingHorizontal: 7,
     paddingVertical: 2,
-    borderRadius: 6,
+    borderRadius: 999,
     overflow: 'hidden',
   },
-  newTag: { backgroundColor: colors.accent, color: '#fff' },
-  typeTag: { backgroundColor: colors.chip, color: colors.text },
-  domainTag: { backgroundColor: colors.domain, color: colors.domainText },
-  unverifiedTag: { backgroundColor: colors.warnBg, color: colors.warnText },
-  title: { fontSize: 16, fontWeight: '700', color: colors.text },
-  org: { fontSize: 14, color: colors.text, marginTop: 2 },
-  meta: { fontSize: 13, color: colors.muted, marginTop: 3 },
-  urgent: { color: colors.danger, fontWeight: '600' },
-  summary: { fontSize: 13, color: colors.text, marginTop: 6, lineHeight: 18 },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10 },
-  btn: {
+  newPill: { backgroundColor: colors.accent, color: '#fff' },
+  unverified: { backgroundColor: colors.warnBg, color: colors.warnText },
+  title: { fontSize: 17, lineHeight: 23, fontWeight: '700', color: colors.text },
+  org: { fontSize: 14, color: colors.muted, marginTop: 2, fontWeight: '500' },
+  metaBlock: { marginTop: 10, gap: 4 },
+  metaRow: { flexDirection: 'row', alignItems: 'flex-start' },
+  metaIcon: { marginTop: 2, marginRight: 6 },
+  metaText: { flex: 1, fontSize: 13, lineHeight: 19, color: colors.text },
+  metaDanger: { color: colors.danger, fontWeight: '600' },
+  summary: { fontSize: 13, lineHeight: 19, color: colors.muted, marginTop: 8 },
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 12,
+    paddingTop: 8,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.border,
+  },
+  source: { flex: 1, fontSize: 12, color: colors.faint },
+  action: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
     paddingHorizontal: 10,
     paddingVertical: 6,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
+    borderRadius: 999,
   },
-  btnOn: { backgroundColor: colors.accent, borderColor: colors.accent },
-  btnText: { fontSize: 13, color: colors.text },
-  btnTextOn: { color: '#fff', fontWeight: '600' },
-  source: { marginLeft: 'auto', fontSize: 11, color: colors.muted },
+  actionSaved: { backgroundColor: colors.accentSoft },
+  actionApplied: { backgroundColor: colors.successSoft },
+  actionText: { fontSize: 13, fontWeight: '600', color: colors.muted },
 });

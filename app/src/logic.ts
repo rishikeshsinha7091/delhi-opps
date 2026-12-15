@@ -132,3 +132,32 @@ export function formatDeadline(deadline: string | null, today: string): string |
   if (d === 0) return `Apply by today (${date})`;
   return `Apply by ${date} · ${d} day${d === 1 ? '' : 's'} left`;
 }
+
+const MODE_LABEL: Record<NonNullable<Listing['mode']>, string> = {
+  onsite: 'On-site',
+  remote: 'Remote',
+  hybrid: 'Hybrid',
+};
+
+/** "Noida · On-site"; drops the mode when the location already says it ("Remote · remote"). */
+export function whereText(item: Pick<Listing, 'location' | 'mode'>): string | null {
+  const loc = item.location?.trim() || null;
+  const mode = item.mode ? MODE_LABEL[item.mode] : null;
+  if (loc && mode && loc.toLowerCase().includes(item.mode as string)) return loc;
+  return [loc, mode].filter(Boolean).join(' · ') || null;
+}
+
+const SOURCE_LABEL: Record<string, string> = {
+  internshala: 'Internshala',
+  unstop: 'Unstop',
+  devfolio: 'Devfolio',
+  hack2skill: 'Hack2skill',
+  tavily: 'Web search',
+};
+
+/** Human label for the pipeline's source id ("careers:Synopsys" → "Synopsys careers"). */
+export function sourceLabel(source: string): string {
+  if (source.startsWith('careers:')) return `${source.slice('careers:'.length)} careers`;
+  const base = source.split(':')[0];
+  return SOURCE_LABEL[base] ?? base;
+}

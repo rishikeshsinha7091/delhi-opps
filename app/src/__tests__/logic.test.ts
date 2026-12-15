@@ -10,6 +10,8 @@ import {
   sortItems,
   timeAgo,
   todayIST,
+  sourceLabel,
+  whereText,
 } from '../logic';
 import type { Filters, Listing } from '../types';
 
@@ -173,5 +175,27 @@ describe('alerts', () => {
     const t = alertText([item('a', { relevance: 50 }), item('b', { title: 'Top', relevance: 95 })]);
     expect(t?.title).toBe('2 new opportunities on DelhiOpps');
     expect(t?.body).toBe('Top · Acme and more');
+  });
+});
+
+describe('whereText', () => {
+  it('joins location and mode', () => {
+    expect(whereText({ location: 'Noida', mode: 'onsite' })).toBe('Noida · On-site');
+  });
+  it('drops a mode the location already states', () => {
+    expect(whereText({ location: 'Remote', mode: 'remote' })).toBe('Remote');
+  });
+  it('handles missing parts', () => {
+    expect(whereText({ location: null, mode: 'hybrid' })).toBe('Hybrid');
+    expect(whereText({ location: '  ', mode: null })).toBeNull();
+  });
+});
+
+describe('sourceLabel', () => {
+  it('formats known and career sources', () => {
+    expect(sourceLabel('internshala')).toBe('Internshala');
+    expect(sourceLabel('careers:Synopsys')).toBe('Synopsys careers');
+    expect(sourceLabel('tavily')).toBe('Web search');
+    expect(sourceLabel('somethingelse')).toBe('somethingelse');
   });
 });
