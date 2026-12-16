@@ -1,16 +1,16 @@
 {
-  "run_id": "20261216T060344Z",
-  "run_number": 14,
-  "started_at": "2026-12-16T06:03:44Z",
+  "run_id": "20261216T080757Z",
+  "run_number": 15,
+  "started_at": "2026-12-16T08:07:57Z",
   "dry_run": false,
-  "finished_at": "2026-12-16T06:07:31Z",
-  "duration_s": 227.0,
+  "finished_at": "2026-12-16T08:11:06Z",
+  "duration_s": 188.6,
   "sources": [
     {
       "name": "internshala",
       "status": "ok",
-      "found": 60,
-      "note": "60 links from 4 pages",
+      "found": 65,
+      "note": "65 links from 4 pages",
       "duration_s": 12.6
     },
     {
@@ -18,67 +18,73 @@
       "status": "fallback",
       "found": 10,
       "note": "no listing links found (likely JS-rendered); used site-restricted search (10 results)",
-      "duration_s": 7.0
+      "duration_s": 7.1
     },
     {
       "name": "devfolio",
       "status": "ok",
       "found": 29,
       "note": "29 links from 1 pages",
-      "duration_s": 4.2
+      "duration_s": 4.3
     },
     {
       "name": "hack2skill",
       "status": "fallback",
       "found": 10,
       "note": "no listing links found (likely JS-rendered); used site-restricted search (10 results)",
-      "duration_s": 4.5
+      "duration_s": 5.0
     },
     {
       "name": "careers",
       "status": "ok",
-      "found": 20,
-      "note": "companies this run: ['Cadence', 'Samsung']",
-      "duration_s": 2.5
+      "found": 13,
+      "note": "companies this run: ['Micron', 'MediaTek']",
+      "duration_s": 2.7
     },
     {
       "name": "tavily",
       "status": "ok",
       "found": 40,
       "note": "4 queries",
-      "duration_s": 4.3
+      "duration_s": 4.0
     }
   ],
   "counts": {
-    "candidates_raw": 169,
-    "unique": 169,
-    "after_prefilter": 128,
-    "cache_skipped": 31,
+    "candidates_raw": 167,
+    "unique": 167,
+    "after_prefilter": 134,
+    "cache_skipped": 33,
     "sent_to_llm": 60,
-    "deferred_by_cap": 37,
-    "extracted_relevant": 31,
-    "published": 112
+    "deferred_by_cap": 41,
+    "extracted_relevant": 15,
+    "published": 107
   },
   "llm": {
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
-    "requests": 8,
-    "input_tokens": 21203,
-    "output_tokens": 9944,
+    "requests": 6,
+    "input_tokens": 15877,
+    "output_tokens": 7943,
     "cache_read_tokens": 0,
     "cache_write_tokens": 0,
     "est_cost_usd": 0.0,
-    "errors": []
+    "errors": [
+      "batch 4: HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/results/4/relevance' does not validate with /properties/results/items/properties/relevance/type: expected integer, but got string\",\"type\":",
+      "batch 6: HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/results/7/mode' does not validate with /properties/results/items/properties/mode/anyOf/0/enum: value must be one of 'onsite', 'remote', 'h"
+    ]
   },
   "merge": {
-    "new": 13,
-    "updated": 18,
-    "seen_again": 22,
+    "new": 5,
+    "updated": 10,
+    "seen_again": 21,
     "expired": 0,
-    "dropped_on_recheck": 6
+    "dropped_on_recheck": 10
   },
   "http_requests": 12,
   "tavily_searches": 8,
-  "errors": [],
-  "outcome": "ok"
+  "errors": [
+    "llm: batch 4: HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/results/4/relevance' does not validate with /properties/results/items/properties/relevance/type: expected integer, but got string\",\"type\":",
+    "llm: batch 6: HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/results/7/mode' does not validate with /properties/results/items/properties/mode/anyOf/0/enum: value must be one of 'onsite', 'remote', 'h"
+  ],
+  "outcome": "degraded"
 }
