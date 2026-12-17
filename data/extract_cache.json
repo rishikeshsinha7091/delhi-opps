@@ -6,9 +6,15 @@
     "via": "groq"
   },
   "0145315e50b48216": {
-    "hash": "60fc6d9eff021cbb",
+    "hash": "89959b7058ff95e0",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
+    "via": "groq"
+  },
+  "017b51a6107fa663": {
+    "hash": "71008ce5223c538a",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "01b44e7aacadd6fc": {
@@ -26,7 +32,7 @@
   "0338b0e9b64c22ef": {
     "hash": "c229f1a82b93a9bf",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "041485d2b62f7142": {
@@ -51,6 +57,12 @@
     "hash": "23b118f825498a0c",
     "relevant": true,
     "last_seen": "2026-12-16T06:03:44Z",
+    "via": "groq"
+  },
+  "06c79c6a37683015": {
+    "hash": "be301df993dc8810",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "07d5d24270af22b8": {
@@ -84,9 +96,9 @@
     "via": "groq"
   },
   "0b32e165271b1744": {
-    "hash": "3193e1a069b68f38",
+    "hash": "c87ac41af0c5296b",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "0b48973425d8e81b": {
@@ -102,9 +114,9 @@
     "via": "groq"
   },
   "0c6c113a2f41b05f": {
-    "hash": "c2ce3ee7c973091e",
+    "hash": "9420f14afa6e8312",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "0c7b6aefd7470666": {
@@ -134,7 +146,7 @@
   "1097370ba64e122d": {
     "hash": "753d20e790567def",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "10a93c30cc26b636": {
@@ -173,10 +185,16 @@
     "last_seen": "2026-12-16T23:30:06Z",
     "via": "groq"
   },
+  "16a77c9c318ffa1c": {
+    "hash": "3624a9120875b23d",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
+    "via": "groq"
+  },
   "1761cbd6705d1a94": {
-    "hash": "1eba04197ada31a3",
+    "hash": "1a6ff2106d9ef714",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "18328ea83ebded86": {
@@ -210,9 +228,9 @@
     "via": "groq"
   },
   "19bbcb27e31a7d30": {
-    "hash": "1e0998a9a234278a",
+    "hash": "c1f22265b1c16bbb",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "1acfb82b36a7e3b3": {
@@ -260,7 +278,7 @@
   "1e1078a56ec0d61a": {
     "hash": "3c1b5b9c51507bf4",
     "relevant": false,
-    "last_seen": "2026-12-17T06:18:20Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "1e2d599ec07f96ac": {
@@ -276,9 +294,9 @@
     "via": "keyword"
   },
   "2017d1034133053f": {
-    "hash": "a6feeae408e4e63d",
-    "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "hash": "9d04d514fbea281e",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "2070a80424369788": {
@@ -287,10 +305,16 @@
     "last_seen": "2026-12-16T23:30:06Z",
     "via": "groq"
   },
+  "20dbf7c439f1066b": {
+    "hash": "32015a77cf75d836",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
+    "via": "groq"
+  },
   "21b6b981ca90096f": {
-    "hash": "cb9adae62778c150",
+    "hash": "564942029baa9923",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "220685968fc68cb8": {
@@ -306,9 +330,9 @@
     "via": "keyword"
   },
   "22eb3915f5172bfa": {
-    "hash": "3535d66ff45eed7a",
+    "hash": "06ebbc9751c91d39",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "22f41f0c1c7ee22c": {
@@ -330,9 +354,9 @@
     "via": "keyword"
   },
   "2562fbec7e0d6756": {
-    "hash": "0083ee1f37e454ff",
+    "hash": "c10e8350097f2464",
     "relevant": false,
-    "last_seen": "2026-12-17T06:18:20Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "25b79480f0c0b378": {
@@ -356,7 +380,13 @@
   "2857c88a528c7d09": {
     "hash": "ad9e3b7b7801cc25",
     "relevant": false,
-    "last_seen": "2026-12-16T17:27:26Z",
+    "last_seen": "2026-12-17T18:00:02Z",
+    "via": "groq"
+  },
+  "292217a1fe5817fd": {
+    "hash": "afab732203c104af",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "29fe78911ea2ed68": {
@@ -366,15 +396,15 @@
     "via": "keyword"
   },
   "2a5884dc6f4f5c88": {
-    "hash": "a7a93e014c881449",
+    "hash": "e54e54236714fcec",
     "relevant": false,
-    "last_seen": "2026-12-14T09:19:18Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "2ad4f78c1a1cb68c": {
     "hash": "c3fb92a46804dcfe",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "2b28ac8bab7c8c39": {
@@ -440,7 +470,7 @@
   "3226d69c71abd10e": {
     "hash": "e190931ae89be33a",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "325506fd804893ed": {
@@ -480,9 +510,9 @@
     "via": "keyword"
   },
   "3522c93d58fe400c": {
-    "hash": "37e13e15d84ab618",
+    "hash": "03ab6330c8317848",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "3588bda5117e72fe": {
@@ -512,7 +542,7 @@
   "36b33676d2d9266f": {
     "hash": "ab61683961a65fb0",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "37122441d055ffc7": {
@@ -524,7 +554,7 @@
   "377bc95102e6871e": {
     "hash": "05e202e763d468ad",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "386be5960b58f4ae": {
@@ -548,13 +578,13 @@
   "392f9d8ca9aa61e0": {
     "hash": "0dd64a2018fc0b85",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "3945493aaaac6484": {
     "hash": "371050dd868e82e2",
     "relevant": false,
-    "last_seen": "2026-12-14T09:19:18Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "3b091ecf8deb5e2f": {
@@ -570,9 +600,9 @@
     "via": "groq"
   },
   "3c3a811ea9526e6a": {
-    "hash": "04856d0aee2926c7",
+    "hash": "85a7f2fcf3b04d7c",
     "relevant": false,
-    "last_seen": "2026-12-16T11:50:34Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "3cf304b06a541d6d": {
@@ -582,15 +612,21 @@
     "via": "groq"
   },
   "3d0d43de344e30cf": {
-    "hash": "657eca31b063dcee",
-    "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "hash": "d42175e3ac367878",
+    "relevant": true,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "3d78f14e9d83ae6b": {
     "hash": "31bee337fc994e35",
     "relevant": false,
     "last_seen": "2026-12-17T13:35:55Z",
+    "via": "groq"
+  },
+  "3d9e1d9d656305c2": {
+    "hash": "0a1b34acfe7cb365",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "3df9b5b50c49b9c5": {
@@ -642,9 +678,9 @@
     "via": "groq"
   },
   "42353c86a4bdad67": {
-    "hash": "bf672d3191a8e8fa",
+    "hash": "9334b3f9c4627a1d",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "42f1206a9a62c483": {
@@ -684,9 +720,9 @@
     "via": "groq"
   },
   "491844695510101a": {
-    "hash": "72e63ea6de03340a",
+    "hash": "2b5c18e36caea231",
     "relevant": true,
-    "last_seen": "2026-12-16T17:27:26Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "49d7bb0dbf219164": {
@@ -698,7 +734,7 @@
   "4add17df98740b51": {
     "hash": "faa9a3cfbbbd2f43",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "4b19e54f7edf4554": {
@@ -732,27 +768,27 @@
     "via": "groq"
   },
   "4bf871164b457c2d": {
-    "hash": "70d51d2bad517304",
+    "hash": "e7fa6848f3a59eb0",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "4c80c9ec157b2642": {
     "hash": "6cca0b4da4a6246a",
     "relevant": false,
-    "last_seen": "2026-12-16T17:27:26Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "4f1a7a287423e303": {
     "hash": "11e8cc3b54f55f4b",
     "relevant": false,
-    "last_seen": "2026-12-15T13:26:16Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "4f1fe4f4d37bc57a": {
     "hash": "ee0efcfda8ac7d04",
     "relevant": false,
-    "last_seen": "2026-12-16T21:19:07Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "50e75a07736e0bdc": {
@@ -794,7 +830,7 @@
   "52f58938b9c8a26f": {
     "hash": "19b91f1a3ca5ba7f",
     "relevant": false,
-    "last_seen": "2026-12-16T17:27:26Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "533caafe040b06c1": {
@@ -806,7 +842,7 @@
   "5377c4d97acba59f": {
     "hash": "b282d8cf02ad9797",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "550987b71544f22c": {
@@ -896,7 +932,7 @@
   "5d59a2914273bf7f": {
     "hash": "97df95036e98559e",
     "relevant": false,
-    "last_seen": "2026-12-15T13:26:16Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "5d7d80db5f83b63e": {
@@ -918,9 +954,9 @@
     "via": "groq"
   },
   "5fc44a9c5702ac28": {
-    "hash": "8552bc99bfdbb46e",
+    "hash": "4d65756e567ea18c",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "601454cc0394f9c8": {
@@ -936,9 +972,9 @@
     "via": "groq"
   },
   "620145a519fe337c": {
-    "hash": "b4df3af68a9cdccb",
+    "hash": "80f168e6fbb5a676",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "622c8d9859934957": {
@@ -995,6 +1031,12 @@
     "last_seen": "2026-12-14T03:56:30Z",
     "via": "keyword"
   },
+  "6909aaad4536a7aa": {
+    "hash": "c9d382bea982105f",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
+    "via": "groq"
+  },
   "695b0ad965ca509f": {
     "hash": "943611fbe8cccd14",
     "relevant": false,
@@ -1044,9 +1086,9 @@
     "via": "groq"
   },
   "6d9ac72f3a483eaa": {
-    "hash": "3413e85beb77b40e",
+    "hash": "680203e047c03299",
     "relevant": true,
-    "last_seen": "2026-12-17T06:18:20Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "6f4a37f1ebc90932": {
@@ -1076,7 +1118,7 @@
   "71540f85c8b71804": {
     "hash": "1523778464c9ac3e",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "720361fc6d7941fb": {
@@ -1133,6 +1175,18 @@
     "last_seen": "2026-12-16T21:19:07Z",
     "via": "groq"
   },
+  "76086ad9964db6b3": {
+    "hash": "de42db72f14fd2c6",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
+    "via": "groq"
+  },
+  "763d7ae1db307b15": {
+    "hash": "a6644433bf17ba22",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
+    "via": "groq"
+  },
   "76e1b79486084c3d": {
     "hash": "6c900e153afc0340",
     "relevant": false,
@@ -1166,7 +1220,7 @@
   "7b9a334c28b6f241": {
     "hash": "80896e0a08989182",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "7c04bcdfab4b75c6": {
@@ -1200,9 +1254,9 @@
     "via": "groq"
   },
   "7fa97174444da482": {
-    "hash": "0960a0d5f620a886",
+    "hash": "e4a7760371035544",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "7fd2c930c8d75087": {
@@ -1214,7 +1268,7 @@
   "80d5d5411bd2d327": {
     "hash": "d3b53eb99ae03fe0",
     "relevant": false,
-    "last_seen": "2026-12-16T17:27:26Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "80f597c209e0cfef": {
@@ -1236,9 +1290,9 @@
     "via": "groq"
   },
   "849c01b1d0f8ed3e": {
-    "hash": "463acd6225bbb525",
+    "hash": "61ff1641ca39b987",
     "relevant": false,
-    "last_seen": "2026-12-16T21:19:07Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "85b63ea018d9fb9e": {
@@ -1263,6 +1317,12 @@
     "hash": "e204d3e841026e73",
     "relevant": false,
     "last_seen": "2026-12-14T09:24:26Z",
+    "via": "groq"
+  },
+  "8a1aca616209c1da": {
+    "hash": "aa42dae2a65b414d",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "8a67b5968c4c05aa": {
@@ -1314,9 +1374,9 @@
     "via": "groq"
   },
   "8d87211d6d2e66a1": {
-    "hash": "b2b7dc9167e33dc2",
+    "hash": "48211bba26ae2756",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "8e0f2af7676465af": {
@@ -1340,13 +1400,13 @@
   "8f7dc67b5ea775b3": {
     "hash": "9695289c54bcb7ef",
     "relevant": false,
-    "last_seen": "2026-12-15T13:26:16Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "903cc0b7abc2da1a": {
     "hash": "8368ffde6fbf156c",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "909962c249941e2b": {
@@ -1368,9 +1428,9 @@
     "via": "groq"
   },
   "9130dd1620e026af": {
-    "hash": "d13230528163b411",
+    "hash": "24c843be168e682f",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "91bb7294ead8e0d9": {
@@ -1382,7 +1442,7 @@
   "91d20f3b66162c87": {
     "hash": "7ce691a7ccf7831e",
     "relevant": false,
-    "last_seen": "2026-12-17T06:18:20Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "91fde47f01369463": {
@@ -1442,7 +1502,7 @@
   "9722292ce30c0644": {
     "hash": "65b9752762be68c3",
     "relevant": true,
-    "last_seen": "2026-12-16T21:19:07Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "97abc8283dbc797d": {
@@ -1466,7 +1526,7 @@
   "9a3ece2df4edcf80": {
     "hash": "71b9133c41a831eb",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "9a8d79c7d9f87df6": {
@@ -1554,9 +1614,9 @@
     "via": "groq"
   },
   "a313f91b381dc93e": {
-    "hash": "048b995ad5bcfd2a",
-    "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "hash": "5e9d7776842d19f0",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "a36a650928d88c83": {
@@ -1634,7 +1694,7 @@
   "abacc5d2e1fbe894": {
     "hash": "c125f3164d982084",
     "relevant": true,
-    "last_seen": "2026-12-16T21:19:07Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "ac40f0d2d95f3c33": {
@@ -1686,9 +1746,9 @@
     "via": "keyword"
   },
   "b1ac5839b7dca98a": {
-    "hash": "86905894c3aa63b0",
-    "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "hash": "ffa61c624093cb60",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "b4ce188acb74a208": {
@@ -1724,13 +1784,13 @@
   "b82291e42136b395": {
     "hash": "dbf95217b7637508",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "b89cef369468ac6e": {
     "hash": "e9f57eb74b1e292d",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "b8cfeaf73fa386a9": {
@@ -1754,7 +1814,7 @@
   "ba52182074243add": {
     "hash": "73eacc258331697e",
     "relevant": true,
-    "last_seen": "2026-12-16T17:27:26Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "bb40d5212aaa33dd": {
@@ -1776,9 +1836,9 @@
     "via": "groq"
   },
   "c1005957d9cbb168": {
-    "hash": "d6f0f6ef4b818b38",
+    "hash": "66e068c98619f417",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "c2ddd0ba318c1061": {
@@ -1788,9 +1848,9 @@
     "via": "groq"
   },
   "c44cf8894f05a83f": {
-    "hash": "9ab25f953c02709d",
+    "hash": "2e67508e12e1032e",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "c491aadd69aff2d0": {
@@ -1844,13 +1904,19 @@
   "c815b065b390c5f6": {
     "hash": "e81178107d9c705d",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "c815cf6c90016fbb": {
     "hash": "de5cb2ee01eaab69",
     "relevant": false,
-    "last_seen": "2026-12-17T06:18:20Z",
+    "last_seen": "2026-12-17T18:00:02Z",
+    "via": "groq"
+  },
+  "c87c9d66838efecf": {
+    "hash": "2bffb9382c05f254",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "c893fe97bc2eccac": {
@@ -1862,7 +1928,13 @@
   "c8ae1f6612271e7e": {
     "hash": "278080b7653a7aec",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
+    "via": "groq"
+  },
+  "c8ded5fd9991539f": {
+    "hash": "9e2af1ee8c382759",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "c8ea792bf2ed1132": {
@@ -1908,9 +1980,9 @@
     "via": "groq"
   },
   "cf2570b8395205db": {
-    "hash": "c101bd2434581f19",
+    "hash": "b963e46c910191ce",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "cf653f45261919d2": {
@@ -1920,9 +1992,9 @@
     "via": "groq"
   },
   "cf9d07b9f6ac3879": {
-    "hash": "645778a524dd3391",
+    "hash": "1dd1d66dc3cbdf96",
     "relevant": false,
-    "last_seen": "2026-12-14T09:19:18Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "d0fb14fee8914886": {
@@ -1934,7 +2006,7 @@
   "d1a1734b10d10204": {
     "hash": "c834e54087005ee9",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "d2640cf11a2400b4": {
@@ -1958,7 +2030,7 @@
   "d3e5fb5fe3d9d08a": {
     "hash": "84430a91a9f01918",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "d4d4706e24b41bde": {
@@ -1968,15 +2040,15 @@
     "via": "groq"
   },
   "d4fa4ae6bc0a2dea": {
-    "hash": "22fa9c58c252e7eb",
+    "hash": "355876ea598dc707",
     "relevant": false,
-    "last_seen": "2026-12-14T07:09:02Z",
-    "via": "keyword"
+    "last_seen": "2026-12-17T18:00:02Z",
+    "via": "groq"
   },
   "d52359c2e14b564e": {
     "hash": "6bc572dad50134ca",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "d79fc1246dee73fe": {
@@ -1998,9 +2070,9 @@
     "via": "groq"
   },
   "d8c71c3059abca5c": {
-    "hash": "5d4581881b43cb8f",
+    "hash": "034b186fc79894d6",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "dac276f95e94b8dd": {
@@ -2018,13 +2090,13 @@
   "db8368cb7413e102": {
     "hash": "9fc46fd8524fa51e",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "dc12a9aa42ba87e4": {
     "hash": "d51bcb46860cf4bb",
     "relevant": false,
-    "last_seen": "2026-12-16T23:30:06Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "dc3c8a5c8d4eb321": {
@@ -2058,9 +2130,9 @@
     "via": "groq"
   },
   "dd27ecb281a2d7d2": {
-    "hash": "3a1027364c9fc79d",
-    "relevant": true,
-    "last_seen": "2026-12-17T06:18:20Z",
+    "hash": "15148898666a1c6f",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "dd5c7c1bef16ae13": {
@@ -2084,13 +2156,13 @@
   "de6d0e972fb11564": {
     "hash": "cdd6f448b876c3c5",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "de93802e8769ddcf": {
-    "hash": "4b4dce91ed50013c",
+    "hash": "64bd99c0a0e4b48e",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "deb1a69751b3e318": {
@@ -2108,7 +2180,7 @@
   "dfceed5429a9d2cf": {
     "hash": "2ac7f6f6021ae5e8",
     "relevant": false,
-    "last_seen": "2026-12-16T21:19:07Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "e1dccf6624a835fc": {
@@ -2130,9 +2202,9 @@
     "via": "groq"
   },
   "e33ca5894445f953": {
-    "hash": "710c72e2fa5a5f6a",
-    "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "hash": "3bf23a3eeaef1b0c",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "e3463104288c7e16": {
@@ -2148,9 +2220,9 @@
     "via": "groq"
   },
   "e44db9d1cfafe678": {
-    "hash": "7b262506aeec94e8",
+    "hash": "5dfcea88b5e078f4",
     "relevant": false,
-    "last_seen": "2026-12-17T06:18:20Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "e4d5cc692c09a91b": {
@@ -2174,7 +2246,7 @@
   "e6444c5ad389f556": {
     "hash": "51591be8aa681a8e",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "e6e5ef268b6fc2fc": {
@@ -2184,9 +2256,9 @@
     "via": "groq"
   },
   "e76ecc6a898b3e83": {
-    "hash": "6c13929094dc900f",
+    "hash": "54fa684566689b23",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "e77875d20d0a2876": {
@@ -2208,15 +2280,21 @@
     "via": "groq"
   },
   "e950ba48e76108fb": {
-    "hash": "92db97ed4cd014df",
+    "hash": "7434c522f4a2b59b",
     "relevant": false,
-    "last_seen": "2026-12-15T13:26:16Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "e99a52e42ef3ae2a": {
-    "hash": "8ac0c1a20a6d9a9b",
+    "hash": "804616da3021c1cf",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
+    "via": "groq"
+  },
+  "ea14f298fe4d65ff": {
+    "hash": "9b014e2843a8f97d",
+    "relevant": false,
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "eac1b924f7d168ac": {
@@ -2252,7 +2330,7 @@
   "ec042258491aaebc": {
     "hash": "24ad86dd87320e78",
     "relevant": false,
-    "last_seen": "2026-12-16T21:19:07Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "ec332d5f217edbf9": {
@@ -2270,7 +2348,7 @@
   "ece8efaf9eaba1b4": {
     "hash": "c10042426ce9b059",
     "relevant": false,
-    "last_seen": "2026-12-14T09:19:18Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "ecfc2c6221bc3b70": {
@@ -2318,7 +2396,7 @@
   "f301121f9020de28": {
     "hash": "0208250ad4e212b3",
     "relevant": false,
-    "last_seen": "2026-12-16T23:30:06Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "f33f8cd4fe8e73df": {
@@ -2364,9 +2442,9 @@
     "via": "groq"
   },
   "f78a1bf62160912a": {
-    "hash": "44c74b2ed5c63a8c",
+    "hash": "08e2b8efbeee5fa5",
     "relevant": true,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "f8793b30fc142f3e": {
@@ -2378,7 +2456,7 @@
   "f8b0ad8a696715d7": {
     "hash": "1ef1356c27f8e279",
     "relevant": false,
-    "last_seen": "2026-12-17T13:35:55Z",
+    "last_seen": "2026-12-17T18:00:02Z",
     "via": "groq"
   },
   "f91d9e638da4ca25": {
