@@ -1,81 +1,81 @@
 {
-  "run_id": "20261220T052653Z",
-  "run_number": 32,
-  "started_at": "2026-12-20T05:26:53Z",
+  "run_id": "20261220T124335Z",
+  "run_number": 33,
+  "started_at": "2026-12-20T12:43:35Z",
   "dry_run": false,
-  "finished_at": "2026-12-20T05:30:18Z",
-  "duration_s": 205.5,
+  "finished_at": "2026-12-20T12:47:05Z",
+  "duration_s": 210.3,
   "sources": [
     {
       "name": "internshala",
       "status": "ok",
-      "found": 57,
-      "note": "57 links from 4 pages",
-      "duration_s": 12.5
+      "found": 59,
+      "note": "59 links from 4 pages",
+      "duration_s": 12.6
     },
     {
       "name": "unstop",
       "status": "fallback",
       "found": 10,
       "note": "no listing links found (likely JS-rendered); used site-restricted search (10 results)",
-      "duration_s": 6.6
+      "duration_s": 6.7
     },
     {
       "name": "devfolio",
       "status": "ok",
       "found": 29,
       "note": "29 links from 1 pages",
-      "duration_s": 4.1
+      "duration_s": 4.2
     },
     {
       "name": "hack2skill",
       "status": "fallback",
       "found": 10,
       "note": "no listing links found (likely JS-rendered); used site-restricted search (10 results)",
-      "duration_s": 4.0
+      "duration_s": 4.1
     },
     {
       "name": "careers",
       "status": "ok",
       "found": 20,
-      "note": "companies this run: ['MediaTek', 'Renesas']",
-      "duration_s": 0.8
+      "note": "companies this run: ['Intel', 'Qualcomm']",
+      "duration_s": 1.0
     },
     {
       "name": "tavily",
       "status": "ok",
       "found": 40,
       "note": "4 queries",
-      "duration_s": 2.6
+      "duration_s": 2.8
     }
   ],
   "counts": {
-    "candidates_raw": 166,
-    "unique": 166,
-    "after_prefilter": 124,
-    "cache_skipped": 51,
+    "candidates_raw": 168,
+    "unique": 168,
+    "after_prefilter": 135,
+    "cache_skipped": 53,
     "sent_to_llm": 60,
-    "deferred_by_cap": 13,
-    "extracted_relevant": 25,
-    "published": 128
+    "deferred_by_cap": 22,
+    "extracted_relevant": 28,
+    "published": 135
   },
   "llm": {
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
     "requests": 8,
-    "input_tokens": 21748,
-    "output_tokens": 10384,
+    "input_tokens": 21088,
+    "output_tokens": 10717,
     "cache_read_tokens": 0,
     "cache_write_tokens": 0,
     "est_cost_usd": 0.0,
     "errors": []
   },
   "merge": {
-    "new": 7,
+    "new": 10,
     "updated": 18,
-    "seen_again": 12,
+    "seen_again": 9,
     "expired": 0,
-    "dropped_on_recheck": 12
+    "dropped_on_recheck": 3
   },
   "http_requests": 12,
   "tavily_searches": 8,
