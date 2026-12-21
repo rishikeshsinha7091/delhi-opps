@@ -1,81 +1,81 @@
 {
-  "run_id": "20261220T203818Z",
-  "run_number": 35,
-  "started_at": "2026-12-20T20:38:18Z",
+  "run_id": "20261221T055921Z",
+  "run_number": 36,
+  "started_at": "2026-12-21T05:59:21Z",
   "dry_run": false,
-  "finished_at": "2026-12-20T20:42:15Z",
-  "duration_s": 236.8,
+  "finished_at": "2026-12-21T06:02:14Z",
+  "duration_s": 173.3,
   "sources": [
     {
       "name": "internshala",
       "status": "ok",
-      "found": 63,
-      "note": "63 links from 4 pages",
-      "duration_s": 12.6
+      "found": 61,
+      "note": "61 links from 4 pages",
+      "duration_s": 12.9
     },
     {
       "name": "unstop",
       "status": "fallback",
       "found": 10,
       "note": "no listing links found (likely JS-rendered); used site-restricted search (10 results)",
-      "duration_s": 6.6
+      "duration_s": 6.8
     },
     {
       "name": "devfolio",
       "status": "ok",
       "found": 29,
       "note": "29 links from 1 pages",
-      "duration_s": 4.3
+      "duration_s": 4.2
     },
     {
       "name": "hack2skill",
       "status": "fallback",
       "found": 10,
       "note": "no listing links found (likely JS-rendered); used site-restricted search (10 results)",
-      "duration_s": 4.2
+      "duration_s": 4.1
     },
     {
       "name": "careers",
       "status": "ok",
       "found": 20,
-      "note": "companies this run: ['STMicroelectronics', 'Synopsys']",
-      "duration_s": 1.1
+      "note": "companies this run: ['Cadence', 'Samsung']",
+      "duration_s": 0.9
     },
     {
       "name": "tavily",
       "status": "ok",
       "found": 40,
       "note": "4 queries",
-      "duration_s": 2.7
+      "duration_s": 2.5
     }
   ],
   "counts": {
-    "candidates_raw": 172,
-    "unique": 172,
-    "after_prefilter": 136,
-    "cache_skipped": 66,
-    "sent_to_llm": 60,
-    "deferred_by_cap": 10,
-    "extracted_relevant": 29,
-    "published": 146
+    "candidates_raw": 170,
+    "unique": 170,
+    "after_prefilter": 131,
+    "cache_skipped": 81,
+    "sent_to_llm": 50,
+    "deferred_by_cap": 0,
+    "extracted_relevant": 30,
+    "published": 152
   },
   "llm": {
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
-    "requests": 8,
-    "input_tokens": 22009,
-    "output_tokens": 11797,
+    "requests": 7,
+    "input_tokens": 17711,
+    "output_tokens": 8931,
     "cache_read_tokens": 0,
     "cache_write_tokens": 0,
     "est_cost_usd": 0.0,
     "errors": []
   },
   "merge": {
-    "new": 12,
-    "updated": 17,
-    "seen_again": 20,
+    "new": 8,
+    "updated": 22,
+    "seen_again": 14,
     "expired": 0,
-    "dropped_on_recheck": 7
+    "dropped_on_recheck": 2
   },
   "http_requests": 12,
   "tavily_searches": 8,
