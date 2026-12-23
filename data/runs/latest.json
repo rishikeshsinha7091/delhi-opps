@@ -1,17 +1,17 @@
 {
-  "run_id": "20261223T191403Z",
-  "run_number": 46,
-  "started_at": "2026-12-23T19:14:03Z",
+  "run_id": "20261223T220238Z",
+  "run_number": 47,
+  "started_at": "2026-12-23T22:02:38Z",
   "dry_run": false,
-  "finished_at": "2026-12-23T19:17:23Z",
-  "duration_s": 199.9,
+  "finished_at": "2026-12-23T22:05:17Z",
+  "duration_s": 158.5,
   "sources": [
     {
       "name": "internshala",
       "status": "ok",
-      "found": 71,
-      "note": "71 links from 4 pages",
-      "duration_s": 12.9
+      "found": 64,
+      "note": "64 links from 4 pages",
+      "duration_s": 12.6
     },
     {
       "name": "unstop",
@@ -25,7 +25,7 @@
       "status": "ok",
       "found": 29,
       "note": "29 links from 1 pages",
-      "duration_s": 4.5
+      "duration_s": 4.3
     },
     {
       "name": "hack2skill",
@@ -38,51 +38,47 @@
       "name": "careers",
       "status": "ok",
       "found": 20,
-      "note": "companies this run: ['STMicroelectronics', 'Synopsys']",
-      "duration_s": 1.2
+      "note": "companies this run: ['Cadence', 'Samsung']",
+      "duration_s": 1.0
     },
     {
       "name": "tavily",
       "status": "ok",
       "found": 40,
       "note": "4 queries",
-      "duration_s": 2.7
+      "duration_s": 2.8
     }
   ],
   "counts": {
-    "candidates_raw": 180,
-    "unique": 180,
-    "after_prefilter": 146,
-    "cache_skipped": 86,
-    "sent_to_llm": 60,
+    "candidates_raw": 173,
+    "unique": 173,
+    "after_prefilter": 140,
+    "cache_skipped": 91,
+    "sent_to_llm": 49,
     "deferred_by_cap": 0,
-    "extracted_relevant": 24,
-    "published": 180
+    "extracted_relevant": 30,
+    "published": 188
   },
   "llm": {
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
     "requests": 7,
-    "input_tokens": 17109,
-    "output_tokens": 9044,
+    "input_tokens": 15863,
+    "output_tokens": 8458,
     "cache_read_tokens": 0,
     "cache_write_tokens": 0,
     "est_cost_usd": 0.0,
-    "errors": [
-      "batch 6: HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/results/2/mode' does not validate with /properties/results/items/properties/mode/anyOf/0/enum: value must be one of 'onsite', 'remote', 'h"
-    ]
+    "errors": []
   },
   "merge": {
-    "new": 6,
-    "updated": 18,
-    "seen_again": 31,
+    "new": 10,
+    "updated": 20,
+    "seen_again": 25,
     "expired": 0,
-    "dropped_on_recheck": 7
+    "dropped_on_recheck": 2
   },
   "http_requests": 12,
   "tavily_searches": 8,
-  "errors": [
-    "llm: batch 6: HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/results/2/mode' does not validate with /properties/results/items/properties/mode/anyOf/0/enum: value must be one of 'onsite', 'remote', 'h"
-  ],
-  "outcome": "degraded"
+  "errors": [],
+  "outcome": "ok"
 }
