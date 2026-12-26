@@ -1,16 +1,16 @@
 {
-  "run_id": "20261226T174825Z",
-  "run_number": 58,
-  "started_at": "2026-12-26T17:48:25Z",
+  "run_id": "20261226T210136Z",
+  "run_number": 59,
+  "started_at": "2026-12-26T21:01:36Z",
   "dry_run": false,
-  "finished_at": "2026-12-26T17:51:20Z",
-  "duration_s": 174.9,
+  "finished_at": "2026-12-26T21:04:02Z",
+  "duration_s": 145.4,
   "sources": [
     {
       "name": "internshala",
       "status": "ok",
-      "found": 77,
-      "note": "77 links from 4 pages",
+      "found": 67,
+      "note": "67 links from 4 pages",
       "duration_s": 12.6
     },
     {
@@ -18,7 +18,7 @@
       "status": "fallback",
       "found": 10,
       "note": "no listing links found (likely JS-rendered); used site-restricted search (10 results)",
-      "duration_s": 6.6
+      "duration_s": 6.5
     },
     {
       "name": "devfolio",
@@ -37,45 +37,45 @@
     {
       "name": "careers",
       "status": "ok",
-      "found": 20,
-      "note": "companies this run: ['Cadence', 'Samsung']",
-      "duration_s": 1.1
+      "found": 16,
+      "note": "companies this run: ['Micron', 'MediaTek']",
+      "duration_s": 0.7
     },
     {
       "name": "tavily",
       "status": "ok",
       "found": 40,
       "note": "4 queries",
-      "duration_s": 2.6
+      "duration_s": 2.4
     }
   ],
   "counts": {
-    "candidates_raw": 186,
-    "unique": 186,
-    "after_prefilter": 153,
-    "cache_skipped": 101,
-    "sent_to_llm": 52,
+    "candidates_raw": 172,
+    "unique": 172,
+    "after_prefilter": 134,
+    "cache_skipped": 88,
+    "sent_to_llm": 46,
     "deferred_by_cap": 0,
-    "extracted_relevant": 28,
-    "published": 191
+    "extracted_relevant": 32,
+    "published": 198
   },
   "llm": {
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
-    "requests": 7,
-    "input_tokens": 16148,
-    "output_tokens": 9399,
+    "requests": 6,
+    "input_tokens": 13561,
+    "output_tokens": 8454,
     "cache_read_tokens": 0,
     "cache_write_tokens": 0,
     "est_cost_usd": 0.0,
     "errors": []
   },
   "merge": {
-    "new": 12,
-    "updated": 16,
-    "seen_again": 27,
+    "new": 10,
+    "updated": 22,
+    "seen_again": 24,
     "expired": 0,
-    "dropped_on_recheck": 8
+    "dropped_on_recheck": 3
   },
   "http_requests": 12,
   "tavily_searches": 8,
