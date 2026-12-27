@@ -1,16 +1,16 @@
 {
-  "run_id": "20261227T061256Z",
-  "run_number": 60,
-  "started_at": "2026-12-27T06:12:56Z",
+  "run_id": "20261227T134659Z",
+  "run_number": 61,
+  "started_at": "2026-12-27T13:46:59Z",
   "dry_run": false,
-  "finished_at": "2026-12-27T06:15:46Z",
-  "duration_s": 170.0,
+  "finished_at": "2026-12-27T13:49:54Z",
+  "duration_s": 175.4,
   "sources": [
     {
       "name": "internshala",
       "status": "ok",
-      "found": 71,
-      "note": "71 links from 4 pages",
+      "found": 66,
+      "note": "66 links from 4 pages",
       "duration_s": 12.6
     },
     {
@@ -18,27 +18,27 @@
       "status": "fallback",
       "found": 10,
       "note": "no listing links found (likely JS-rendered); used site-restricted search (10 results)",
-      "duration_s": 6.6
+      "duration_s": 6.9
     },
     {
       "name": "devfolio",
       "status": "ok",
       "found": 29,
       "note": "29 links from 1 pages",
-      "duration_s": 4.3
+      "duration_s": 4.5
     },
     {
       "name": "hack2skill",
       "status": "fallback",
       "found": 10,
       "note": "no listing links found (likely JS-rendered); used site-restricted search (10 results)",
-      "duration_s": 4.0
+      "duration_s": 4.1
     },
     {
       "name": "careers",
       "status": "ok",
       "found": 20,
-      "note": "companies this run: ['Renesas', 'Intel']",
+      "note": "companies this run: ['Qualcomm', 'Texas Instruments']",
       "duration_s": 1.1
     },
     {
@@ -46,45 +46,43 @@
       "status": "ok",
       "found": 40,
       "note": "4 queries",
-      "duration_s": 2.6
+      "duration_s": 3.1
     }
   ],
   "counts": {
-    "candidates_raw": 180,
-    "unique": 180,
-    "after_prefilter": 146,
-    "cache_skipped": 97,
-    "sent_to_llm": 49,
+    "candidates_raw": 175,
+    "unique": 175,
+    "after_prefilter": 142,
+    "cache_skipped": 90,
+    "sent_to_llm": 52,
     "deferred_by_cap": 0,
-    "extracted_relevant": 18,
-    "published": 191
+    "extracted_relevant": 26,
+    "published": 194
   },
   "llm": {
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
-    "requests": 5,
-    "input_tokens": 10226,
-    "output_tokens": 6087,
+    "requests": 6,
+    "input_tokens": 13896,
+    "output_tokens": 7855,
     "cache_read_tokens": 0,
     "cache_write_tokens": 0,
     "est_cost_usd": 0.0,
     "errors": [
-      "batch 1: HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/results/0/mode' does not validate with /properties/results/items/properties/mode/anyOf/0/enum: value must be one of 'onsite', 'remote', 'h",
-      "batch 5: HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/results/7/mode' does not validate with /properties/results/items/properties/mode/anyOf/0/enum: value must be one of 'onsite', 'remote', 'h"
+      "batch 3: HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/results/7/relevance' does not validate with /properties/results/items/properties/relevance/type: expected integer, but got string\",\"type\":"
     ]
   },
   "merge": {
-    "new": 1,
-    "updated": 17,
-    "seen_again": 40,
+    "new": 4,
+    "updated": 22,
+    "seen_again": 19,
     "expired": 0,
-    "dropped_on_recheck": 8
+    "dropped_on_recheck": 1
   },
   "http_requests": 12,
   "tavily_searches": 8,
   "errors": [
-    "llm: batch 1: HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/results/0/mode' does not validate with /properties/results/items/properties/mode/anyOf/0/enum: value must be one of 'onsite', 'remote', 'h",
-    "llm: batch 5: HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/results/7/mode' does not validate with /properties/results/items/properties/mode/anyOf/0/enum: value must be one of 'onsite', 'remote', 'h"
+    "llm: batch 3: HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/results/7/relevance' does not validate with /properties/results/items/properties/relevance/type: expected integer, but got string\",\"type\":"
   ],
   "outcome": "degraded"
 }
