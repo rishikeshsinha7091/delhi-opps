@@ -1,17 +1,17 @@
 {
-  "run_id": "20261228T225216Z",
-  "run_number": 66,
-  "started_at": "2026-12-28T22:52:16Z",
+  "run_id": "20261229T011224Z",
+  "run_number": 67,
+  "started_at": "2026-12-29T01:12:24Z",
   "dry_run": false,
-  "finished_at": "2026-12-28T22:54:36Z",
-  "duration_s": 139.9,
+  "finished_at": "2026-12-29T01:14:51Z",
+  "duration_s": 147.6,
   "sources": [
     {
       "name": "internshala",
       "status": "ok",
-      "found": 71,
-      "note": "71 links from 4 pages",
-      "duration_s": 12.6
+      "found": 72,
+      "note": "72 links from 4 pages",
+      "duration_s": 12.5
     },
     {
       "name": "unstop",
@@ -25,7 +25,7 @@
       "status": "ok",
       "found": 29,
       "note": "29 links from 1 pages",
-      "duration_s": 4.1
+      "duration_s": 4.3
     },
     {
       "name": "hack2skill",
@@ -38,44 +38,44 @@
       "name": "careers",
       "status": "ok",
       "found": 20,
-      "note": "companies this run: ['Intel', 'Qualcomm']",
-      "duration_s": 0.9
+      "note": "companies this run: ['Texas Instruments', 'NXP']",
+      "duration_s": 1.1
     },
     {
       "name": "tavily",
       "status": "ok",
       "found": 40,
       "note": "4 queries",
-      "duration_s": 2.5
+      "duration_s": 2.8
     }
   ],
   "counts": {
-    "candidates_raw": 180,
-    "unique": 180,
-    "after_prefilter": 148,
-    "cache_skipped": 101,
-    "sent_to_llm": 47,
+    "candidates_raw": 181,
+    "unique": 181,
+    "after_prefilter": 147,
+    "cache_skipped": 99,
+    "sent_to_llm": 48,
     "deferred_by_cap": 0,
-    "extracted_relevant": 29,
-    "published": 205
+    "extracted_relevant": 26,
+    "published": 202
   },
   "llm": {
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
     "requests": 6,
-    "input_tokens": 15186,
-    "output_tokens": 8227,
+    "input_tokens": 15145,
+    "output_tokens": 8087,
     "cache_read_tokens": 0,
     "cache_write_tokens": 0,
     "est_cost_usd": 0.0,
     "errors": []
   },
   "merge": {
-    "new": 6,
-    "updated": 23,
-    "seen_again": 29,
+    "new": 4,
+    "updated": 22,
+    "seen_again": 28,
     "expired": 0,
-    "dropped_on_recheck": 5
+    "dropped_on_recheck": 7
   },
   "http_requests": 12,
   "tavily_searches": 8,
